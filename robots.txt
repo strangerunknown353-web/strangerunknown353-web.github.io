@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://strangerunknown353-web.github.io/CarbodiumMc.github.io/sitemap.xml
+Sitemap: https://strangerunknown353-web.github.io/sitemap.xml

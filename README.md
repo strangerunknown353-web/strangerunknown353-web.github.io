@@ -1,6 +1,6 @@
 # CarbodiumMc.github.io
 
-Live at https://strangerunknown353-web.github.io/CarbodiumMc.github.io/
+Live at https://strangerunknown353-web.github.io/
 
 Website for **CarbodiumMc**: free Minecraft Bedrock addons, maps and skins.
 Plain HTML + CSS + a little JavaScript. No build step: edit a file, push, and GitHub Pages updates.
