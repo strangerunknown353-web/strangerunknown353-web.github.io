@@ -1,0 +1,108 @@
+{
+ "checked": "2026-11-29T18:09Z",
+ "projects": {
+  "custom-swords": {
+   "downloads": 5183,
+   "rating": 5.0,
+   "source": "https://mcpedl.com/custom-swords-addon/",
+   "updated": "2026-09-30"
+  },
+  "health-bar": {
+   "downloads": 9002,
+   "rating": 2.6,
+   "source": "https://mcpedl.com/health-bar-veyron/",
+   "updated": "2026-11-05"
+  },
+  "modern-fits-skinpack": {
+   "downloads": 32,
+   "rating": 5.0,
+   "source": "https://mcpedl.com/modern-fits-skinpack/",
+   "updated": "2026-11-23"
+  },
+  "ryzen-backpacks": {
+   "downloads": 13577,
+   "rating": 3.7,
+   "source": "https://mcpedl.com/ryzenbackpacks/",
+   "updated": "2026-09-27"
+  },
+  "ryzen-dynamic-lights": {
+   "downloads": 7602,
+   "rating": 5.0,
+   "source": "https://mcpedl.com/ryzen-dynamic-lights/",
+   "updated": "2026-10-25"
+  },
+  "ryzen-glowing-ores": {
+   "downloads": 22128,
+   "rating": 4.0,
+   "source": "https://mcpedl.com/ryzen-glowing-ores/",
+   "updated": "2026-10-20"
+  },
+  "ryzen-hud-plus": {
+   "downloads": 2617,
+   "rating": 4.2,
+   "source": "https://mcpedl.com/ryzenhud/",
+   "updated": "2026-09-25"
+  },
+  "ryzen-map-plus": {
+   "downloads": 8662,
+   "rating": 2.8,
+   "source": "https://mcpedl.com/ryzenmap/",
+   "updated": "2026-10-13"
+  },
+  "ryzen-miner-helmets": {
+   "downloads": 1588,
+   "rating": 4.5,
+   "source": "https://mcpedl.com/ryzenminerhelmets/",
+   "updated": "2026-07-16"
+  },
+  "ryzen-tree-capitator": {
+   "downloads": 3722,
+   "rating": 5.0,
+   "source": "https://mcpedl.com/ryzentreecapitator/",
+   "updated": "2026-11-13"
+  },
+  "ryzen-vein-miner": {
+   "downloads": 2202,
+   "rating": 4.0,
+   "source": "https://mcpedl.com/ryzenveinminer/",
+   "updated": "2026-07-16"
+  },
+  "skyblock-survival": {
+   "downloads": 1356,
+   "rating": 3.5,
+   "source": "https://mcpedl.com/skyblock-survival-787/",
+   "updated": "2026-11-11"
+  },
+  "smart-builder": {
+   "downloads": 7660,
+   "rating": 4.6,
+   "source": "https://mcpedl.com/smart-builder/",
+   "updated": "2026-11-25"
+  },
+  "smart-miner": {
+   "downloads": 395,
+   "rating": 5.0,
+   "source": "https://mcpedl.com/smart-miner/",
+   "updated": "2026-11-15"
+  },
+  "smart-rail-builder": {
+   "downloads": 3840,
+   "rating": 2.7,
+   "source": "https://mcpedl.com/smart-rail-builder/",
+   "updated": "2026-10-11"
+  },
+  "smart-storage-remastered": {
+   "downloads": 662,
+   "rating": 3.0,
+   "source": "https://mcpedl.com/smart-storage-remastered/",
+   "updated": "2026-11-02"
+  },
+  "wayfinder-hud-plus": {
+   "downloads": 28607,
+   "rating": 3.2,
+   "source": "https://mcpedl.com/wayfinder-hud/",
+   "updated": "2026-10-10"
+  }
+ },
+ "total_downloads": 118835
+}

@@ -13,6 +13,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- Open Graph / social previews -->
   <meta property="og:type" content="website">
@@ -220,63 +221,67 @@
   <main id="main">
     <section class="hero">
       <div class="container">
-        <div class="hero-banner scan reveal">
+        <div class="hero-banner">
           <picture>
             <source media="(max-width: 700px)" srcset="images/banner-800.webp">
             <img src="images/banner-1600.webp" width="1600" height="640" fetchpriority="high"
                  alt="CarbodiumMc banner: Create, Develop, Innovate. Gaming, Software, Digital Development">
           </picture>
         </div>
-        <div class="hero-copy reveal">
-          <span class="label">Minecraft Bedrock creator</span>
-          <h1>Free Minecraft Bedrock Addons, Maps &amp; Skins</h1>
-          <p class="tagline">Create<span class="dot">•</span>Develop<span class="dot">•</span>Innovate</p>
-          <p class="subtitle">Gaming • Software • Digital Development</p>
-          <form class="hero-search" role="search" action="index.html" data-search-form>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" name="q" placeholder="Search addons, maps and skins…" aria-label="Search addons, maps and skins" autocomplete="off">
-            <kbd>/</kbd>
-          </form>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="#addons">Browse projects</a>
-            <a class="btn btn-secondary" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe on YouTube</a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Minecraft Bedrock addons, maps &amp; skins</h1>
+            <p class="intro-text">Hey, I'm CarbodiumMc. I make free stuff for Minecraft Bedrock, mostly tech and quality-of-life addons like <a href="addons/smart-builder.html">Smart Builder</a>, <a href="addons/smart-miner.html">Smart Miner</a> and <a href="addons/ryzen-vein-miner.html">Ryzen Vein Miner</a>. Everything here is free on CurseForge and MCPEDL, and I post showcases on <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener">YouTube</a>.</p>
+            <form class="hero-search" role="search" action="index.html" data-search-form>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" name="q" placeholder="Search addons, maps and skins…" aria-label="Search addons, maps and skins" autocomplete="off">
+              <kbd>/</kbd>
+            </form>
+            <p class="jump">Jump to <a href="#addons">Addons</a> <a href="#maps">Maps</a> <a href="#skins">Skins</a> <a href="install.html">How to install</a></p>
           </div>
+          <aside class="hero-side" aria-label="Downloads and latest update">
+            <div class="tally">
+              <b data-total-downloads>118,835</b>
+              <span>downloads so far, across <span data-count-total>17</span> projects</span>
+            </div>
+            <div class="latest" data-latest>
+              <span class="side-head">Latest update</span>
+              <a class="latest-link" data-latest-link href="addons/smart-builder.html">
+                <img data-latest-img src="images/projects/smart-builder-card.webp" width="640" height="360" alt="Smart Builder" loading="lazy">
+                <span><b data-latest-name>Smart Builder</b><small>Updated <span data-latest-date>Nov 25, 2026</span></small></span>
+              </a>
+              <p data-latest-desc>Advanced construction and world editing: shapes, patterns, structures, blueprints and undo/redo.</p>
+            </div>
+            <p class="fine">Downloads and ratings are read from MCPEDL every few hours. Last checked <span data-checked>2026-11-29</span>.</p>
+          </aside>
         </div>
-        <div class="stats reveal">
-          <div class="stat"><b data-count-total>17</b><span>Published projects</span></div>
-          <div class="stat"><b>100%</b><span>Free downloads</span></div>
-          <div class="stat"><b>26.x</b><span>Latest Bedrock support</span></div>
-          <div class="stat"><b>3</b><span>Platforms: Android, iOS, Windows</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-label="Introduction">
-      <div class="container">
-        <div class="narrow reveal">
-          <p class="lead">I'm CarbodiumMc. I build free addons, maps and skins for Minecraft Bedrock Edition and MCPE, from complete systems like <a href="addons/smart-builder.html">Smart Builder</a>, <a href="addons/smart-miner.html">Smart Miner</a> and <a href="addons/smart-storage-remastered.html">Smart Storage</a> to focused mechanics like <a href="addons/ryzen-vein-miner.html">vein mining</a> and <a href="addons/ryzen-dynamic-lights.html">dynamic lights</a>. Every project is a direct <strong>.mcaddon</strong>, <strong>.mcworld</strong> or <strong>.mcpack</strong> download.</p>
-        </div>
-        <nav class="cat-links reveal" aria-label="Browse by category" style="margin-top:26px">
-          <a class="cat-link" href="#addons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span><b>Mods &amp; Addons</b><small>15 projects</small></span><span class="arrow">→</span></a>
-          <a class="cat-link" href="#maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span><b>Maps</b><small>1 project</small></span><span class="arrow">→</span></a>
-          <a class="cat-link" href="#skins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span><b>Skins</b><small>1 project</small></span><span class="arrow">→</span></a>
-        </nav>
       </div>
     </section>
 
     <!-- AD SLOT 1 (home, below intro): filled automatically by script.js (see ADS at the top of script.js) -->
     <div class="ad-slot container" data-ad="1"></div>
 
-    <!-- ===================== MODS & ADDONS =====================
+    <!-- ===================== ADDONS =====================
          Cards are built automatically from PROJECTS in script.js (type: "addon") -->
     <section class="section" id="addons" aria-labelledby="addons-title">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 id="addons-title">Mods &amp; Addons</h2>
+        <div class="section-head">
+          <h2 id="addons-title">Addons</h2>
           <span class="count" data-count="addon">15 projects</span>
-          <p>Minecraft Bedrock addons and MCPE mods for building, mining, storage, navigation, lighting and combat.</p>
         </div>
-        <div class="card-grid" data-project-grid data-type="addon">
+        <div class="toolbar" data-toolbar="grid-addon">
+          <div class="chips" role="group" aria-label="Filter by category"></div>
+          <label class="sort">Sort by
+            <select aria-label="Sort addons">
+              <option value="featured">Featured</option>
+              <option value="downloads">Most downloaded</option>
+              <option value="updated">Recently updated</option>
+              <option value="rating">Top rated</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+        </div>
+        <div class="card-grid" id="grid-addon" data-project-grid data-type="addon">
           <noscript><ul>
             <li><a href="addons/smart-builder.html">Smart Builder</a></li>
             <li><a href="addons/smart-miner.html">Smart Miner</a></li>
@@ -301,70 +306,37 @@
     <!-- AD SLOT 2 (home, between Addons and Maps): filled automatically by script.js (see ADS at the top of script.js) -->
     <div class="ad-slot container" data-ad="2"></div>
 
-    <!-- ===================== MAPS =====================
-         Cards are built automatically from PROJECTS in script.js (type: "map") -->
-    <section class="section" id="maps" aria-labelledby="maps-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 id="maps-title">Maps</h2>
-          <span class="count" data-count="map">1 project</span>
-          <p>Minecraft Bedrock worlds, delivered as .mcworld downloads.</p>
-        </div>
-        <div class="card-grid" data-project-grid data-type="map">
-          <noscript><ul>
+    <div class="container split">
+      <!-- MAPS: built from PROJECTS in script.js (type: "map") -->
+      <section id="maps" aria-labelledby="maps-title">
+        <div class="section-head"><h2 id="maps-title">Maps</h2><span class="count" data-count="map">1 project</span></div>
+        <div class="card-grid one" data-project-grid data-type="map"><noscript><ul>
             <li><a href="maps/skyblock-survival.html">Skyblock Survival</a></li>
-          </ul></noscript>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== SKINS =====================
-         Cards are built automatically from PROJECTS in script.js (type: "skin") -->
-    <section class="section" id="skins" aria-labelledby="skins-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 id="skins-title">Skins</h2>
-          <span class="count" data-count="skin">1 project</span>
-          <p>Minecraft Bedrock skin packs, delivered as .mcpack downloads.</p>
-        </div>
-        <div class="card-grid" data-project-grid data-type="skin">
-          <noscript><ul>
+        </ul></noscript></div>
+      </section>
+      <!-- SKINS: built from PROJECTS in script.js (type: "skin") -->
+      <section id="skins" aria-labelledby="skins-title">
+        <div class="section-head"><h2 id="skins-title">Skins</h2><span class="count" data-count="skin">1 project</span></div>
+        <div class="card-grid one" data-project-grid data-type="skin"><noscript><ul>
             <li><a href="skins/modern-fits-skinpack.html">Modern Fits Skin Pack</a></li>
-          </ul></noscript>
-        </div>
-      </div>
-    </section>
+        </ul></noscript></div>
+      </section>
+    </div>
 
-    <section class="section" aria-labelledby="why-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="why-title">Why players choose CarbodiumMc</h2></div>
-        <div class="why-grid">
-          <div class="why-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7m0 0H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><div><h3>Free to download</h3><p>Every project is free on CurseForge and MCPEDL. No paywalls and no locked features.</p></div></div>
-          <div class="why-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></svg><div><h3>Built for survival</h3><p>Features fit real survival progression, with recipes, materials and balance in mind.</p></div></div>
-          <div class="why-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.4.6 4 2.8 4 6"/></svg><div><h3>Multiplayer-safe</h3><p>Per-player settings and conflict-free logic, so projects work on shared worlds.</p></div></div>
-          <div class="why-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><h3>Performance first</h3><p>Heavy work is spread across ticks to keep games smooth, including on phones.</p></div></div>
-          <div class="why-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><div><h3>Official APIs</h3><p>Built on Minecraft's official Script API. Many projects need no experimental toggles.</p></div></div>
-          <div class="why-item reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><div><h3>Clear documentation</h3><p>Install guides, in-game guides and support on Discord.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- AD SLOT 3 (home, after Why): filled automatically by script.js (see ADS at the top of script.js) -->
+    <!-- AD SLOT 3 (home, before About): filled automatically by script.js (see ADS at the top of script.js) -->
     <div class="ad-slot container" data-ad="3"></div>
 
-    <section class="section" aria-label="Subscribe and community">
-      <div class="container cta-band">
-        <div class="panel reveal">
-          <span class="label">YouTube</span>
-          <h2>Showcases and tutorials</h2>
-          <p>See every project in action and be first to know about new releases.</p>
-          <a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a>
-        </div>
-        <div class="panel reveal">
-          <span class="label">Community</span>
-          <h2>Join the Discord</h2>
-          <p>Get help, report bugs, suggest features and see what's in development.</p>
-          <a class="btn btn-discord" href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg> Join Discord</a>
+    <section class="section about-strip" aria-labelledby="me-title">
+      <div class="container about-strip-grid">
+        <img src="images/logo-256.webp" width="256" height="256" alt="CarbodiumMc logo" loading="lazy">
+        <div>
+          <h2 id="me-title">About me</h2>
+          <p>I make addons that save time in survival without breaking the game. Most of them run on Minecraft's official Script API, so they work on phones, PC and Realms, and I keep them updated for new Bedrock versions.</p>
+          <p>If something breaks or you have an idea for a feature, tell me on Discord. That's where most updates start.</p>
+          <div class="btn-row">
+            <a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe on YouTube</a>
+            <a class="btn btn-discord" href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg> Join the Discord</a>
+          </div>
         </div>
       </div>
     </section>
@@ -405,6 +377,7 @@
             <li><a href="index.html#maps">Maps</a></li>
             <li><a href="index.html#skins">Skins</a></li>
             <li><a href="install.html">Install Guide</a></li>
+            <li><a href="faq.html">FAQ</a></li>
           </ul>
         </div>
         <div class="footer-col">

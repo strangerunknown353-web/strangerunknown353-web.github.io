@@ -31,3 +31,9 @@ Plain HTML + CSS + a little JavaScript. No build step: edit a file, push, and Gi
 ## Search
 The search panel (header button, home page box, `/` or Ctrl+K) searches everything in `PROJECTS` plus the pages
 listed in `PAGES` in `script.js`. New projects show up in search automatically.
+
+## Download counts and ratings
+`data/stats.json` holds each project's downloads, MCPEDL star rating and last-update date.
+`.github/workflows/update-stats.yml` refreshes it every 6 hours by running `tools/update_stats.py`,
+which reads the MCPEDL link on each project page (new pages are tracked automatically).
+Run it by hand any time: GitHub → Actions → "Update download stats" → Run workflow.

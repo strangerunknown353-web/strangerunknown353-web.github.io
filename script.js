@@ -306,13 +306,39 @@ const SITE_LINKS = {
     });
   }
 
+  /* ---------- Download stats + ratings (data/stats.json) ----------
+     data/stats.json is refreshed from MCPEDL every 6 hours by
+     .github/workflows/update-stats.yml. Pages show the last known numbers. */
+  var STATS = {};
+  function fmtCount(n) {
+    if (n == null) return "";
+    if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+    return String(n);
+  }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00Z");
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+  function stars(r) {
+    if (r == null) return "";
+    var pct = Math.max(0, Math.min(100, r / 5 * 100));
+    return '<span class="stars" role="img" aria-label="Rated ' + r + ' out of 5">' +
+      '<span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:' + pct + '%">★★★★★</span></span>';
+  }
+
   /* ---------- Project cards ---------- */
   function card(p) {
     var info = TYPE_INFO[p.type] || TYPE_INFO.addon;
+    var st = STATS[p.slug] || {};
     var img = ROOT + esc(p.image);
     var version = /^\d/.test(p.version) ? "v" + p.version : p.version;
+    var facts = [];
+    if (st.downloads != null) facts.push('<span class="dl">' + fmtCount(st.downloads) + " downloads</span>");
+    if (st.rating != null) facts.push('<span class="rt">' + stars(st.rating) + " " + st.rating.toFixed(1) + "</span>");
     return (
-      '<a class="card reveal" href="' + pageUrl(p) + '">' +
+      '<a class="card" href="' + pageUrl(p) + '">' +
         '<div class="media">' +
           (p.badge ? '<span class="tag">' + esc(p.badge) + "</span>" : "") +
           '<img class="blur" src="' + img + '" alt="" aria-hidden="true" loading="lazy">' +
@@ -320,10 +346,11 @@ const SITE_LINKS = {
             esc(p.name) + " – Minecraft Bedrock " + info.label + '">' +
         "</div>" +
         '<div class="card-body">' +
-          '<div class="card-meta">' + esc(p.category) + '<span class="sep">/</span>' + esc(version) + "</div>" +
           '<h3 class="card-title">' + esc(p.name) + "</h3>" +
           "<p>" + esc(p.description) + "</p>" +
-          '<div class="card-foot">' + info.cta + " →</div>" +
+          '<div class="card-facts">' + facts.join("") + "</div>" +
+          '<div class="card-foot"><span>' + esc(p.category) + " · " + esc(version) + "</span>" +
+            (st.updated ? "<span>Updated " + fmtDate(st.updated) + "</span>" : "") + "</div>" +
         "</div>" +
       "</a>"
     );
@@ -331,29 +358,103 @@ const SITE_LINKS = {
 
   function comingSoon(type) {
     var info = TYPE_INFO[type] || TYPE_INFO.addon;
-    return (
-      '<div class="panel coming-soon">' +
-        "<h3>New " + info.label + "s are in development</h3>" +
-        "<p>Subscribe or join the Discord to hear about new releases first.</p>" +
-        '<div class="btn-row">' +
-          '<a class="btn btn-yt" href="' + SITE_LINKS.youtube + '" target="_blank" rel="noopener">Subscribe</a>' +
-          '<a class="btn btn-secondary" href="' + SITE_LINKS.discord + '" target="_blank" rel="noopener">Join Discord</a>' +
-        "</div>" +
-      "</div>"
-    );
+    return '<div class="panel coming-soon"><h3>New ' + info.label + "s are on the way</h3>" +
+      "<p>Subscribe or join the Discord to hear about them first.</p></div>";
   }
 
-  document.querySelectorAll("[data-project-grid]").forEach(function (grid) {
+  var SORTS = {
+    featured: function () { return 0; },
+    downloads: function (a, b) { return ((STATS[b.slug] || {}).downloads || 0) - ((STATS[a.slug] || {}).downloads || 0); },
+    updated: function (a, b) { return ((STATS[b.slug] || {}).updated || "").localeCompare((STATS[a.slug] || {}).updated || ""); },
+    rating: function (a, b) { return ((STATS[b.slug] || {}).rating || 0) - ((STATS[a.slug] || {}).rating || 0); },
+    name: function (a, b) { return a.name.localeCompare(b.name); }
+  };
+
+  function renderGrid(grid) {
     var type = grid.getAttribute("data-type") || "addon";
     var exclude = grid.getAttribute("data-exclude");
     var limit = parseInt(grid.getAttribute("data-limit"), 10) || Infinity;
-    var list = PROJECTS.filter(function (p) { return p.type === type && p.slug !== exclude; });
-    if (limit !== Infinity) {
-      // "More from CarbodiumMc": a different selection on each visit
-      list = list.sort(function () { return Math.random() - 0.5; }).slice(0, limit);
-    }
+    var cat = grid.getAttribute("data-filter") || "";
+    var sort = grid.getAttribute("data-sort") || "featured";
+    var list = PROJECTS.filter(function (p) {
+      return p.type === type && p.slug !== exclude && (!cat || p.category === cat);
+    });
+    list = list.map(function (p, n) { return [p, n]; })
+               .sort(function (a, b) { return SORTS[sort](a[0], b[0]) || a[1] - b[1]; })
+               .map(function (x) { return x[0]; });
+    if (limit !== Infinity) list = list.slice(0, limit);
     grid.innerHTML = list.length ? list.map(card).join("") : comingSoon(type);
+  }
+  function renderAll() { document.querySelectorAll("[data-project-grid]").forEach(renderGrid); }
+
+  // Filter chips + sort menu above the addon grid
+  document.querySelectorAll("[data-toolbar]").forEach(function (bar) {
+    var grid = document.getElementById(bar.getAttribute("data-toolbar"));
+    var type = grid.getAttribute("data-type");
+    var cats = [];
+    PROJECTS.forEach(function (p) { if (p.type === type && cats.indexOf(p.category) < 0) cats.push(p.category); });
+    var chips = bar.querySelector(".chips");
+    chips.innerHTML = ['<button type="button" class="chip on" data-cat="">All</button>'].concat(cats.sort().map(function (c) {
+      return '<button type="button" class="chip" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+    })).join("");
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip");
+      if (!b) return;
+      chips.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c === b); });
+      grid.setAttribute("data-filter", b.getAttribute("data-cat"));
+      renderGrid(grid);
+    });
+    bar.querySelector("select").addEventListener("change", function (e) {
+      grid.setAttribute("data-sort", e.target.value);
+      renderGrid(grid);
+    });
   });
+
+  // Fill numbers that live outside the cards
+  function fillStats(data) {
+    document.querySelectorAll("[data-stat]").forEach(function (el) {
+      var parts = el.getAttribute("data-stat").split(":"), st = STATS[parts[0]] || {};
+      var key = parts[1];
+      if (key === "downloads" && st.downloads != null) el.textContent = st.downloads.toLocaleString("en-US");
+      if (key === "rating" && st.rating != null) el.innerHTML = stars(st.rating) + " <b>" + st.rating.toFixed(1) + "</b> / 5";
+      if (key === "updated" && st.updated) el.textContent = fmtDate(st.updated);
+    });
+    if (data && data.total_downloads) {
+      document.querySelectorAll("[data-total-downloads]").forEach(function (el) {
+        if (window.__countUp) window.__countUp(el, data.total_downloads); else el.textContent = data.total_downloads.toLocaleString("en-US");
+      });
+    }
+    if (data && data.checked) {
+      document.querySelectorAll("[data-checked]").forEach(function (el) {
+        var d = new Date(data.checked.replace("Z", ":00Z"));
+        el.textContent = d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      });
+    }
+    // "Latest update" spotlight on the home page: most recently updated project
+    document.querySelectorAll("[data-latest]").forEach(function (box) {
+      var best = PROJECTS.slice().sort(SORTS.updated)[0];
+      if (!best || !(STATS[best.slug] || {}).updated) return;
+      box.querySelector("[data-latest-link]").href = pageUrl(best);
+      box.querySelector("[data-latest-name]").textContent = best.name;
+      box.querySelector("[data-latest-date]").textContent = fmtDate(STATS[best.slug].updated);
+      box.querySelector("[data-latest-desc]").textContent = best.description;
+      var im = box.querySelector("[data-latest-img]");
+      im.src = ROOT + best.image; im.alt = best.name;
+    });
+  }
+
+  renderAll();
+  if (window.fetch) {
+    fetch(ROOT + "data/stats.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.projects) return;
+        STATS = data.projects;
+        renderAll();
+        fillStats(data);
+      })
+      .catch(function () {});
+  }
 
   /* ---------- Project counts ---------- */
   document.querySelectorAll("[data-count]").forEach(function (el) {
@@ -398,8 +499,8 @@ const SITE_LINKS = {
   var FINE = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- Fade-in on scroll (cards appear one after another) ---------- */
-  document.querySelectorAll("[data-project-grid], .why-grid, .cat-links, .stats").forEach(function (group) {
-    Array.prototype.forEach.call(group.querySelectorAll(".reveal, .card, .why-item, .cat-link, .stat"), function (el, n) {
+  document.querySelectorAll(".cat-links").forEach(function (group) {
+    Array.prototype.forEach.call(group.querySelectorAll(".cat-link"), function (el, n) {
       el.style.transitionDelay = Math.min(n, 8) * 70 + "ms";
     });
   });
@@ -436,26 +537,6 @@ const SITE_LINKS = {
   }, { passive: true });
   onScroll();
 
-  /* ---------- Count-up numbers in the stats bar ---------- */
-  if (!REDUCED && "IntersectionObserver" in window) {
-    var countIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        countIO.unobserve(entry.target);
-        var el = entry.target, text = el.textContent, m = text.match(/^(\d+)(.*)$/);
-        if (!m) return;
-        var end = +m[1], rest = m[2], t0 = null;
-        (function step(t) {
-          if (!t0) t0 = t;
-          var p = Math.min((t - t0) / 900, 1);
-          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + rest;
-          if (p < 1) requestAnimationFrame(step);
-        })(performance.now());
-      });
-    }, { threshold: 0.6 });
-    document.querySelectorAll(".stat b").forEach(function (el) { countIO.observe(el); });
-  }
-
   /* ---------- Card spotlight + tilt (mouse/trackpad only) ---------- */
   if (FINE && !REDUCED) {
     document.addEventListener("pointermove", function (e) {
@@ -476,43 +557,64 @@ const SITE_LINKS = {
     });
   }
 
-  /* ---------- Floating particles background (desktop + tablet) ---------- */
-  if (!REDUCED && window.innerWidth >= 700 && document.createElement("canvas").getContext) {
-    var cv = document.createElement("canvas");
-    cv.className = "particles";
-    cv.setAttribute("aria-hidden", "true");
-    document.body.insertBefore(cv, document.body.firstChild);
-    var ctx = cv.getContext("2d"), dots = [], W, H, DPR = Math.min(window.devicePixelRatio || 1, 2);
-    function size() {
-      W = window.innerWidth; H = window.innerHeight;
-      cv.width = W * DPR; cv.height = H * DPR;
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    }
-    size();
-    window.addEventListener("resize", size);
-    for (var k = 0; k < 38; k++) {
-      dots.push({ x: Math.random() * W, y: Math.random() * H, s: 1 + Math.random() * 2.5,
-                  v: 0.12 + Math.random() * 0.35, a: 0.15 + Math.random() * 0.45, d: Math.random() * 6.28 });
-    }
-    var running = true;
-    document.addEventListener("visibilitychange", function () {
-      running = !document.hidden;
-      if (running) requestAnimationFrame(draw);
-    });
-    function draw() {
-      if (!running) return;
-      ctx.clearRect(0, 0, W, H);
-      for (var n = 0; n < dots.length; n++) {
-        var p = dots[n];
-        p.y -= p.v; p.d += 0.01; p.x += Math.sin(p.d) * 0.15;
-        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-        ctx.fillStyle = "rgba(34,228,255," + (p.a * (0.6 + 0.4 * Math.sin(p.d * 2))) + ")";
-        ctx.fillRect(p.x, p.y, p.s, p.s);   // square = pixel-style particle
-      }
-      requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
+  /* ---------- Small pop-up message ---------- */
+  var toastEl = null, toastTimer;
+  function toast(msg) {
+    if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "toast"; toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
   }
+
+  /* ---------- Share button on project pages ---------- */
+  document.querySelectorAll("[data-share]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var data = { title: document.title, url: location.href.split("#")[0] };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(data.url).then(function () { toast("Link copied"); }, function () { toast(data.url); });
+      } else { toast(data.url); }
+    });
+  });
+
+  /* ---------- Back to top (ring fills as you scroll) ---------- */
+  var topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "to-top";
+  topBtn.setAttribute("aria-label", "Back to top");
+  topBtn.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-bg" cx="22" cy="22" r="20"/><circle class="ring" cx="22" cy="22" r="20"/><path d="M22 29V15m-6 6 6-6 6 6"/></svg>';
+  document.body.appendChild(topBtn);
+  var ring = topBtn.querySelector(".ring"), RING = 2 * Math.PI * 20;
+  ring.style.strokeDasharray = RING;
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); });
+  var banner = document.querySelector(".hero-banner img");
+  function onScroll2() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight, y = h.scrollTop;
+    topBtn.classList.toggle("show", y > 600);
+    ring.style.strokeDashoffset = RING * (1 - (max > 0 ? y / max : 0));
+    if (banner && !REDUCED && y < 900) banner.style.transform = "translateY(" + (y * 0.12) + "px) scale(1.04)";
+  }
+  window.addEventListener("scroll", function () { requestAnimationFrame(onScroll2); }, { passive: true });
+  onScroll2();
+
+  /* ---------- Count up the download total once it's on screen ---------- */
+  function countUp(el, end) {
+    if (REDUCED || !("IntersectionObserver" in window)) { el.textContent = end.toLocaleString("en-US"); return; }
+    var io2 = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io2.disconnect();
+      var t0 = null;
+      (function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / 1200, 1);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    }, { threshold: 0.5 });
+    io2.observe(el);
+  }
+  window.__countUp = countUp;
 
   /* =======================================================================
      SITE SEARCH
@@ -522,6 +624,7 @@ const SITE_LINKS = {
   var PAGES = [
     { name: "Install Guide", url: "install.html", meta: "Guide", description: "How to install .mcaddon, .mcpack and .mcworld files on Android, iOS and Windows." },
     { name: "About CarbodiumMc", url: "about.html", meta: "Page", description: "About the creator, plus YouTube, CurseForge, MCPEDL and Discord links." },
+    { name: "FAQ", url: "faq.html", meta: "Help", description: "Achievements, Realms, consoles, updating addons and more." },
     { name: "Contact", url: "contact.html", meta: "Page", description: "Support, bug reports and social links." },
     { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." }
   ];
