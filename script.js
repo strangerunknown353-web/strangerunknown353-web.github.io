@@ -247,6 +247,21 @@ const TYPE_INFO = {
   skin:  { folder: "skins",  label: "skin",  cta: "View skins" }
 };
 
+/* =========================================================================
+   GOOGLE ADSENSE — manual ad units
+   -------------------------------------------------------------------------
+   Every page has ad spaces (<div class="ad-slot">). This fills all of them.
+   1. In AdSense: Ads → By ad unit → Display ads → create a "Responsive"
+      ad unit, then copy its data-ad-slot number (10 digits).
+   2. Paste it below as slot: "1234567890". That's it — every page updates.
+   Leave slot empty ("") and the spaces stay hidden (Auto ads still work).
+   Ads never appear on the 404 page or next to download buttons.
+   ========================================================================= */
+const ADS = {
+  client: "ca-pub-5325010627215936",
+  slot: ""            // ← PUT YOUR AD UNIT ID HERE, e.g. "1234567890"
+};
+
 /* Social links used by the "Coming soon" boxes */
 const SITE_LINKS = {
   youtube: "https://www.youtube.com/@carbodiummc?sub_confirmation=1",
@@ -359,6 +374,25 @@ const SITE_LINKS = {
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
   });
+
+  /* ---------- AdSense ad spaces ---------- */
+  if (ADS.slot && ADS.client) {
+    document.querySelectorAll(".ad-slot").forEach(function (box) {
+      box.classList.add("ad-on");
+      box.innerHTML =
+        '<span class="ad-label">Advertisement</span>' +
+        '<ins class="adsbygoogle" style="display:block" data-ad-client="' + ADS.client + '" data-ad-slot="' + ADS.slot +
+        '" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      // Collapse the space again if Google has no ad to show
+      var ins = box.querySelector("ins");
+      if ("MutationObserver" in window) {
+        new MutationObserver(function () {
+          if (ins.getAttribute("data-ad-status") === "unfilled") box.classList.add("ad-unfilled");
+        }).observe(ins, { attributes: true, attributeFilter: ["data-ad-status"] });
+      }
+    });
+  }
 
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINE = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;

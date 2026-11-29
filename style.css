@@ -275,8 +275,25 @@ main { display: block; padding-top: var(--nav-h); }
 .notfound .code { font-family: var(--head); font-size: clamp(4rem, 20vw, 8rem); line-height: 1; color: var(--cyan); margin-bottom: 10px; }
 
 /* ---------- Ad slots: hidden while empty ---------- */
-.ad-slot { margin: 24px auto; text-align: center; min-height: 90px; max-width: 970px; }
-.ad-slot:empty { display: none; }
+.ad-slot:empty, .ad-slot.ad-unfilled { display: none; }
+/* Reserved space so the page doesn't jump when an ad loads */
+.ad-slot.ad-on {
+  display: block; max-width: 1000px; margin: 28px auto; padding: 8px var(--gutter) 12px;
+  min-height: 300px; text-align: center; position: relative; z-index: 1;
+}
+.ad-slot.ad-on::before {
+  content: ""; position: absolute; left: var(--gutter); right: var(--gutter); top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-2), transparent);
+}
+.ad-label {
+  display: block; margin: 4px 0 8px; font-size: .68rem; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: #5f7389;
+}
+.ad-slot ins { min-height: 250px; }
+@media (min-width: 768px) {
+  .ad-slot.ad-on { min-height: 130px; }
+  .ad-slot ins { min-height: 90px; }
+}
 
 /* ---------- Footer ---------- */
 .site-footer { margin-top: 30px; padding: 44px 0 24px; border-top: 1px solid var(--line); background: var(--bg-2); font-size: .94rem; }
