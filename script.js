@@ -5,8 +5,8 @@
 /* =========================================================================
    PROJECTS — THE ONE PLACE TO ADD / EDIT YOUR ADDONS, MAPS AND SKINS
    -------------------------------------------------------------------------
-   Every card on the home page (and the "More addons" cards and footer
-   links) is built from this list. To add something new:
+   Every card on the home page, the "More from CarbodiumMc" cards, the
+   project counts and the footer links are built from this list. To add something new:
 
      1. Copy one { ... } block below and change the values.
         type:  "addon" -> shows in "Mods & Addons", page lives in /addons/
@@ -14,80 +14,201 @@
                "skin"  -> shows in "Skins",         page lives in /skins/
         slug:  the page's file name without ".html"
                (e.g. slug "smart-miner" + type "addon" = addons/smart-miner.html)
-     2. Make the page: copy an existing page (e.g. addons/smart-miner.html)
-        into the right folder, rename it to <slug>.html and edit the text.
-        If you make a /maps/ or /skins/ page, the "../" links inside still work.
+        image: a 640px-wide picture in images/projects/ (webp, jpg or png)
+     2. Make the page: copy an existing page in the same folder
+        (e.g. addons/smart-miner.html), rename it to <slug>.html and edit
+        the title, description, download links and text.
      3. Add the new page's URL to sitemap.xml.
 
-   Order here = order on the website. Maps and Skins show
-   "Coming soon" until they have at least one entry.
+   Order here = order on the website.
    ========================================================================= */
 const PROJECTS = [
   {
-    type: "addon",
-    slug: "java-craft",              // page file: addons/java-craft.html
-    name: "Java Craft",
-    version: "1.0.0",
-    bedrock: "1.26+",
-    badge: "NEW",               // "NEW", "FINAL" or "" for none
-    category: "Combat",
-    image: "images/addons/java-craft-cover.svg",
-    description: "Java Edition combat for Bedrock: attack cooldown, sweep attacks, critical hits and shields."
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "smart-builder",
+    name: "Smart Builder",
+    version: "2.2.1",
+    mc: "Bedrock 26.10 – 26.30",
+    badge: "UPDATED",
+    category: "Building",
+    image: "images/projects/smart-builder-card.webp",
+    description: "Advanced construction and world editing: shapes, patterns, structures, blueprints and undo/redo."
   },
   {
-    type: "addon",
-    slug: "better-minimap",              // page file: addons/better-minimap.html
-    name: "Better Minimap",
-    version: "1.0.0",
-    bedrock: "1.26+",
-    badge: "NEW",               // "NEW", "FINAL" or "" for none
-    category: "Utility",
-    image: "images/addons/better-minimap-cover.svg",
-    description: "A terrain minimap with themes, fog of war, waypoints and multiplayer support."
-  },
-  {
-    type: "addon",
-    slug: "smart-miner",              // page file: addons/smart-miner.html
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "smart-miner",
     name: "Smart Miner",
     version: "1.3.0",
-    bedrock: "1.21.60+",
-    badge: "",               // "NEW", "FINAL" or "" for none
-    category: "Technology",
-    image: "images/addons/smart-miner-cover.svg",
-    description: "Automated mining with tools, machine blocks, drone tiers, new ores, upgrades and an in-game guide."
+    mc: "Bedrock 1.21.60+ (tested to 26.30)",
+    badge: "NEW",
+    category: "Mining",
+    image: "images/projects/smart-miner-card.webp",
+    description: "A complete mining overhaul: multi-block tools, ore scanner, machines, drones, new ores and progression."
   },
   {
-    type: "addon",
-    slug: "smart-storage",              // page file: addons/smart-storage.html
-    name: "Smart Storage",
-    version: "Final release",
-    bedrock: "1.26+",
-    badge: "FINAL",               // "NEW", "FINAL" or "" for none
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "smart-storage-remastered",
+    name: "Smart Storage Remastered",
+    version: "Final",
+    mc: "Bedrock 26.0 – 26.30",
+    badge: "",
     category: "Storage",
-    image: "images/addons/smart-storage-cover.svg",
-    description: "Tiered storage, specialized drawers, automation pipelines, portable wireless access and upgrade modules."
+    image: "images/projects/smart-storage-remastered-card.webp",
+    description: "Tiered smart chests, drawers, searchable storage networks, wireless access, backpacks and automation."
   },
   {
-    type: "addon",
-    slug: "smart-builder",              // page file: addons/smart-builder.html
-    name: "Smart Builder",
-    version: "Latest",
-    bedrock: "1.26+",
-    badge: "",               // "NEW", "FINAL" or "" for none
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "smart-rail-builder",
+    name: "Smart Rail Builder",
+    version: "2.0.0",
+    mc: "Bedrock 1.21.132 – 26.30",
+    badge: "",
     category: "Building",
-    image: "images/addons/smart-builder-cover.svg",
-    description: "A build wand with a 65-tool menu. Survival-safe, multiplayer-safe and doesn't freeze the game."
+    image: "images/projects/smart-rail-builder-card.webp",
+    description: "Automatically build railways: straight tracks, bridges and tunnels, with inventory and safety checks."
   },
   {
-    type: "addon",
-    slug: "better-farming",              // page file: addons/better-farming.html
-    name: "Better Farming",
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "ryzen-dynamic-lights",
+    name: "Ryzen Dynamic Lights",
+    version: "2",
+    mc: "Bedrock 26.30",
+    badge: "",
+    category: "Lighting",
+    image: "images/projects/ryzen-dynamic-lights-card.webp",
+    description: "Hold a torch, lantern or other light source and the light follows you. Includes 5 miner helmets."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "ryzen-glowing-ores",
+    name: "Ryzen Glowing Ores",
+    version: "4.1",
+    mc: "Bedrock 1.21 – 26.30",
+    badge: "",
+    category: "Visual",
+    image: "images/projects/ryzen-glowing-ores-card.webp",
+    description: "Every exposed ore emits real light, so you can spot veins across a cave. 19 ore types supported."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "ryzen-map-plus",
+    name: "Ryzen Map+",
+    version: "2.0",
+    mc: "Bedrock 26.30",
+    badge: "",
+    category: "Navigation",
+    image: "images/projects/ryzen-map-plus-card.webp",
+    description: "A live compass, coordinates and colored waypoints HUD, with an automatic death marker."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "ryzen-backpacks",
+    name: "Ryzen Backpacks",
+    version: "2",
+    mc: "Bedrock 26.10 – 26.30",
+    badge: "",
+    category: "Storage",
+    image: "images/projects/ryzen-backpacks-card.webp",
+    description: "Simple portable storage with 12 craftable backpack tiers, from 9 to 54 slots."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "ryzen-hud-plus",
+    name: "Ryzen HUD+",
     version: "Latest",
-    bedrock: "1.26+",
-    badge: "",               // "NEW", "FINAL" or "" for none
-    category: "Farming",
-    image: "images/addons/better-farming-cover.svg",
-    description: "35 crops, machines, a food chain system, automation, a farm-area plougher, drones and solar energy."
+    mc: "Bedrock 26.30",
+    badge: "",
+    category: "Interface",
+    image: "images/projects/ryzen-hud-plus-card.webp",
+    description: "A customizable HUD: coordinates, compass, biome, weather, vitals, durability and active effects."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "custom-swords",
+    name: "Custom Swords",
+    version: "Latest",
+    mc: "Bedrock 26.30",
+    badge: "",
+    category: "Combat",
+    image: "images/projects/custom-swords-card.webp",
+    description: "16 unique swords, each with its own active ability, on-hit effect, recipe and visual effects."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "wayfinder-hud-plus",
+    name: "Wayfinder HUD+",
+    version: "1.0.0",
+    mc: "Bedrock 26.10 – 26.30",
+    badge: "",
+    category: "Navigation",
+    image: "images/projects/wayfinder-hud-plus-card.webp",
+    description: "A lightweight circular minimap with real-time terrain, compass, coordinates and biome display."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "ryzen-vein-miner",
+    name: "Ryzen Vein Miner",
+    version: "Latest",
+    mc: "Bedrock 26.3 – 26.30",
+    badge: "",
+    category: "Mining",
+    image: "images/projects/ryzen-vein-miner-card.webp",
+    description: "Break one ore block and the whole connected vein comes with it, just like vanilla, only faster."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "ryzen-miner-helmets",
+    name: "Ryzen Miner Helmets",
+    version: "Latest",
+    mc: "Bedrock 26.0 – 26.30",
+    badge: "",
+    category: "Equipment",
+    image: "images/projects/ryzen-miner-helmets-card.webp",
+    description: "Six miner helmets, Leather to Netherite, that work like vanilla armor and light your way."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "ryzen-tree-capitator",
+    name: "Ryzen Tree Capitator",
+    version: "Latest",
+    mc: "Bedrock 1.21.132 – 26.30",
+    badge: "",
+    category: "Utility",
+    image: "images/projects/ryzen-tree-capitator-card.webp",
+    description: "Break one log and the whole tree comes down. Player-built structures are left alone."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
+    slug: "health-bar",
+    name: "Health Bar",
+    version: "3",
+    mc: "Bedrock 26.30",
+    badge: "",
+    category: "Interface",
+    image: "images/projects/health-bar-card.webp",
+    description: "A color-coded health display above every mob and player within 64 blocks."
+  },
+  {
+    type: "map",     // "addon", "map" or "skin"
+    slug: "skyblock-survival",
+    name: "Skyblock Survival",
+    version: "Latest",
+    mc: "Bedrock",
+    badge: "NEW",
+    category: "Survival map",
+    image: "images/projects/skyblock-survival-card.webp",
+    description: "Start on a tiny floating island and expand into Forest, Desert, Snow, Jungle, Nether and End islands."
+  },
+  {
+    type: "skin",    // "addon", "map" or "skin"
+    slug: "modern-fits-skinpack",
+    name: "Modern Fits Skin Pack",
+    version: "100 skins",
+    mc: "Bedrock",
+    badge: "NEW",
+    category: "Skin pack",
+    image: "images/projects/modern-fits-skinpack-card.webp",
+    description: "100 modern fashion skins: streetwear, aesthetic, formal, sports, gothic and matching couple skins."
   }
 
   /* ---- EXAMPLE MAP (remove the slash-star and star-slash around it to use it) ----
@@ -96,10 +217,10 @@ const PROJECTS = [
     slug: "my-adventure-map",            // page file: maps/my-adventure-map.html
     name: "My Adventure Map",
     version: "1.0.0",
-    bedrock: "1.26+",
     badge: "NEW",
     category: "Adventure",
-    image: "images/maps/my-adventure-map-cover.jpg",
+    mc: "Bedrock 26.30",
+    image: "images/projects/my-adventure-map-card.webp",
     description: "A short one-line description of the map."
   }
   ---- */
@@ -110,10 +231,10 @@ const PROJECTS = [
     slug: "cyber-skin-pack",             // page file: skins/cyber-skin-pack.html
     name: "Cyber Skin Pack",
     version: "1.0.0",
-    bedrock: "1.26+",
     badge: "NEW",
     category: "Skin Pack",
-    image: "images/skins/cyber-skin-pack-cover.jpg",
+    mc: "Bedrock 26.30",
+    image: "images/projects/cyber-skin-pack-card.webp",
     description: "A short one-line description of the skins."
   }
   ---- */
@@ -173,41 +294,35 @@ const SITE_LINKS = {
   /* ---------- Project cards ---------- */
   function card(p) {
     var info = TYPE_INFO[p.type] || TYPE_INFO.addon;
-    var badge = p.badge
-      ? '<span class="badge' + (p.badge === "FINAL" ? " final" : "") + '">' + esc(p.badge) + "</span>"
-      : "";
+    var img = ROOT + esc(p.image);
     var version = /^\d/.test(p.version) ? "v" + p.version : p.version;
     return (
-      '<article class="panel addon-card glow-hover reveal">' +
-        '<a class="card-link" href="' + pageUrl(p) + '">' +
-          '<div class="thumb">' + badge +
-            '<img src="' + ROOT + esc(p.image) + '" width="1280" height="720" loading="lazy" alt="' +
-              esc(p.name) + " Minecraft Bedrock " + info.label + '">' +
-          "</div>" +
-          '<div class="card-body">' +
-            "<h3>" + esc(p.name) + "</h3>" +
-            "<p>" + esc(p.description) + "</p>" +
-            '<div class="card-meta">' +
-              '<span class="chip">' + esc(p.category) + "</span>" +
-              '<span class="chip">' + esc(version) + "</span>" +
-              '<span class="chip">MC ' + esc(p.bedrock) + "</span>" +
-            "</div>" +
-            '<span class="card-cta">' + info.cta + " →</span>" +
-          "</div>" +
-        "</a>" +
-      "</article>"
+      '<a class="card reveal" href="' + pageUrl(p) + '">' +
+        '<div class="media">' +
+          (p.badge ? '<span class="tag">' + esc(p.badge) + "</span>" : "") +
+          '<img class="blur" src="' + img + '" alt="" aria-hidden="true" loading="lazy">' +
+          '<img class="fg" src="' + img + '" width="640" height="360" loading="lazy" alt="' +
+            esc(p.name) + " – Minecraft Bedrock " + info.label + '">' +
+        "</div>" +
+        '<div class="card-body">' +
+          '<div class="card-meta">' + esc(p.category) + '<span class="sep">/</span>' + esc(version) + "</div>" +
+          '<h3 class="card-title">' + esc(p.name) + "</h3>" +
+          "<p>" + esc(p.description) + "</p>" +
+          '<div class="card-foot">' + info.cta + " →</div>" +
+        "</div>" +
+      "</a>"
     );
   }
 
   function comingSoon(type) {
     var info = TYPE_INFO[type] || TYPE_INFO.addon;
     return (
-      '<div class="panel coming-soon reveal">' +
-        "<h3>" + info.label.charAt(0).toUpperCase() + info.label.slice(1) + "s coming soon</h3>" +
-        "<p>I'm working on new " + info.label + "s. Subscribe or join the Discord to hear first when they drop.</p>" +
-        '<div class="btn-row center">' +
+      '<div class="panel coming-soon">' +
+        "<h3>New " + info.label + "s are in development</h3>" +
+        "<p>Subscribe or join the Discord to hear about new releases first.</p>" +
+        '<div class="btn-row">' +
           '<a class="btn btn-yt" href="' + SITE_LINKS.youtube + '" target="_blank" rel="noopener">Subscribe</a>' +
-          '<a class="btn btn-outline" href="' + SITE_LINKS.discord + '" target="_blank" rel="noopener">Join Discord</a>' +
+          '<a class="btn btn-secondary" href="' + SITE_LINKS.discord + '" target="_blank" rel="noopener">Join Discord</a>' +
         "</div>" +
       "</div>"
     );
@@ -217,19 +332,25 @@ const SITE_LINKS = {
     var type = grid.getAttribute("data-type") || "addon";
     var exclude = grid.getAttribute("data-exclude");
     var limit = parseInt(grid.getAttribute("data-limit"), 10) || Infinity;
-    var list = PROJECTS.filter(function (p) {
-      return p.type === type && p.slug !== exclude;
-    });
+    var list = PROJECTS.filter(function (p) { return p.type === type && p.slug !== exclude; });
     if (limit !== Infinity) {
-      // Show a different selection of "more" items on each visit
+      // "More from CarbodiumMc": a different selection on each visit
       list = list.sort(function () { return Math.random() - 0.5; }).slice(0, limit);
     }
     grid.innerHTML = list.length ? list.map(card).join("") : comingSoon(type);
   });
 
-  /* ---------- Footer addon links ---------- */
-  document.querySelectorAll("[data-addon-links]").forEach(function (ul) {
-    ul.innerHTML = PROJECTS.filter(function (p) { return p.type === "addon"; }).map(function (p) {
+  /* ---------- Project counts ---------- */
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var t = el.getAttribute("data-count");
+    var n = PROJECTS.filter(function (p) { return p.type === t; }).length;
+    el.textContent = n + (n === 1 ? " project" : " projects");
+  });
+  document.querySelectorAll("[data-count-total]").forEach(function (el) { el.textContent = PROJECTS.length; });
+
+  /* ---------- Footer links (first 6 addons) ---------- */
+  document.querySelectorAll("[data-footer-links]").forEach(function (ul) {
+    ul.innerHTML = PROJECTS.filter(function (p) { return p.type === "addon"; }).slice(0, 6).map(function (p) {
       return '<li><a href="' + pageUrl(p) + '">' + esc(p.name) + "</a></li>";
     }).join("");
   });
@@ -255,22 +376,4 @@ const SITE_LINKS = {
     items.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  /* ---------- Screenshot lightbox ---------- */
-  var gallery = document.querySelector(".gallery");
-  if (gallery && typeof HTMLDialogElement === "function") {
-    var dlg = document.createElement("dialog");
-    dlg.className = "lightbox";
-    dlg.innerHTML = '<img alt=""><button type="button" aria-label="Close">×</button>';
-    document.body.appendChild(dlg);
-    var big = dlg.querySelector("img");
-    dlg.querySelector("button").addEventListener("click", function () { dlg.close(); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-    gallery.addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-full]");
-      if (!btn) return;
-      big.src = btn.getAttribute("data-full");
-      big.alt = btn.querySelector("img").alt;
-      dlg.showModal();
-    });
-  }
 })();
