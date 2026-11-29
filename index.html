@@ -48,6 +48,14 @@
   "description": "Free Minecraft Bedrock addons, maps and skins by CarbodiumMc.",
   "publisher": {
     "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://strangerunknown353-web.github.io/index.html?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
   }
 }
   </script>
@@ -188,9 +196,12 @@
         <img src="images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
         <span class="brand-name">Carbodium<span>Mc</span></span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
         <span></span><span></span><span></span>
-      </button>
+        </button>
+      </div>
       <nav class="site-nav" id="site-menu" aria-label="Main">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
@@ -209,7 +220,7 @@
   <main id="main">
     <section class="hero">
       <div class="container">
-        <div class="hero-banner reveal">
+        <div class="hero-banner scan reveal">
           <picture>
             <source media="(max-width: 700px)" srcset="images/banner-800.webp">
             <img src="images/banner-1600.webp" width="1600" height="640" fetchpriority="high"
@@ -221,6 +232,11 @@
           <h1>Free Minecraft Bedrock Addons, Maps &amp; Skins</h1>
           <p class="tagline">Create<span class="dot">•</span>Develop<span class="dot">•</span>Innovate</p>
           <p class="subtitle">Gaming • Software • Digital Development</p>
+          <form class="hero-search" role="search" action="index.html" data-search-form>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" name="q" placeholder="Search addons, maps and skins…" aria-label="Search addons, maps and skins" autocomplete="off">
+            <kbd>/</kbd>
+          </form>
           <div class="btn-row">
             <a class="btn btn-primary" href="#addons">Browse projects</a>
             <a class="btn btn-secondary" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe on YouTube</a>

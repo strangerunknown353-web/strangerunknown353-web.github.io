@@ -360,9 +360,17 @@ const SITE_LINKS = {
     el.textContent = new Date().getFullYear();
   });
 
-  /* ---------- Fade-in on scroll ---------- */
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FINE = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------- Fade-in on scroll (cards appear one after another) ---------- */
+  document.querySelectorAll("[data-project-grid], .why-grid, .cat-links, .stats").forEach(function (group) {
+    Array.prototype.forEach.call(group.querySelectorAll(".reveal, .card, .why-item, .cat-link, .stat"), function (el, n) {
+      el.style.transitionDelay = Math.min(n, 8) * 70 + "ms";
+    });
+  });
   var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !REDUCED) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -375,5 +383,242 @@ const SITE_LINKS = {
   } else {
     items.forEach(function (el) { el.classList.add("is-visible"); });
   }
+
+  /* ---------- Header + scroll progress bar ---------- */
+  var header = document.querySelector(".site-header");
+  var bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  document.body.appendChild(bar);
+  var ticking = false;
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+    if (header) header.classList.toggle("scrolled", h.scrollTop > 10);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  /* ---------- Count-up numbers in the stats bar ---------- */
+  if (!REDUCED && "IntersectionObserver" in window) {
+    var countIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countIO.unobserve(entry.target);
+        var el = entry.target, text = el.textContent, m = text.match(/^(\d+)(.*)$/);
+        if (!m) return;
+        var end = +m[1], rest = m[2], t0 = null;
+        (function step(t) {
+          if (!t0) t0 = t;
+          var p = Math.min((t - t0) / 900, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + rest;
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".stat b").forEach(function (el) { countIO.observe(el); });
+  }
+
+  /* ---------- Card spotlight + tilt (mouse/trackpad only) ---------- */
+  if (FINE && !REDUCED) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target.closest && e.target.closest(".card, .cat-link, .panel, .social-card");
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.setProperty("--mx", x + "px");
+      card.style.setProperty("--my", y + "px");
+      if (card.classList.contains("card")) {
+        var rx = ((y / r.height) - 0.5) * -5, ry = ((x / r.width) - 0.5) * 5;
+        card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)";
+      }
+    }, { passive: true });
+    document.addEventListener("pointerout", function (e) {
+      var card = e.target.closest && e.target.closest(".card");
+      if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
+    });
+  }
+
+  /* ---------- Floating particles background (desktop + tablet) ---------- */
+  if (!REDUCED && window.innerWidth >= 700 && document.createElement("canvas").getContext) {
+    var cv = document.createElement("canvas");
+    cv.className = "particles";
+    cv.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(cv, document.body.firstChild);
+    var ctx = cv.getContext("2d"), dots = [], W, H, DPR = Math.min(window.devicePixelRatio || 1, 2);
+    function size() {
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * DPR; cv.height = H * DPR;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    size();
+    window.addEventListener("resize", size);
+    for (var k = 0; k < 38; k++) {
+      dots.push({ x: Math.random() * W, y: Math.random() * H, s: 1 + Math.random() * 2.5,
+                  v: 0.12 + Math.random() * 0.35, a: 0.15 + Math.random() * 0.45, d: Math.random() * 6.28 });
+    }
+    var running = true;
+    document.addEventListener("visibilitychange", function () {
+      running = !document.hidden;
+      if (running) requestAnimationFrame(draw);
+    });
+    function draw() {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      for (var n = 0; n < dots.length; n++) {
+        var p = dots[n];
+        p.y -= p.v; p.d += 0.01; p.x += Math.sin(p.d) * 0.15;
+        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+        ctx.fillStyle = "rgba(34,228,255," + (p.a * (0.6 + 0.4 * Math.sin(p.d * 2))) + ")";
+        ctx.fillRect(p.x, p.y, p.s, p.s);   // square = pixel-style particle
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  /* =======================================================================
+     SITE SEARCH
+     Searches everything in PROJECTS plus the pages below. Open it with the
+     search button, the box on the home page, "/" or Ctrl+K.
+     ======================================================================= */
+  var PAGES = [
+    { name: "Install Guide", url: "install.html", meta: "Guide", description: "How to install .mcaddon, .mcpack and .mcworld files on Android, iOS and Windows." },
+    { name: "About CarbodiumMc", url: "about.html", meta: "Page", description: "About the creator, plus YouTube, CurseForge, MCPEDL and Discord links." },
+    { name: "Contact", url: "contact.html", meta: "Page", description: "Support, bug reports and social links." },
+    { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." }
+  ];
+  var TYPE_LABEL = { addon: "Addon", map: "Map", skin: "Skin pack" };
+
+  var overlay = document.createElement("div");
+  overlay.className = "search-overlay";
+  overlay.hidden = true;
+  overlay.innerHTML =
+    '<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">' +
+      '<div class="search-field">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input type="search" placeholder="Search addons, maps, skins…" aria-label="Search the site" autocomplete="off" spellcheck="false">' +
+        '<button type="button" class="search-close" aria-label="Close search">Esc</button>' +
+      "</div>" +
+      '<div class="search-results" role="listbox"></div>' +
+      '<div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>' +
+    "</div>";
+  document.body.appendChild(overlay);
+  var sInput = overlay.querySelector("input");
+  var sResults = overlay.querySelector(".search-results");
+  var active = 0, current = [];
+
+  function norm(t) { return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+
+  function search(q) {
+    var words = norm(q).split(/\s+/).filter(Boolean);
+    var pool = PROJECTS.map(function (p) {
+      return { name: p.name, url: pageUrl(p), img: ROOT + p.image,
+               meta: (TYPE_LABEL[p.type] || "Addon") + " · " + p.category, description: p.description,
+               hay: norm([p.name, p.category, p.type, TYPE_LABEL[p.type], p.description, p.mc].join(" ")) };
+    }).concat(PAGES.map(function (p) {
+      return { name: p.name, url: ROOT + p.url, meta: p.meta, description: p.description,
+               hay: norm([p.name, p.meta, p.description].join(" ")) };
+    }));
+    if (!words.length) return pool.slice(0, 8);
+    return pool.map(function (it) {
+      var name = norm(it.name), score = 0;
+      for (var w = 0; w < words.length; w++) {
+        var word = words[w];
+        if (it.hay.indexOf(word) < 0) return null;          // every word must match
+        if (name.indexOf(word) === 0) score += 6;
+        else if (name.indexOf(" " + word) >= 0) score += 4;
+        else if (name.indexOf(word) >= 0) score += 3;
+        else score += 1;
+      }
+      it.score = score;
+      return it;
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; });
+  }
+
+  function mark(text, q) {
+    var out = esc(text);
+    norm(q).split(/\s+/).filter(Boolean).forEach(function (w) {
+      out = out.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>");
+    });
+    return out;
+  }
+
+  function render() {
+    var q = sInput.value.trim();
+    current = search(q);
+    active = 0;
+    if (!current.length) {
+      sResults.innerHTML = '<p class="search-empty">No results for “' + esc(q) + '”. Try “miner”, “storage” or “map”.</p>';
+      return;
+    }
+    sResults.innerHTML = (q ? "" : '<p class="search-label">Popular</p>') + current.map(function (it, n) {
+      return '<a class="search-item' + (n === 0 ? " active" : "") + '" role="option" href="' + it.url + '">' +
+        (it.img ? '<img src="' + esc(it.img) + '" alt="" width="64" height="36" loading="lazy">'
+                : '<span class="search-icon" aria-hidden="true">→</span>') +
+        '<span class="search-text"><b>' + mark(it.name, q) + "</b><small>" + esc(it.meta) + " — " + mark(it.description, q) + "</small></span>" +
+      "</a>";
+    }).join("");
+  }
+
+  function setActive(n) {
+    var els = sResults.querySelectorAll(".search-item");
+    if (!els.length) return;
+    active = (n + els.length) % els.length;
+    els.forEach(function (el, k) { el.classList.toggle("active", k === active); });
+    els[active].scrollIntoView({ block: "nearest" });
+  }
+
+  var lastFocus = null;
+  function openSearch(text) {
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add("search-open");
+    sInput.value = text || "";
+    render();
+    sInput.focus();
+    requestAnimationFrame(function () { overlay.classList.add("show"); });
+  }
+  function closeSearch() {
+    overlay.classList.remove("show");
+    document.documentElement.classList.remove("search-open");
+    setTimeout(function () { overlay.hidden = true; }, 160);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  sInput.addEventListener("input", render);
+  sInput.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === "Enter") {
+      var el = sResults.querySelectorAll(".search-item")[active];
+      if (el) { e.preventDefault(); window.location.href = el.href; }
+    }
+  });
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeSearch(); });
+  overlay.querySelector(".search-close").addEventListener("click", closeSearch);
+  document.addEventListener("keydown", function (e) {
+    var typing = /input|textarea|select/i.test((e.target.tagName || "")) || e.target.isContentEditable;
+    if (!overlay.hidden && e.key === "Escape") { closeSearch(); return; }
+    if (overlay.hidden && ((e.key === "/" && !typing) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"))) {
+      e.preventDefault();
+      openSearch("");
+    }
+  });
+  document.querySelectorAll("[data-search-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openSearch(""); });
+  });
+  // Home page search box: typing in it opens the search panel
+  document.querySelectorAll("[data-search-form]").forEach(function (form) {
+    var inp = form.querySelector("input");
+    form.addEventListener("submit", function (e) { e.preventDefault(); openSearch(inp.value); });
+    inp.addEventListener("focus", function () { inp.blur(); openSearch(inp.value); });
+  });
+  // Support links like index.html?q=miner (used by Google's sitelinks search box)
+  var qParam = new URLSearchParams(window.location.search).get("q");
+  if (qParam) openSearch(qParam);
 
 })();

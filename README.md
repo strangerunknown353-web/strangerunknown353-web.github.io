@@ -26,3 +26,7 @@ Plain HTML + CSS + a little JavaScript. No build step: edit a file, push, and Gi
 - Videos: search for `YOUTUBE VIDEO` in a project page.
 - Screenshots gallery: search for `SCREENSHOTS` in a project page.
 - AdSense: the script is in every page's `<head>` (Auto ads). Manual ad units go in the `AD SLOT` boxes.
+
+## Search
+The search panel (header button, home page box, `/` or Ctrl+K) searches everything in `PROJECTS` plus the pages
+listed in `PAGES` in `script.js`. New projects show up in search automatically.
