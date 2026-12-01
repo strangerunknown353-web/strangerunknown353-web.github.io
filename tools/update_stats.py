@@ -37,13 +37,21 @@ def read_mcpedl(url):
     with urllib.request.urlopen(req, timeout=30) as r:
         html = r.read().decode("utf-8", "replace")
     nuxt = html[html.find("__NUXT__"):]
-    dl = re.search(r"download_count:(\d+)", nuxt)
     rating = re.search(r'submission-header__rating">.*?</svg>\s*([\d.]+)\s*</div>', html, re.S)
     updated = re.search(r'update_date:"(\d{4}-\d\d-\d\d)', nuxt)
-    if not dl:
+    downloads = None
+    dl = re.search(r"download_count:(\d+)", nuxt)          # exact number, when MCPEDL includes it
+    if dl:
+        downloads = int(dl.group(1))
+    else:                                                   # otherwise the visible "5.1k downloads" label
+        badge = re.search(r'submission-header__downloads">.*?</svg>\s*([\d.]+)\s*([kKmM]?)\s*downloads', html, re.S)
+        if badge:
+            mult = {"": 1, "k": 1000, "m": 1000000}[badge.group(2).lower()]
+            downloads = int(round(float(badge.group(1)) * mult))
+    if downloads is None:
         raise ValueError("download count not found")
     return {
-        "downloads": int(dl.group(1)),
+        "downloads": downloads,
         "rating": float(rating.group(1)) if rating else None,
         "updated": updated.group(1) if updated else None,
     }

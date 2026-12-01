@@ -190,11 +190,22 @@ const PROJECTS = [
   },
   {
     type: "map",     // "addon", "map" or "skin"
+    slug: "oneblock-beyond",
+    name: "ONEBLOCK: BEYOND",
+    version: "1.0",
+    mc: "Bedrock",
+    badge: "NEW",
+    category: "OneBlock map",
+    image: "images/projects/oneblock-beyond-card.webp",
+    description: "Start on a single block in the void, break it for resources and progress through 30+ unique phases."
+  },
+  {
+    type: "map",     // "addon", "map" or "skin"
     slug: "skyblock-survival",
     name: "Skyblock Survival",
     version: "Latest",
     mc: "Bedrock",
-    badge: "NEW",
+    badge: "",
     category: "Survival map",
     image: "images/projects/skyblock-survival-card.webp",
     description: "Start on a tiny floating island and expand into Forest, Desert, Snow, Jungle, Nether and End islands."
