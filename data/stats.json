@@ -1,50 +1,50 @@
 {
- "checked": "2026-12-01T18:16Z",
+ "checked": "2026-12-02T15:13Z",
  "projects": {
   "custom-swords": {
-   "downloads": 5249,
+   "downloads": 5280,
    "rating": 5.0,
    "source": "https://mcpedl.com/custom-swords-addon/",
    "updated": "2026-11-30"
   },
   "health-bar": {
-   "downloads": 9033,
+   "downloads": 9045,
    "rating": 2.6,
    "source": "https://mcpedl.com/health-bar-veyron/",
    "updated": "2026-11-30"
   },
   "modern-fits-skinpack": {
-   "downloads": 34,
+   "downloads": 37,
    "rating": 5.0,
    "source": "https://mcpedl.com/modern-fits-skinpack/",
    "updated": "2026-11-23"
   },
   "oneblock-beyond": {
-   "downloads": 3,
+   "downloads": 84,
    "rating": 5.0,
    "source": "https://mcpedl.com/oneblock-beyond/",
    "updated": "2026-12-01"
   },
   "ryzen-backpacks": {
-   "downloads": 13588,
+   "downloads": 13605,
    "rating": 3.5,
    "source": "https://mcpedl.com/ryzenbackpacks/",
    "updated": "2026-11-30"
   },
   "ryzen-dynamic-lights": {
-   "downloads": 7704,
+   "downloads": 7751,
    "rating": 5.0,
    "source": "https://mcpedl.com/ryzen-dynamic-lights/",
    "updated": "2026-11-30"
   },
   "ryzen-glowing-ores": {
-   "downloads": 22181,
+   "downloads": 22214,
    "rating": 4.0,
    "source": "https://mcpedl.com/ryzen-glowing-ores/",
    "updated": "2026-11-30"
   },
   "ryzen-hud-plus": {
-   "downloads": 2625,
+   "downloads": 2631,
    "rating": 4.2,
    "source": "https://mcpedl.com/ryzenhud/",
    "updated": "2026-11-30"
@@ -56,19 +56,19 @@
    "updated": "2026-10-13"
   },
   "ryzen-miner-helmets": {
-   "downloads": 1602,
+   "downloads": 1610,
    "rating": 4.5,
    "source": "https://mcpedl.com/ryzenminerhelmets/",
    "updated": "2026-11-30"
   },
   "ryzen-tree-capitator": {
-   "downloads": 3784,
+   "downloads": 3811,
    "rating": 5.0,
    "source": "https://mcpedl.com/ryzentreecapitator/",
    "updated": "2026-11-30"
   },
   "ryzen-vein-miner": {
-   "downloads": 2254,
+   "downloads": 2274,
    "rating": 4.0,
    "source": "https://mcpedl.com/ryzenveinminer/",
    "updated": "2026-11-30"
@@ -80,19 +80,19 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 7981,
-   "rating": 4.5,
+   "downloads": 8112,
+   "rating": 4.4,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-11-25"
   },
   "smart-miner": {
-   "downloads": 413,
+   "downloads": 437,
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
    "updated": "2026-11-15"
   },
   "smart-rail-builder": {
-   "downloads": 3884,
+   "downloads": 3903,
    "rating": 2.7,
    "source": "https://mcpedl.com/smart-rail-builder/",
    "updated": "2026-11-30"
@@ -110,5 +110,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 119850
+ "total_downloads": 120309
 }
