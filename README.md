@@ -36,4 +36,5 @@ listed in `PAGES` in `script.js`. New projects show up in search automatically.
 `data/stats.json` holds each project's downloads, MCPEDL star rating and last-update date.
 `.github/workflows/update-stats.yml` refreshes it every 3 hours by running `tools/update_stats.py`,
 which reads the MCPEDL link on each project page (new pages are tracked automatically).
+It also keeps 40 days of daily download history, used for the "+N this week" numbers and the Trending row.
 Run it by hand any time: GitHub → Actions → "Update download stats" → Run workflow.

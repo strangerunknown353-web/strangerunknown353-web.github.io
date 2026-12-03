@@ -332,6 +332,10 @@ const SITE_LINKS = {
     var d = new Date(iso + "T12:00:00Z");
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
+  function gainLabel(st) {
+    var days = (Date.now() - new Date(st.gain_since + "T12:00:00Z")) / 864e5;
+    return days >= 6 ? "this week" : "since " + fmtDate(st.gain_since).replace(/, \d{4}$/, "");
+  }
   function stars(r) {
     if (r == null) return "";
     var pct = Math.max(0, Math.min(100, r / 5 * 100));
@@ -348,6 +352,7 @@ const SITE_LINKS = {
     var facts = [];
     if (st.downloads != null) facts.push('<span class="dl">' + fmtCount(st.downloads) + " downloads</span>");
     if (st.rating != null) facts.push('<span class="rt">' + stars(st.rating) + " " + st.rating.toFixed(1) + "</span>");
+    if (st.gain > 0) facts.push('<span class="gain" title="Downloads gained since ' + fmtDate(st.gain_since) + '">+' + fmtCount(st.gain) + " " + gainLabel(st) + "</span>");
     return (
       '<a class="card" href="' + pageUrl(p) + '">' +
         '<div class="media">' +
@@ -378,7 +383,8 @@ const SITE_LINKS = {
     downloads: function (a, b) { return ((STATS[b.slug] || {}).downloads || 0) - ((STATS[a.slug] || {}).downloads || 0); },
     updated: function (a, b) { return ((STATS[b.slug] || {}).updated || "").localeCompare((STATS[a.slug] || {}).updated || ""); },
     rating: function (a, b) { return ((STATS[b.slug] || {}).rating || 0) - ((STATS[a.slug] || {}).rating || 0); },
-    name: function (a, b) { return a.name.localeCompare(b.name); }
+    name: function (a, b) { return a.name.localeCompare(b.name); },
+    trending: function (a, b) { return ((STATS[b.slug] || {}).gain || 0) - ((STATS[a.slug] || {}).gain || 0); }
   };
 
   function renderGrid(grid) {
@@ -388,7 +394,7 @@ const SITE_LINKS = {
     var cat = grid.getAttribute("data-filter") || "";
     var sort = grid.getAttribute("data-sort") || "featured";
     var list = PROJECTS.filter(function (p) {
-      return p.type === type && p.slug !== exclude && (!cat || p.category === cat);
+      return (type === "any" || p.type === type) && p.slug !== exclude && (!cat || p.category === cat);
     });
     list = list.map(function (p, n) { return [p, n]; })
                .sort(function (a, b) { return SORTS[sort](a[0], b[0]) || a[1] - b[1]; })
@@ -396,7 +402,15 @@ const SITE_LINKS = {
     if (limit !== Infinity) list = list.slice(0, limit);
     grid.innerHTML = list.length ? list.map(card).join("") : comingSoon(type);
   }
-  function renderAll() { document.querySelectorAll("[data-project-grid]").forEach(renderGrid); }
+  function renderAll() {
+    document.querySelectorAll("[data-project-grid]").forEach(function (grid) {
+      // grids that only make sense with stats (e.g. Trending) wait for data/stats.json
+      if (grid.hasAttribute("data-needs-stats") && !Object.keys(STATS).length) return;
+      renderGrid(grid);
+      var wrap = grid.closest("[data-reveal-with-stats]");
+      if (wrap) wrap.hidden = false;
+    });
+  }
 
   // Filter chips + sort menu above the addon grid
   document.querySelectorAll("[data-toolbar]").forEach(function (bar) {

@@ -11,10 +11,11 @@ Run by .github/workflows/update-stats.yml every 6 hours. Uses only the Python
 standard library. If a page can't be read, its previous numbers are kept.
 """
 import json, os, re, sys, time, urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "stats.json")
+HISTORY_DAYS = 40
 UA = "Mozilla/5.0 (compatible; CarbodiumMc-site-stats/1.0)"
 
 
@@ -69,9 +70,10 @@ def read_with_retry(url, tries=3):
 
 def main():
     try:
-        old = json.load(open(OUT, encoding="utf-8")).get("projects", {})
+        old_data = json.load(open(OUT, encoding="utf-8"))
     except (OSError, ValueError):
-        old = {}
+        old_data = {}
+    old = old_data.get("projects", {})
     projects, failed = {}, []
     for slug, url in tracked_pages():
         try:
@@ -86,10 +88,29 @@ def main():
     if not projects or len(failed) == len(projects):
         print("Nothing could be read; keeping the existing file.", file=sys.stderr)
         return 1
+    # Daily download history (kept for HISTORY_DAYS) -> "gained this week" numbers
+    today = datetime.now(timezone.utc).date()
+    history = old_data.get("history", {})
+    for slug, p in projects.items():
+        h = history.setdefault(slug, {})
+        h[today.isoformat()] = p["downloads"]
+        for day in list(h):
+            if (today - date.fromisoformat(day)).days > HISTORY_DAYS:
+                del h[day]
+        # baseline: the newest snapshot that is at least 7 days old, else the oldest one
+        days = sorted(h)
+        older = [d for d in days if (today - date.fromisoformat(d)).days >= 7]
+        base = older[-1] if older else days[0]
+        if base != today.isoformat():
+            p["gain"] = max(0, p["downloads"] - h[base])
+            p["gain_since"] = base
+    history = {k: v for k, v in history.items() if k in projects}
+
     data = {
         "checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
         "total_downloads": sum(p["downloads"] for p in projects.values()),
         "projects": projects,
+        "history": history,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

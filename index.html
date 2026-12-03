@@ -247,7 +247,7 @@
           </div>
           <aside class="hero-side" aria-label="Downloads and latest update">
             <div class="tally">
-              <b data-total-downloads>120,402</b>
+              <b data-total-downloads>120,534</b>
               <span>downloads so far, across <span data-count-total>18</span> projects</span>
             </div>
             <div class="latest" data-latest>
@@ -261,6 +261,14 @@
             <p class="fine">Downloads and ratings are read from MCPEDL every few hours. Last checked <span data-checked>2026-12-03</span>.</p>
           </aside>
         </div>
+      </div>
+    </section>
+    <!-- TRENDING: the 3 projects that gained the most downloads this week (from data/stats.json) -->
+    <section class="section trending" aria-labelledby="trend-title" data-reveal-with-stats hidden>
+      <div class="container">
+        <div class="section-head"><h2 id="trend-title">Trending this week</h2>
+          <p>The projects picking up the most downloads right now, compared with a week ago.</p></div>
+        <div class="card-grid" data-project-grid data-type="any" data-sort="trending" data-limit="3" data-needs-stats></div>
       </div>
     </section>
 
@@ -280,6 +288,7 @@
           <label class="sort">Sort by
             <select aria-label="Sort addons">
               <option value="featured">Featured</option>
+              <option value="trending">Trending this week</option>
               <option value="downloads">Most downloaded</option>
               <option value="updated">Recently updated</option>
               <option value="rating">Top rated</option>

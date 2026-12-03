@@ -572,3 +572,11 @@ html.search-open { overflow: hidden; }
 
 .hero-banner { overflow: hidden; }
 .hero-banner img { will-change: transform; transform: scale(1.04); }
+
+/* Weekly download gain on cards */
+.card-facts .gain { color: #49e08b; font-weight: 700; }
+.trending .card-grid { counter-reset: rank; }
+.trending .card .media::after {
+  counter-increment: rank; content: "#" counter(rank); position: absolute; right: 10px; top: 10px; z-index: 1;
+  font-family: var(--head); font-size: .85rem; color: #02121f; background: #49e08b; padding: 3px 8px; border-radius: 3px;
+}
