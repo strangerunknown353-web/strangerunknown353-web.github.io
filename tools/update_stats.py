@@ -57,6 +57,16 @@ def read_mcpedl(url):
     }
 
 
+def read_with_retry(url, tries=3):
+    for n in range(tries):
+        try:
+            return read_mcpedl(url)
+        except Exception:
+            if n == tries - 1:
+                raise
+            time.sleep(5 * (n + 1))
+
+
 def main():
     try:
         old = json.load(open(OUT, encoding="utf-8")).get("projects", {})
@@ -65,7 +75,7 @@ def main():
     projects, failed = {}, []
     for slug, url in tracked_pages():
         try:
-            projects[slug] = dict(read_mcpedl(url), source=url)
+            projects[slug] = dict(read_with_retry(url), source=url)
             print(f"ok   {slug}: {projects[slug]['downloads']} downloads, rating {projects[slug]['rating']}")
         except Exception as e:  # keep the last known numbers
             failed.append(slug)

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02T15:13Z",
+ "checked": "2026-12-03T01:46Z",
  "projects": {
   "custom-swords": {
    "downloads": 5280,
@@ -50,7 +50,7 @@
    "updated": "2026-11-30"
   },
   "ryzen-map-plus": {
-   "downloads": 8689,
+   "downloads": 8702,
    "rating": 2.8,
    "source": "https://mcpedl.com/ryzenmap/",
    "updated": "2026-10-13"
@@ -74,7 +74,7 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 1472,
+   "downloads": 1525,
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
    "updated": "2026-11-11"
@@ -98,17 +98,17 @@
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
-   "downloads": 710,
+   "downloads": 729,
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
    "updated": "2026-11-02"
   },
   "wayfinder-hud-plus": {
-   "downloads": 28644,
+   "downloads": 28652,
    "rating": 3.2,
    "source": "https://mcpedl.com/wayfinder-hud/",
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 120309
+ "total_downloads": 120402
 }

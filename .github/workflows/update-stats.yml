@@ -1,10 +1,10 @@
-# Refreshes download counts and ratings (data/stats.json) from MCPEDL every 6 hours.
+# Refreshes download counts and ratings (data/stats.json) from MCPEDL every 3 hours.
 # You can also run it by hand: GitHub → Actions → "Update download stats" → Run workflow.
 name: Update download stats
 
 on:
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "23 */3 * * *"
   workflow_dispatch:
 
 permissions:
