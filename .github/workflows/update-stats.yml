@@ -24,14 +24,33 @@ jobs:
           python-version: "3.12"
       - name: Read MCPEDL pages
         run: python tools/update_stats.py
-      - name: Commit if anything changed
+      - name: Save the new numbers
         run: |
           if git diff --quiet -- data/stats.json; then
             echo "No changes."
             exit 0
           fi
+          cp data/stats.json "$RUNNER_TEMP/stats.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json
-          git commit -m "Update download stats"
-          git push
+          # If main changed while this job ran (someone pushed), start again from
+          # the newest main, put the fresh numbers on top and retry.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            cp "$RUNNER_TEMP/stats.json" data/stats.json
+            if git diff --quiet -- data/stats.json; then
+              echo "Already up to date."
+              exit 0
+            fi
+            git add data/stats.json
+            git commit --quiet -m "Update download stats"
+            if git push --quiet origin HEAD:main; then
+              echo "Saved on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt); retrying..."
+            sleep $((attempt * 10))
+          done
+          echo "Could not save after 3 attempts." >&2
+          exit 1
