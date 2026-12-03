@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03T01:46Z",
+ "checked": "2026-12-03T13:05Z",
  "projects": {
   "custom-swords": {
    "downloads": 5280,
@@ -20,7 +20,7 @@
    "updated": "2026-11-23"
   },
   "oneblock-beyond": {
-   "downloads": 84,
+   "downloads": 95,
    "rating": 5.0,
    "source": "https://mcpedl.com/oneblock-beyond/",
    "updated": "2026-12-01"
@@ -80,13 +80,13 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 8112,
+   "downloads": 8214,
    "rating": 4.4,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-11-25"
   },
   "smart-miner": {
-   "downloads": 437,
+   "downloads": 456,
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
    "updated": "2026-11-15"
@@ -110,5 +110,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 120402
+ "total_downloads": 120534
 }
