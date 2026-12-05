@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-05T08:09Z",
+ "checked": "2026-12-05T18:16Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -123,7 +123,7 @@
    "2026-12-02": 8112,
    "2026-12-03": 8214,
    "2026-12-04": 8329,
-   "2026-12-05": 8329
+   "2026-12-05": 8457
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -132,7 +132,7 @@
    "2026-12-02": 437,
    "2026-12-03": 456,
    "2026-12-04": 477,
-   "2026-12-05": 477
+   "2026-12-05": 491
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -268,16 +268,16 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 8329,
-   "gain": 669,
+   "downloads": 8457,
+   "gain": 797,
    "gain_since": "2026-11-29",
    "rating": 4.4,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-11-25"
   },
   "smart-miner": {
-   "downloads": 477,
-   "gain": 82,
+   "downloads": 491,
+   "gain": 96,
    "gain_since": "2026-11-29",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -308,5 +308,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 121413
+ "total_downloads": 121555
 }
