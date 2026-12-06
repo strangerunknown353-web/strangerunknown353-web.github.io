@@ -580,3 +580,29 @@ html.search-open { overflow: hidden; }
   counter-increment: rank; content: "#" counter(rank); position: absolute; right: 10px; top: 10px; z-index: 1;
   font-family: var(--head); font-size: .85rem; color: #02121f; background: #49e08b; padding: 3px 8px; border-radius: 3px;
 }
+
+/* YouTube thumbnail that loads the player on click */
+.yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+.yt-facade img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .2s; }
+.yt-facade:hover img { opacity: 1; }
+.yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 50px; color: #e62117; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .5)); transition: transform .2s; }
+.yt-play svg { width: 100%; height: 100%; }
+.yt-facade:hover .yt-play { transform: translate(-50%, -50%) scale(1.08); }
+
+/* Download history chart */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+.chart svg { width: 100%; height: 200px; display: block; overflow: visible; }
+.chart .line { fill: none; stroke: var(--cyan); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.chart .area { fill: url(#cg); }
+.chart .grid { stroke: var(--line-2); stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.chart circle { fill: var(--bg); stroke: var(--cyan); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.chart circle:hover { fill: var(--cyan); }
+.chart text { fill: var(--muted); font: 600 12px var(--body); }
+
+/* Recently updated list (home) */
+.recent-head { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.recent { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .9rem; }
+.recent li { display: flex; justify-content: space-between; gap: 10px; }
+.recent a { color: var(--text); }
+.recent a:hover { color: var(--cyan); }
+.recent span { color: var(--muted); white-space: nowrap; }

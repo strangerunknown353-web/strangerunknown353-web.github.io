@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T07:58Z",
+ "checked": "2026-12-06T16:09Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -30,6 +30,9 @@
    "2026-12-04": 41,
    "2026-12-05": 41,
    "2026-12-06": 42
+  },
+  "one-chunk-all-dimensions": {
+   "2026-12-06": 207
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -137,7 +140,7 @@
    "2026-12-03": 8214,
    "2026-12-04": 8329,
    "2026-12-05": 8457,
-   "2026-12-06": 8553
+   "2026-12-06": 8968
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -204,6 +207,12 @@
    "rating": 5.0,
    "source": "https://mcpedl.com/modern-fits-skinpack/",
    "updated": "2026-11-23"
+  },
+  "one-chunk-all-dimensions": {
+   "downloads": 207,
+   "rating": 5.0,
+   "source": "https://mcpedl.com/one-chunk-all-dimensions/",
+   "updated": "2026-12-06"
   },
   "oneblock-beyond": {
    "downloads": 114,
@@ -286,8 +295,8 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 8553,
-   "gain": 893,
+   "downloads": 8968,
+   "gain": 1308,
    "gain_since": "2026-11-29",
    "rating": 4.4,
    "source": "https://mcpedl.com/smart-builder/",
@@ -326,5 +335,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 122096
+ "total_downloads": 122718
 }

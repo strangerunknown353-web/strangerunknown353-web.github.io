@@ -190,11 +190,22 @@ const PROJECTS = [
   },
   {
     type: "map",     // "addon", "map" or "skin"
+    slug: "one-chunk-all-dimensions",
+    name: "One Chunk: All Dimensions",
+    version: "1.0",
+    mc: "Bedrock",
+    badge: "NEW",
+    category: "One Chunk map",
+    image: "images/projects/one-chunk-all-dimensions-card.webp",
+    description: "One Chunk survival in all three dimensions: a single chunk each in the Overworld, the Nether and the End."
+  },
+  {
+    type: "map",     // "addon", "map" or "skin"
     slug: "oneblock-beyond",
     name: "ONEBLOCK: BEYOND",
     version: "1.0",
     mc: "Bedrock",
-    badge: "NEW",
+    badge: "",
     category: "OneBlock map",
     image: "images/projects/oneblock-beyond-card.webp",
     description: "Start on a single block in the void, break it for resources and progress through 30+ unique phases."
@@ -320,7 +331,7 @@ const SITE_LINKS = {
   /* ---------- Download stats + ratings (data/stats.json) ----------
      data/stats.json is refreshed from MCPEDL every 6 hours by
      .github/workflows/update-stats.yml. Pages show the last known numbers. */
-  var STATS = {};
+  var STATS = {}, HISTORY = {};
   function fmtCount(n) {
     if (n == null) return "";
     if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
@@ -455,6 +466,47 @@ const SITE_LINKS = {
         el.textContent = d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       });
     }
+    // "Recently updated" list under the spotlight (2nd to 5th most recent)
+    document.querySelectorAll("[data-recent]").forEach(function (ul) {
+      ul.innerHTML = PROJECTS.slice().sort(SORTS.updated).slice(1, 5).filter(function (p) {
+        return (STATS[p.slug] || {}).updated;
+      }).map(function (p) {
+        return '<li><a href="' + pageUrl(p) + '">' + esc(p.name) + "</a><span>" + fmtDate(STATS[p.slug].updated) + "</span></li>";
+      }).join("");
+    });
+    // Download history chart on project pages
+    document.querySelectorAll("[data-chart]").forEach(function (box) {
+      var h = HISTORY[box.getAttribute("data-chart")] || {};
+      var days = Object.keys(h).sort();
+      if (days.length < 3) return;                     // not enough history yet
+      var sec = box.closest("[data-chart-section]");
+      if (sec) sec.hidden = false;                     // show first, so the width can be measured
+      var vals = days.map(function (d) { return h[d]; });
+      var W = Math.max(280, Math.round(box.clientWidth - 20)), H = 200, P = { l: 52, r: 14, t: 14, b: 28 };
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      if (max === min) max = min + 1;
+      var x = function (i) { return P.l + i * (W - P.l - P.r) / (days.length - 1); };
+      var y = function (v) { return P.t + (1 - (v - min) / (max - min)) * (H - P.t - P.b); };
+      var line = vals.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
+      var area = line + " L" + x(days.length - 1).toFixed(1) + " " + (H - P.b) + " L" + P.l + " " + (H - P.b) + " Z";
+      var dots = vals.map(function (v, i) {
+        return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3"><title>' + fmtDate(days[i]) + ": " + v.toLocaleString("en-US") + " downloads</title></circle>";
+      }).join("");
+      var short = function (d) { return fmtDate(d).replace(/, \d{4}$/, ""); };
+      box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '">' +
+        '<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22e4ff" stop-opacity=".35"/><stop offset="1" stop-color="#22e4ff" stop-opacity="0"/></linearGradient></defs>' +
+        '<line class="grid" x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + y(max) + '" y2="' + y(max) + '"/>' +
+        '<line class="grid" x1="' + P.l + '" x2="' + (W - P.r) + '" y1="' + (H - P.b) + '" y2="' + (H - P.b) + '"/>' +
+        '<text x="' + (P.l - 8) + '" y="' + (y(max) + 4) + '" text-anchor="end">' + fmtCount(max) + "</text>" +
+        '<text x="' + (P.l - 8) + '" y="' + (H - P.b + 4) + '" text-anchor="end">' + fmtCount(min) + "</text>" +
+        '<text x="' + P.l + '" y="' + (H - 8) + '">' + short(days[0]) + "</text>" +
+        '<text x="' + (W - P.r) + '" y="' + (H - 8) + '" text-anchor="end">' + short(days[days.length - 1]) + "</text>" +
+        '<path class="area" d="' + area + '"/><path class="line" d="' + line + '"/>' + dots + "</svg>";
+      if (sec) {
+        var g = sec.querySelector("[data-chart-gain]");
+        if (g) g.textContent = "+" + (vals[vals.length - 1] - vals[0]).toLocaleString("en-US") + " since " + short(days[0]);
+      }
+    });
     // "Latest update" spotlight on the home page: most recently updated project
     document.querySelectorAll("[data-latest]").forEach(function (box) {
       var best = PROJECTS.slice().sort(SORTS.updated)[0];
@@ -475,6 +527,7 @@ const SITE_LINKS = {
       .then(function (data) {
         if (!data || !data.projects) return;
         STATS = data.projects;
+        HISTORY = data.history || {};
         renderAll();
         fillStats(data);
       })
@@ -581,6 +634,19 @@ const SITE_LINKS = {
       if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
     });
   }
+
+  /* ---------- YouTube: load the player only when the thumbnail is clicked ---------- */
+  document.querySelectorAll(".yt-facade").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-yt") + "?autoplay=1";
+      f.title = btn.getAttribute("data-title");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    });
+  });
 
   /* ---------- Small pop-up message ---------- */
   var toastEl = null, toastTimer;
