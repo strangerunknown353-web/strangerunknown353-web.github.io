@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T00:21Z",
+ "checked": "2026-12-06T05:14Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -87,7 +87,7 @@
    "2026-12-03": 8702,
    "2026-12-04": 8717,
    "2026-12-05": 8729,
-   "2026-12-06": 8729
+   "2026-12-06": 8742
   },
   "ryzen-miner-helmets": {
    "2026-11-29": 1588,
@@ -127,7 +127,7 @@
    "2026-12-03": 1525,
    "2026-12-04": 1579,
    "2026-12-05": 1630,
-   "2026-12-06": 1630
+   "2026-12-06": 1694
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -137,7 +137,7 @@
    "2026-12-03": 8214,
    "2026-12-04": 8329,
    "2026-12-05": 8457,
-   "2026-12-06": 8457
+   "2026-12-06": 8553
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -167,7 +167,7 @@
    "2026-12-03": 729,
    "2026-12-04": 755,
    "2026-12-05": 779,
-   "2026-12-06": 779
+   "2026-12-06": 797
   },
   "wayfinder-hud-plus": {
    "2026-11-29": 28607,
@@ -177,7 +177,7 @@
    "2026-12-03": 28652,
    "2026-12-04": 28677,
    "2026-12-05": 28687,
-   "2026-12-06": 28687
+   "2026-12-06": 28698
   }
  },
  "projects": {
@@ -246,8 +246,8 @@
    "updated": "2026-11-30"
   },
   "ryzen-map-plus": {
-   "downloads": 8729,
-   "gain": 67,
+   "downloads": 8742,
+   "gain": 80,
    "gain_since": "2026-11-29",
    "rating": 2.8,
    "source": "https://mcpedl.com/ryzenmap/",
@@ -278,20 +278,20 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 1630,
-   "gain": 274,
+   "downloads": 1694,
+   "gain": 338,
    "gain_since": "2026-11-29",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 8457,
-   "gain": 797,
+   "downloads": 8553,
+   "gain": 893,
    "gain_since": "2026-11-29",
    "rating": 4.4,
    "source": "https://mcpedl.com/smart-builder/",
-   "updated": "2026-11-25"
+   "updated": "2026-12-06"
   },
   "smart-miner": {
    "downloads": 491,
@@ -310,21 +310,21 @@
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
-   "downloads": 779,
-   "gain": 117,
+   "downloads": 797,
+   "gain": 135,
    "gain_since": "2026-11-29",
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
    "updated": "2026-11-02"
   },
   "wayfinder-hud-plus": {
-   "downloads": 28687,
-   "gain": 80,
+   "downloads": 28698,
+   "gain": 91,
    "gain_since": "2026-11-29",
    "rating": 3.2,
    "source": "https://mcpedl.com/wayfinder-hud/",
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 121894
+ "total_downloads": 122096
 }
