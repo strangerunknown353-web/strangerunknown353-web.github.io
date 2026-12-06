@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T16:09Z",
+ "checked": "2026-12-06T18:03Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -32,7 +32,7 @@
    "2026-12-06": 42
   },
   "one-chunk-all-dimensions": {
-   "2026-12-06": 207
+   "2026-12-06": 279
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -140,7 +140,7 @@
    "2026-12-03": 8214,
    "2026-12-04": 8329,
    "2026-12-05": 8457,
-   "2026-12-06": 8968
+   "2026-12-06": 8992
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -150,7 +150,7 @@
    "2026-12-03": 456,
    "2026-12-04": 477,
    "2026-12-05": 491,
-   "2026-12-06": 491
+   "2026-12-06": 512
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -209,7 +209,7 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 207,
+   "downloads": 279,
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
    "updated": "2026-12-06"
@@ -295,16 +295,16 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 8968,
-   "gain": 1308,
+   "downloads": 8992,
+   "gain": 1332,
    "gain_since": "2026-11-29",
    "rating": 4.4,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-12-06"
   },
   "smart-miner": {
-   "downloads": 491,
-   "gain": 96,
+   "downloads": 512,
+   "gain": 117,
    "gain_since": "2026-11-29",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -335,5 +335,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 122718
+ "total_downloads": 122835
 }
