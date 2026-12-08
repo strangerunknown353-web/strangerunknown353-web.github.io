@@ -38,3 +38,5 @@ listed in `PAGES` in `script.js`. New projects show up in search automatically.
 which reads the MCPEDL link on each project page (new pages are tracked automatically).
 It also keeps 40 days of daily download history, used for the "+N this week" numbers and the Trending row.
 Run it by hand any time: GitHub → Actions → "Update download stats" → Run workflow.
+`tools/sync_html.py` copies those numbers into the pages' built-in text (downloads, ratings, dates, home total),
+so search engines and visitors without JavaScript see current numbers too. Run it after `update_stats.py`.
