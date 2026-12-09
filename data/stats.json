@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09T12:36Z",
+ "checked": "2026-12-09T21:28Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -120,7 +120,7 @@
    "2026-12-06": 8742,
    "2026-12-07": 8755,
    "2026-12-08": 8769,
-   "2026-12-09": 8769
+   "2026-12-09": 8773
   },
   "ryzen-miner-helmets": {
    "2026-11-29": 1588,
@@ -172,7 +172,7 @@
    "2026-12-06": 1694,
    "2026-12-07": 1766,
    "2026-12-08": 1823,
-   "2026-12-09": 1823
+   "2026-12-09": 1886
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -224,7 +224,7 @@
    "2026-12-06": 797,
    "2026-12-07": 819,
    "2026-12-08": 830,
-   "2026-12-09": 830
+   "2026-12-09": 858
   },
   "wayfinder-hud-plus": {
    "2026-11-29": 28607,
@@ -237,7 +237,7 @@
    "2026-12-06": 28698,
    "2026-12-07": 28704,
    "2026-12-08": 28709,
-   "2026-12-09": 28709
+   "2026-12-09": 28719
   }
  },
  "projects": {
@@ -314,8 +314,8 @@
    "updated": "2026-11-30"
   },
   "ryzen-map-plus": {
-   "downloads": 8769,
-   "gain": 80,
+   "downloads": 8773,
+   "gain": 84,
    "gain_since": "2026-12-02",
    "rating": 2.8,
    "source": "https://mcpedl.com/ryzenmap/",
@@ -346,8 +346,8 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 1823,
-   "gain": 351,
+   "downloads": 1886,
+   "gain": 414,
    "gain_since": "2026-12-02",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
@@ -378,21 +378,21 @@
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
-   "downloads": 830,
-   "gain": 120,
+   "downloads": 858,
+   "gain": 148,
    "gain_since": "2026-12-02",
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
    "updated": "2026-11-02"
   },
   "wayfinder-hud-plus": {
-   "downloads": 28709,
-   "gain": 65,
+   "downloads": 28719,
+   "gain": 75,
    "gain_since": "2026-12-02",
    "rating": 3.2,
    "source": "https://mcpedl.com/wayfinder-hud/",
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 125137
+ "total_downloads": 125242
 }
