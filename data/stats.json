@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T04:21Z",
+ "checked": "2026-12-10T14:40Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -48,7 +48,7 @@
    "2026-12-07": 615,
    "2026-12-08": 1118,
    "2026-12-09": 1138,
-   "2026-12-10": 1138
+   "2026-12-10": 1164
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -60,7 +60,7 @@
    "2026-12-07": 119,
    "2026-12-08": 127,
    "2026-12-09": 132,
-   "2026-12-10": 132
+   "2026-12-10": 142
   },
   "ryzen-backpacks": {
    "2026-11-29": 13577,
@@ -214,7 +214,7 @@
    "2026-12-07": 512,
    "2026-12-08": 540,
    "2026-12-09": 560,
-   "2026-12-10": 560
+   "2026-12-10": 572
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -285,16 +285,16 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1138,
-   "gain": 859,
+   "downloads": 1164,
+   "gain": 885,
    "gain_since": "2026-12-06",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
    "updated": "2026-12-06"
   },
   "oneblock-beyond": {
-   "downloads": 132,
-   "gain": 37,
+   "downloads": 142,
+   "gain": 47,
    "gain_since": "2026-12-03",
    "rating": 5.0,
    "source": "https://mcpedl.com/oneblock-beyond/",
@@ -381,8 +381,8 @@
    "updated": "2026-12-06"
   },
   "smart-miner": {
-   "downloads": 560,
-   "gain": 104,
+   "downloads": 572,
+   "gain": 116,
    "gain_since": "2026-12-03",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -413,5 +413,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 125242
+ "total_downloads": 125290
 }
