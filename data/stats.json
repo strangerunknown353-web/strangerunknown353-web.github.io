@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12T02:41Z",
+ "checked": "2026-12-12T18:39Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -56,7 +56,7 @@
    "2026-12-09": 1138,
    "2026-12-10": 1164,
    "2026-12-11": 1164,
-   "2026-12-12": 1195
+   "2026-12-12": 1238
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -214,7 +214,7 @@
    "2026-12-09": 1886,
    "2026-12-10": 1886,
    "2026-12-11": 1944,
-   "2026-12-12": 1944
+   "2026-12-12": 2002
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -246,7 +246,7 @@
    "2026-12-09": 560,
    "2026-12-10": 572,
    "2026-12-11": 572,
-   "2026-12-12": 601
+   "2026-12-12": 613
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -278,7 +278,7 @@
    "2026-12-09": 858,
    "2026-12-10": 858,
    "2026-12-11": 887,
-   "2026-12-12": 887
+   "2026-12-12": 895
   },
   "wayfinder-hud-plus": {
    "2026-11-29": 28607,
@@ -323,8 +323,8 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1195,
-   "gain": 916,
+   "downloads": 1238,
+   "gain": 959,
    "gain_since": "2026-12-06",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
@@ -403,8 +403,8 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 1944,
-   "gain": 314,
+   "downloads": 2002,
+   "gain": 372,
    "gain_since": "2026-12-05",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
@@ -419,8 +419,8 @@
    "updated": "2026-12-06"
   },
   "smart-miner": {
-   "downloads": 601,
-   "gain": 110,
+   "downloads": 613,
+   "gain": 122,
    "gain_since": "2026-12-05",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -435,8 +435,8 @@
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
-   "downloads": 887,
-   "gain": 108,
+   "downloads": 895,
+   "gain": 116,
    "gain_since": "2026-12-05",
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
@@ -451,5 +451,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 126326
+ "total_downloads": 126447
 }
