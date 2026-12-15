@@ -36,6 +36,17 @@ const PROJECTS = [
   },
   {
     type: "addon",   // "addon", "map" or "skin"
+    slug: "java-craft",
+    name: "Java Craft",
+    version: "1.0.0",
+    mc: "Bedrock 1.21.0+",
+    badge: "NEW",
+    category: "Combat",
+    image: "images/projects/java-craft-card.webp",
+    description: "Java Edition gameplay for Bedrock: Java combat, shields, HUD, inventory, mob mechanics, advancements and more."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
     slug: "smart-miner",
     name: "Smart Miner",
     version: "1.3.0",
