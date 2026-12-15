@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T19:47Z",
+ "checked": "2026-12-15T15:32Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -17,7 +17,8 @@
    "2026-12-11": 5526,
    "2026-12-12": 5556,
    "2026-12-13": 5603,
-   "2026-12-14": 5688
+   "2026-12-14": 5688,
+   "2026-12-15": 5726
   },
   "health-bar": {
    "2026-11-29": 9002,
@@ -35,7 +36,8 @@
    "2026-12-11": 9155,
    "2026-12-12": 9176,
    "2026-12-13": 9195,
-   "2026-12-14": 9214
+   "2026-12-14": 9214,
+   "2026-12-15": 9237
   },
   "modern-fits-skinpack": {
    "2026-11-29": 32,
@@ -53,7 +55,8 @@
    "2026-12-11": 54,
    "2026-12-12": 57,
    "2026-12-13": 59,
-   "2026-12-14": 64
+   "2026-12-14": 64,
+   "2026-12-15": 68
   },
   "one-chunk-all-dimensions": {
    "2026-12-06": 279,
@@ -64,7 +67,8 @@
    "2026-12-11": 1164,
    "2026-12-12": 1238,
    "2026-12-13": 1238,
-   "2026-12-14": 1284
+   "2026-12-14": 1284,
+   "2026-12-15": 1334
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -80,7 +84,8 @@
    "2026-12-11": 142,
    "2026-12-12": 150,
    "2026-12-13": 158,
-   "2026-12-14": 172
+   "2026-12-14": 172,
+   "2026-12-15": 184
   },
   "ryzen-backpacks": {
    "2026-11-29": 13577,
@@ -98,7 +103,8 @@
    "2026-12-11": 13661,
    "2026-12-12": 13663,
    "2026-12-13": 13670,
-   "2026-12-14": 13681
+   "2026-12-14": 13681,
+   "2026-12-15": 13704
   },
   "ryzen-dynamic-lights": {
    "2026-11-29": 7602,
@@ -116,7 +122,8 @@
    "2026-12-11": 8262,
    "2026-12-12": 8340,
    "2026-12-13": 8432,
-   "2026-12-14": 8503
+   "2026-12-14": 8503,
+   "2026-12-15": 8557
   },
   "ryzen-glowing-ores": {
    "2026-11-29": 22128,
@@ -134,7 +141,8 @@
    "2026-12-11": 22450,
    "2026-12-12": 22501,
    "2026-12-13": 22537,
-   "2026-12-14": 22581
+   "2026-12-14": 22581,
+   "2026-12-15": 22619
   },
   "ryzen-hud-plus": {
    "2026-11-29": 2617,
@@ -152,7 +160,8 @@
    "2026-12-11": 2674,
    "2026-12-12": 2678,
    "2026-12-13": 2684,
-   "2026-12-14": 2696
+   "2026-12-14": 2696,
+   "2026-12-15": 2698
   },
   "ryzen-map-plus": {
    "2026-11-29": 8662,
@@ -170,7 +179,8 @@
    "2026-12-11": 8777,
    "2026-12-12": 8782,
    "2026-12-13": 8794,
-   "2026-12-14": 8810
+   "2026-12-14": 8810,
+   "2026-12-15": 8810
   },
   "ryzen-miner-helmets": {
    "2026-11-29": 1588,
@@ -188,7 +198,8 @@
    "2026-12-11": 1631,
    "2026-12-12": 1634,
    "2026-12-13": 1638,
-   "2026-12-14": 1652
+   "2026-12-14": 1652,
+   "2026-12-15": 1653
   },
   "ryzen-tree-capitator": {
    "2026-11-29": 3722,
@@ -206,7 +217,8 @@
    "2026-12-11": 4109,
    "2026-12-12": 4152,
    "2026-12-13": 4195,
-   "2026-12-14": 4249
+   "2026-12-14": 4249,
+   "2026-12-15": 4298
   },
   "ryzen-vein-miner": {
    "2026-11-29": 2202,
@@ -224,7 +236,8 @@
    "2026-12-11": 2543,
    "2026-12-12": 2587,
    "2026-12-13": 2634,
-   "2026-12-14": 2677
+   "2026-12-14": 2677,
+   "2026-12-15": 2724
   },
   "skyblock-survival": {
    "2026-11-29": 1356,
@@ -242,7 +255,8 @@
    "2026-12-11": 1944,
    "2026-12-12": 2002,
    "2026-12-13": 2063,
-   "2026-12-14": 2106
+   "2026-12-14": 2106,
+   "2026-12-15": 2106
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -260,7 +274,8 @@
    "2026-12-11": 9406,
    "2026-12-12": 9590,
    "2026-12-13": 9763,
-   "2026-12-14": 9879
+   "2026-12-14": 9879,
+   "2026-12-15": 9947
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -278,7 +293,8 @@
    "2026-12-11": 572,
    "2026-12-12": 613,
    "2026-12-13": 613,
-   "2026-12-14": 648
+   "2026-12-14": 648,
+   "2026-12-15": 659
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -296,7 +312,8 @@
    "2026-12-11": 4053,
    "2026-12-12": 4093,
    "2026-12-13": 4124,
-   "2026-12-14": 4145
+   "2026-12-14": 4145,
+   "2026-12-15": 4167
   },
   "smart-storage-remastered": {
    "2026-11-29": 662,
@@ -314,7 +331,8 @@
    "2026-12-11": 887,
    "2026-12-12": 895,
    "2026-12-13": 916,
-   "2026-12-14": 929
+   "2026-12-14": 929,
+   "2026-12-15": 929
   },
   "wayfinder-hud-plus": {
    "2026-11-29": 28607,
@@ -332,162 +350,163 @@
    "2026-12-11": 28727,
    "2026-12-12": 28740,
    "2026-12-13": 28753,
-   "2026-12-14": 28764
+   "2026-12-14": 28764,
+   "2026-12-15": 28764
   }
  },
  "projects": {
   "custom-swords": {
-   "downloads": 5688,
-   "gain": 251,
-   "gain_since": "2026-12-07",
+   "downloads": 5726,
+   "gain": 261,
+   "gain_since": "2026-12-08",
    "rating": 5.0,
    "source": "https://mcpedl.com/custom-swords-addon/",
    "updated": "2026-11-30"
   },
   "health-bar": {
-   "downloads": 9214,
-   "gain": 104,
-   "gain_since": "2026-12-07",
+   "downloads": 9237,
+   "gain": 107,
+   "gain_since": "2026-12-08",
    "rating": 2.6,
    "source": "https://mcpedl.com/health-bar-veyron/",
    "updated": "2026-11-30"
   },
   "modern-fits-skinpack": {
-   "downloads": 64,
-   "gain": 19,
-   "gain_since": "2026-12-07",
+   "downloads": 68,
+   "gain": 21,
+   "gain_since": "2026-12-08",
    "rating": 5.0,
    "source": "https://mcpedl.com/modern-fits-skinpack/",
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1284,
-   "gain": 669,
-   "gain_since": "2026-12-07",
+   "downloads": 1334,
+   "gain": 216,
+   "gain_since": "2026-12-08",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
    "updated": "2026-12-06"
   },
   "oneblock-beyond": {
-   "downloads": 172,
-   "gain": 53,
-   "gain_since": "2026-12-07",
+   "downloads": 184,
+   "gain": 57,
+   "gain_since": "2026-12-08",
    "rating": 5.0,
    "source": "https://mcpedl.com/oneblock-beyond/",
    "updated": "2026-12-01"
   },
   "ryzen-backpacks": {
-   "downloads": 13681,
-   "gain": 38,
-   "gain_since": "2026-12-07",
+   "downloads": 13704,
+   "gain": 56,
+   "gain_since": "2026-12-08",
    "rating": 3.5,
    "source": "https://mcpedl.com/ryzenbackpacks/",
    "updated": "2026-11-30"
   },
   "ryzen-dynamic-lights": {
-   "downloads": 8503,
-   "gain": 462,
-   "gain_since": "2026-12-07",
+   "downloads": 8557,
+   "gain": 434,
+   "gain_since": "2026-12-08",
    "rating": 1.0,
    "source": "https://mcpedl.com/ryzen-dynamic-lights/",
    "updated": "2026-11-30"
   },
   "ryzen-glowing-ores": {
-   "downloads": 22581,
-   "gain": 218,
-   "gain_since": "2026-12-07",
+   "downloads": 22619,
+   "gain": 223,
+   "gain_since": "2026-12-08",
    "rating": 4.0,
    "source": "https://mcpedl.com/ryzen-glowing-ores/",
    "updated": "2026-11-30"
   },
   "ryzen-hud-plus": {
-   "downloads": 2696,
-   "gain": 39,
-   "gain_since": "2026-12-07",
+   "downloads": 2698,
+   "gain": 38,
+   "gain_since": "2026-12-08",
    "rating": 3.7,
    "source": "https://mcpedl.com/ryzenhud/",
    "updated": "2026-11-30"
   },
   "ryzen-map-plus": {
    "downloads": 8810,
-   "gain": 55,
-   "gain_since": "2026-12-07",
+   "gain": 41,
+   "gain_since": "2026-12-08",
    "rating": 2.8,
    "source": "https://mcpedl.com/ryzenmap/",
    "updated": "2026-10-13"
   },
   "ryzen-miner-helmets": {
-   "downloads": 1652,
-   "gain": 30,
-   "gain_since": "2026-12-07",
+   "downloads": 1653,
+   "gain": 28,
+   "gain_since": "2026-12-08",
    "rating": 4.5,
    "source": "https://mcpedl.com/ryzenminerhelmets/",
    "updated": "2026-11-30"
   },
   "ryzen-tree-capitator": {
-   "downloads": 4249,
-   "gain": 278,
-   "gain_since": "2026-12-07",
+   "downloads": 4298,
+   "gain": 276,
+   "gain_since": "2026-12-08",
    "rating": 5.0,
    "source": "https://mcpedl.com/ryzentreecapitator/",
    "updated": "2026-11-30"
   },
   "ryzen-vein-miner": {
-   "downloads": 2677,
-   "gain": 254,
-   "gain_since": "2026-12-07",
+   "downloads": 2724,
+   "gain": 246,
+   "gain_since": "2026-12-08",
    "rating": 4.0,
    "source": "https://mcpedl.com/ryzenveinminer/",
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
    "downloads": 2106,
-   "gain": 340,
-   "gain_since": "2026-12-07",
+   "gain": 283,
+   "gain_since": "2026-12-08",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 9879,
-   "gain": 821,
-   "gain_since": "2026-12-07",
+   "downloads": 9947,
+   "gain": 750,
+   "gain_since": "2026-12-08",
    "rating": 4.1,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-12-06"
   },
   "smart-miner": {
-   "downloads": 648,
-   "gain": 136,
-   "gain_since": "2026-12-07",
+   "downloads": 659,
+   "gain": 119,
+   "gain_since": "2026-12-08",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
    "updated": "2026-11-15"
   },
   "smart-rail-builder": {
-   "downloads": 4145,
-   "gain": 149,
-   "gain_since": "2026-12-07",
+   "downloads": 4167,
+   "gain": 150,
+   "gain_since": "2026-12-08",
    "rating": 2.7,
    "source": "https://mcpedl.com/smart-rail-builder/",
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
    "downloads": 929,
-   "gain": 110,
-   "gain_since": "2026-12-07",
+   "gain": 99,
+   "gain_since": "2026-12-08",
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
    "updated": "2026-11-02"
   },
   "wayfinder-hud-plus": {
    "downloads": 28764,
-   "gain": 60,
-   "gain_since": "2026-12-07",
+   "gain": 55,
+   "gain_since": "2026-12-08",
    "rating": 3.2,
    "source": "https://mcpedl.com/wayfinder-hud/",
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 127742
+ "total_downloads": 128184
 }
