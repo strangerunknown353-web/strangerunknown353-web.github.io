@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16T07:34Z",
+ "checked": "2026-12-16T08:44Z",
  "history": {
   "custom-swords": {
    "2026-11-29": 5183,
@@ -19,7 +19,7 @@
    "2026-12-13": 5603,
    "2026-12-14": 5688,
    "2026-12-15": 5726,
-   "2026-12-16": 6051
+   "2026-12-16": 6067
   },
   "health-bar": {
    "2026-11-29": 9002,
@@ -379,8 +379,8 @@
  },
  "projects": {
   "custom-swords": {
-   "downloads": 6051,
-   "gain": 555,
+   "downloads": 6067,
+   "gain": 571,
    "gain_since": "2026-12-09",
    "rating": 5.0,
    "source": "https://mcpedl.com/custom-swords-addon/",
@@ -539,5 +539,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 129149
+ "total_downloads": 129165
 }
