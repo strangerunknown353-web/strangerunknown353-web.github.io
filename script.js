@@ -137,7 +137,7 @@ const PROJECTS = [
     type: "addon",   // "addon", "map" or "skin"
     slug: "custom-swords",
     name: "Custom Swords",
-    version: "Latest",
+    version: "2.0.0",
     mc: "Bedrock 26.30",
     badge: "",
     category: "Combat",
