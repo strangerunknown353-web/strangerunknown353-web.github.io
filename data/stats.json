@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-17T12:16Z",
+ "checked": "2026-12-17T17:59Z",
  "history": {
   "creepypasta-dimensions": {
-   "2026-12-17": 211
+   "2026-12-17": 277
   },
   "custom-swords": {
    "2026-11-29": 5183,
@@ -49,7 +49,7 @@
   "java-craft": {
    "2026-12-15": 509,
    "2026-12-16": 592,
-   "2026-12-17": 592
+   "2026-12-17": 674
   },
   "modern-fits-skinpack": {
    "2026-11-29": 32,
@@ -84,7 +84,7 @@
    "2026-12-14": 1284,
    "2026-12-15": 1334,
    "2026-12-16": 1369,
-   "2026-12-17": 1369
+   "2026-12-17": 1401
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -103,7 +103,7 @@
    "2026-12-14": 172,
    "2026-12-15": 184,
    "2026-12-16": 187,
-   "2026-12-17": 187
+   "2026-12-17": 192
   },
   "ryzen-backpacks": {
    "2026-11-29": 13577,
@@ -402,10 +402,10 @@
  },
  "projects": {
   "creepypasta-dimensions": {
-   "downloads": 211,
+   "downloads": 277,
    "rating": 5.0,
    "source": "https://mcpedl.com/creepypasta-dimensions-100-horror-skins/",
-   "updated": "2026-12-16"
+   "updated": "2026-12-17"
   },
   "custom-swords": {
    "downloads": 6099,
@@ -424,8 +424,8 @@
    "updated": "2026-11-30"
   },
   "java-craft": {
-   "downloads": 592,
-   "gain": 83,
+   "downloads": 674,
+   "gain": 165,
    "gain_since": "2026-12-15",
    "rating": 5.0,
    "source": "https://mcpedl.com/java-craft/",
@@ -440,16 +440,16 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1369,
-   "gain": 205,
+   "downloads": 1401,
+   "gain": 237,
    "gain_since": "2026-12-10",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
    "updated": "2026-12-06"
   },
   "oneblock-beyond": {
-   "downloads": 187,
-   "gain": 45,
+   "downloads": 192,
+   "gain": 50,
    "gain_since": "2026-12-10",
    "rating": 5.0,
    "source": "https://mcpedl.com/oneblock-beyond/",
@@ -568,5 +568,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 129926
+ "total_downloads": 130111
 }
