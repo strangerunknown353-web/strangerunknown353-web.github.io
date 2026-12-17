@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-17T17:59Z",
+ "checked": "2026-12-17T22:20Z",
  "history": {
   "creepypasta-dimensions": {
-   "2026-12-17": 277
+   "2026-12-17": 305
   },
   "custom-swords": {
    "2026-11-29": 5183,
@@ -23,7 +23,7 @@
    "2026-12-14": 5688,
    "2026-12-15": 5726,
    "2026-12-16": 6099,
-   "2026-12-17": 6099
+   "2026-12-17": 6168
   },
   "health-bar": {
    "2026-11-29": 9002,
@@ -70,7 +70,7 @@
    "2026-12-14": 64,
    "2026-12-15": 68,
    "2026-12-16": 72,
-   "2026-12-17": 72
+   "2026-12-17": 74
   },
   "one-chunk-all-dimensions": {
    "2026-12-06": 279,
@@ -313,7 +313,7 @@
    "2026-12-14": 9879,
    "2026-12-15": 9947,
    "2026-12-16": 10073,
-   "2026-12-17": 10073
+   "2026-12-17": 10156
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -402,14 +402,14 @@
  },
  "projects": {
   "creepypasta-dimensions": {
-   "downloads": 277,
+   "downloads": 305,
    "rating": 5.0,
    "source": "https://mcpedl.com/creepypasta-dimensions-100-horror-skins/",
    "updated": "2026-12-17"
   },
   "custom-swords": {
-   "downloads": 6099,
-   "gain": 603,
+   "downloads": 6168,
+   "gain": 672,
    "gain_since": "2026-12-10",
    "rating": 5.0,
    "source": "https://mcpedl.com/custom-swords-addon/",
@@ -432,8 +432,8 @@
    "updated": "2026-12-12"
   },
   "modern-fits-skinpack": {
-   "downloads": 72,
-   "gain": 21,
+   "downloads": 74,
+   "gain": 23,
    "gain_since": "2026-12-10",
    "rating": 5.0,
    "source": "https://mcpedl.com/modern-fits-skinpack/",
@@ -528,8 +528,8 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 10073,
-   "gain": 759,
+   "downloads": 10156,
+   "gain": 842,
    "gain_since": "2026-12-10",
    "rating": 4.1,
    "source": "https://mcpedl.com/smart-builder/",
@@ -568,5 +568,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 130111
+ "total_downloads": 130293
 }
