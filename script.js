@@ -234,11 +234,22 @@ const PROJECTS = [
   },
   {
     type: "skin",    // "addon", "map" or "skin"
+    slug: "creepypasta-dimensions",
+    name: "Creepypasta Dimensions",
+    version: "100 skins",
+    mc: "Bedrock",
+    badge: "NEW",
+    category: "Skin pack",
+    image: "images/projects/creepypasta-dimensions-card.webp",
+    description: "100 horror skins inspired by popular Creepypasta characters and internet horror legends."
+  },
+  {
+    type: "skin",    // "addon", "map" or "skin"
     slug: "modern-fits-skinpack",
     name: "Modern Fits Skin Pack",
     version: "100 skins",
     mc: "Bedrock",
-    badge: "NEW",
+    badge: "",
     category: "Skin pack",
     image: "images/projects/modern-fits-skinpack-card.webp",
     description: "100 modern fashion skins: streetwear, aesthetic, formal, sports, gothic and matching couple skins."
