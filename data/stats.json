@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-18T13:08Z",
+ "checked": "2026-12-18T19:54Z",
  "history": {
   "creepypasta-dimensions": {
    "2026-12-17": 305,
-   "2026-12-18": 315
+   "2026-12-18": 322
   },
   "custom-swords": {
    "2026-11-29": 5183,
@@ -90,7 +90,7 @@
    "2026-12-15": 1334,
    "2026-12-16": 1369,
    "2026-12-17": 1401,
-   "2026-12-18": 1401
+   "2026-12-18": 1441
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -330,7 +330,7 @@
    "2026-12-15": 9947,
    "2026-12-16": 10073,
    "2026-12-17": 10156,
-   "2026-12-18": 10507
+   "2026-12-18": 10560
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -352,7 +352,7 @@
    "2026-12-15": 659,
    "2026-12-16": 673,
    "2026-12-17": 675,
-   "2026-12-18": 675
+   "2026-12-18": 683
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -423,8 +423,8 @@
  },
  "projects": {
   "creepypasta-dimensions": {
-   "downloads": 315,
-   "gain": 10,
+   "downloads": 322,
+   "gain": 17,
    "gain_since": "2026-12-17",
    "rating": 5.0,
    "source": "https://mcpedl.com/creepypasta-dimensions-100-horror-skins/",
@@ -463,8 +463,8 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1401,
-   "gain": 237,
+   "downloads": 1441,
+   "gain": 277,
    "gain_since": "2026-12-11",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
@@ -551,16 +551,16 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 10507,
-   "gain": 1101,
+   "downloads": 10560,
+   "gain": 1154,
    "gain_since": "2026-12-11",
    "rating": 4.2,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-12-18"
   },
   "smart-miner": {
-   "downloads": 675,
-   "gain": 103,
+   "downloads": 683,
+   "gain": 111,
    "gain_since": "2026-12-11",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -591,5 +591,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 131031
+ "total_downloads": 131139
 }
