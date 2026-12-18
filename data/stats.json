@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-18T05:41Z",
+ "checked": "2026-12-18T13:08Z",
  "history": {
   "creepypasta-dimensions": {
    "2026-12-17": 305,
-   "2026-12-18": 312
+   "2026-12-18": 315
   },
   "custom-swords": {
    "2026-11-29": 5183,
@@ -330,7 +330,7 @@
    "2026-12-15": 9947,
    "2026-12-16": 10073,
    "2026-12-17": 10156,
-   "2026-12-18": 10363
+   "2026-12-18": 10507
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -423,8 +423,8 @@
  },
  "projects": {
   "creepypasta-dimensions": {
-   "downloads": 312,
-   "gain": 7,
+   "downloads": 315,
+   "gain": 10,
    "gain_since": "2026-12-17",
    "rating": 5.0,
    "source": "https://mcpedl.com/creepypasta-dimensions-100-horror-skins/",
@@ -551,8 +551,8 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 10363,
-   "gain": 957,
+   "downloads": 10507,
+   "gain": 1101,
    "gain_since": "2026-12-11",
    "rating": 4.2,
    "source": "https://mcpedl.com/smart-builder/",
@@ -591,5 +591,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 130884
+ "total_downloads": 131031
 }
