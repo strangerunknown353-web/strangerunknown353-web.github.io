@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19T09:30Z",
+ "checked": "2026-12-19T17:14Z",
  "history": {
   "creepypasta-dimensions": {
    "2026-12-17": 305,
@@ -324,7 +324,7 @@
    "2026-12-16": 2137,
    "2026-12-17": 2183,
    "2026-12-18": 2219,
-   "2026-12-19": 2219
+   "2026-12-19": 2245
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -564,8 +564,8 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 2219,
-   "gain": 217,
+   "downloads": 2245,
+   "gain": 243,
    "gain_since": "2026-12-12",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
@@ -612,5 +612,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 131690
+ "total_downloads": 131716
 }
