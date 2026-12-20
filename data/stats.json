@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T12:43Z",
+ "checked": "2026-12-20T19:26Z",
  "history": {
   "creepypasta-dimensions": {
    "2026-12-17": 305,
@@ -244,7 +244,7 @@
    "2026-12-17": 8800,
    "2026-12-18": 8849,
    "2026-12-19": 8862,
-   "2026-12-20": 8862
+   "2026-12-20": 8886
   },
   "ryzen-miner-helmets": {
    "2026-11-29": 1588,
@@ -340,7 +340,7 @@
    "2026-12-17": 2183,
    "2026-12-18": 2219,
    "2026-12-19": 2245,
-   "2026-12-20": 2245
+   "2026-12-20": 2265
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -436,7 +436,7 @@
    "2026-12-17": 990,
    "2026-12-18": 1018,
    "2026-12-19": 1040,
-   "2026-12-20": 1040
+   "2026-12-20": 1066
   },
   "wayfinder-hud-plus": {
    "2026-11-29": 28607,
@@ -460,7 +460,7 @@
    "2026-12-17": 28787,
    "2026-12-18": 28805,
    "2026-12-19": 28826,
-   "2026-12-20": 28826
+   "2026-12-20": 28843
   }
  },
  "projects": {
@@ -553,8 +553,8 @@
    "updated": "2026-11-30"
   },
   "ryzen-map-plus": {
-   "downloads": 8862,
-   "gain": 68,
+   "downloads": 8886,
+   "gain": 92,
    "gain_since": "2026-12-13",
    "rating": 2.8,
    "source": "https://mcpedl.com/ryzenmap/",
@@ -585,8 +585,8 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 2245,
-   "gain": 182,
+   "downloads": 2265,
+   "gain": 202,
    "gain_since": "2026-12-13",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
@@ -617,21 +617,21 @@
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
-   "downloads": 1040,
-   "gain": 124,
+   "downloads": 1066,
+   "gain": 150,
    "gain_since": "2026-12-13",
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
    "updated": "2026-11-02"
   },
   "wayfinder-hud-plus": {
-   "downloads": 28826,
-   "gain": 73,
+   "downloads": 28843,
+   "gain": 90,
    "gain_since": "2026-12-13",
    "rating": 3.2,
    "source": "https://mcpedl.com/wayfinder-hud/",
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 132478
+ "total_downloads": 132565
 }
