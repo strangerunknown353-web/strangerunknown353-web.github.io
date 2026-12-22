@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCAddon vs MCPack vs MCWorld Files Explained</title>
+  <meta name="description" content="What .mcaddon, .mcpack and .mcworld files contain, where each one ends up in Minecraft Bedrock, and when it&#x27;s safe to rename a .zip file.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/tutorials/file-types.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="MCAddon vs MCPack vs MCWorld Files Explained">
+  <meta property="og:description" content="What .mcaddon, .mcpack and .mcworld files contain, where each one ends up in Minecraft Bedrock, and when it&#x27;s safe to rename a .zip file.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/tutorials/file-types.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCAddon vs MCPack vs MCWorld Files Explained">
+  <meta name="twitter:description" content="What .mcaddon, .mcpack and .mcworld files contain, where each one ends up in Minecraft Bedrock, and when it&#x27;s safe to rename a .zip file.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MCAddon, MCPack and MCWorld files: what's the difference?",
+  "description": "What .mcaddon, .mcpack and .mcworld files contain, where each one ends up in Minecraft Bedrock, and when it's safe to rename a .zip file.",
+  "url": "https://strangerunknown353-web.github.io/tutorials/file-types.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/tutorials/file-types.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorials",
+      "item": "https://strangerunknown353-web.github.io/tutorials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MCAddon, MCPack and MCWorld files: what's the difference?",
+      "item": "https://strangerunknown353-web.github.io/tutorials/file-types.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I look inside a file safely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Make a copy, rename the copy to .zip and open it. Don't change anything in the original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some addons only a few kilobytes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scripts and recipes are small. Pictures and sounds make a file big. Ryzen Tree Capitator adds no new textures and is 16 KB, while Ryzen Backpacks is 4.5 MB."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/" aria-current="page">Tutorials</a></li>
+          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Tutorials</a></li>
+        <li aria-current="page">MCAddon, MCPack and MCWorld files: what&#x27;s the difference?</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>MCAddon, MCPack and MCWorld files: what&#x27;s the difference?</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Installing</p>
+        <p class="lead">All three are ordinary zip archives with a different ending. The ending tells Minecraft what to do with the contents. Once you know that, most import problems make sense.</p>
+      </header>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this tutorial</h2>
+        <ul>
+          <li><a href="#compare">The short version</a></li>
+          <li><a href="#inside">What&#x27;s really inside</a></li>
+          <li><a href="#manifest">What the manifest tells Minecraft</a></li>
+          <li><a href="#rename">When can you rename a .zip?</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="compare">
+        <h2 id="compare">The short version</h2>
+        <table class="data cols-3">
+          <caption>Bedrock file types</caption>
+          <thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Where to find it afterwards</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>.mcaddon</code></th><td>Two or more packs, usually one behavior pack and one resource pack</td><td>World settings, under Behavior Packs and Resource Packs</td></tr>
+            <tr><th scope="row"><code>.mcpack</code></th><td>One pack: behavior, resource or skin</td><td>World settings, or the Dressing Room for skins</td></tr>
+            <tr><th scope="row"><code>.mcworld</code></th><td>A complete world, sometimes with packs inside</td><td>Your worlds list</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="inside">
+        <h2 id="inside">What&#x27;s really inside</h2>
+        <p>This is the start of the <a href="../addons/smart-miner.html">Smart Miner</a> download. It has two folders, and each one is a full pack with its own <code>manifest.json</code>:</p>
+        <pre tabindex="0"><code>Smart_Miner_Final.mcaddon
+├─ smartminer_bp/      behavior pack: rules, recipes, scripts
+│  └─ manifest.json
+└─ smartminer_rp/      resource pack: textures, names, sounds
+   └─ manifest.json</code></pre>
+        <p>Some addons pack it differently. <a href="../addons/smart-rail-builder.html">Smart Rail Builder</a> holds two finished packs instead of folders:</p>
+        <pre tabindex="0"><code>SmartRailBuilder-v2_0_0.mcaddon
+├─ BP.mcpack
+└─ RP.mcpack</code></pre>
+        <p>Both install the same way. If the second kind ever fails to import, you can extract it and open the two <code>.mcpack</code> files one after the other.</p>
+        <p>A map looks different, because it's a world folder:</p>
+        <pre tabindex="0"><code>OneBlock-Beyond.mcworld
+├─ level.dat            world settings
+├─ levelname.txt        the name you see in the list
+├─ behavior_packs/      packs that belong to the map
+└─ resource_packs/</code></pre>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="manifest">
+        <h2 id="manifest">What the manifest tells Minecraft</h2>
+        <table class="data cols-2">
+          <caption>Useful parts of manifest.json</caption>
+          <thead><tr><th scope="col">Entry</th><th scope="col">What it means for you</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>uuid</code></th><td>The pack's ID. Two packs with the same ID count as the same pack, whatever they're called.</td></tr>
+            <tr><th scope="row"><code>version</code></th><td>On import, a higher number replaces the old pack. The same or a lower number is ignored.</td></tr>
+            <tr><th scope="row"><code>min_engine_version</code></th><td>The oldest Minecraft version the pack was made for.</td></tr>
+            <tr><th scope="row"><code>dependencies</code></th><td>Other packs it needs, often its own resource pack.</td></tr>
+          </tbody>
+        </table>
+        <p>The minimum versions on my addon pages come from this file, not from guesswork.</p>
+      </section>
+      <section aria-labelledby="rename">
+        <h2 id="rename">When can you rename a .zip?</h2>
+        <p>Open the zip and look at the first level:</p>
+        <table class="data cols-2">
+          <caption>Which ending to use</caption>
+          <thead><tr><th scope="col">You see</th><th scope="col">Rename to</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One <code>manifest.json</code></th><td><code>.mcpack</code></td></tr>
+            <tr><th scope="row">Two folders, each with its own <code>manifest.json</code></th><td><code>.mcaddon</code></td></tr>
+            <tr><th scope="row"><code>level.dat</code> and <code>levelname.txt</code></th><td><code>.mcworld</code></td></tr>
+            <tr><th scope="row">A file that already ends in <code>.mcaddon</code> or <code>.mcworld</code></th><td>Nothing. Extract it and open that file.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout warn"><strong>Important.</strong> Renaming doesn't convert anything. A Java Edition mod (<code>.jar</code>) never works in Bedrock, whatever you call it.</div>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I look inside a file safely?</summary>
+            <div><p>Yes. Make a copy, rename the copy to .zip and open it. Don't change anything in the original.</p></div>
+          </details>
+          <details>
+            <summary>Why are some addons only a few kilobytes?</summary>
+            <div><p>Scripts and recipes are small. Pictures and sounds make a file big. Ryzen Tree Capitator adds no new textures and is 16 KB, while Ryzen Backpacks is 4.5 MB.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> Checked in December 2026 against Microsoft's manifest documentation. The folder examples were read from the real downloads.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest" target="_blank" rel="noopener">Microsoft: what a pack&#x27;s manifest contains</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/gettingstarted" target="_blank" rel="noopener">Microsoft: installing add-ons on each device</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related tutorials</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="install-addons-android.html" data-find="how to install minecraft bedrock addons on android from the download to a working addon, with a quick test at the end. installing mcaddon mcpack phone tablet download files by google open with mcpe" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>How to install Minecraft Bedrock addons on Android</b><span>From the download to a working addon, with a quick test at the end.</span></span></a>
+          <a class="tut-card" href="fix-import-failed.html" data-find="how to fix a failed addon import in minecraft bedrock what each error message means, and the quickest fix for it. fixing problems failed to import duplicate pack detected not a valid zip archive unknown pack name error" data-cat="Fixing problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to fix a failed addon import in Minecraft Bedrock</b><span>What each error message means, and the quickest fix for it.</span></span></a>
+          <a class="tut-card" href="activate-packs.html" data-find="how to turn on behavior packs and resource packs switch packs on for a world, and know what that changes for good. installing activate enable experiments beta apis achievements global resources remove addon" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>How to turn on behavior packs and resource packs</b><span>Switch packs on for a world, and know what that changes for good.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All tutorials</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../index.html#development">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

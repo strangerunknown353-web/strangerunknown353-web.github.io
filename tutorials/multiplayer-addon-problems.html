@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Fix Addon Problems in Bedrock Multiplayer</title>
+  <meta name="description" content="Who needs the addon when you play together, why friends get stuck downloading packs, and how addons work on Realms, servers and consoles in Bedrock.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/tutorials/multiplayer-addon-problems.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="How to Fix Addon Problems in Bedrock Multiplayer">
+  <meta property="og:description" content="Who needs the addon when you play together, why friends get stuck downloading packs, and how addons work on Realms, servers and consoles in Bedrock.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/tutorials/multiplayer-addon-problems.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Fix Addon Problems in Bedrock Multiplayer">
+  <meta name="twitter:description" content="Who needs the addon when you play together, why friends get stuck downloading packs, and how addons work on Realms, servers and consoles in Bedrock.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to fix addon problems in Bedrock multiplayer",
+  "description": "Who needs the addon when you play together, why friends get stuck downloading packs, and how addons work on Realms, servers and consoles in Bedrock.",
+  "url": "https://strangerunknown353-web.github.io/tutorials/multiplayer-addon-problems.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/tutorials/multiplayer-addon-problems.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorials",
+      "item": "https://strangerunknown353-web.github.io/tutorials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to fix addon problems in Bedrock multiplayer",
+      "item": "https://strangerunknown353-web.github.io/tutorials/multiplayer-addon-problems.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does everyone lose achievements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for as long as they play in that world. A world with an addon from outside the Marketplace can't give achievements to anyone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do friends keep the addon after they leave?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The packs are stored on their device for that world. They can't use them in their own worlds that way. For that, they need to install the addon themselves."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/" aria-current="page">Tutorials</a></li>
+          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Tutorials</a></li>
+        <li aria-current="page">How to fix addon problems in Bedrock multiplayer</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>How to fix addon problems in Bedrock multiplayer</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Multiplayer</p>
+        <p class="lead">In Bedrock, addons belong to the world, not to the player. Most multiplayer trouble makes sense once you know that only the host has to install anything.</p>
+      </header>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this tutorial</h2>
+        <ul>
+          <li><a href="#who">Who needs the addon?</a></li>
+          <li><a href="#stuck">Friends are stuck on the pack download</a></li>
+          <li><a href="#looks">It works for you, but looks wrong for a friend</a></li>
+          <li><a href="#settings">A friend can&#x27;t open an addon&#x27;s menu</a></li>
+          <li><a href="#console">Playing on Xbox, PlayStation or Switch</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="who">
+        <h2 id="who">Who needs the addon?</h2>
+        <table class="data cols-3">
+          <caption>Where to install it</caption>
+          <thead><tr><th scope="col">You play on</th><th scope="col">Who installs it</th><th scope="col">What friends do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A friend's world</th><td>The host, on that world</td><td>Join and accept the pack download</td></tr>
+            <tr><th scope="row">A Realm</th><td>The Realm owner, on the Realm's world</td><td>Join. The packs are downloaded and applied automatically</td></tr>
+            <tr><th scope="row">Your own server</th><td>The server owner</td><td>Join and accept the download</td></tr>
+            <tr><th scope="row">A featured server</th><td>Nobody. Your behavior packs don't work there</td><td>Nothing</td></tr>
+          </tbody>
+        </table>
+        <p>Installing an addon on your own phone doesn't bring it into someone else's world.</p>
+      </section>
+      <section aria-labelledby="stuck">
+        <h2 id="stuck">Friends are stuck on the pack download</h2>
+        <p>Behavior packs are always needed to join, so the download can't be skipped. The more addons a world has, the longer it takes, and players have reported that worlds with many addons can get stuck here.</p>
+        <ol class="steps">
+          <li>Check that everyone plays the same Minecraft version.</li>
+          <li>Let the friend free some storage and use a stable connection.</li>
+          <li>Let friends join before you add a lot of packs. Then add a few at a time and have them rejoin after each batch.</li>
+          <li>Remove packs you don't use from the world. They're downloaded too.</li>
+          <li>If one friend still can't join, test with only one small addon active.</li>
+        </ol>
+        <div class="callout"><strong>Tip.</strong> Size matters here. Most of my addons are under 1 MB, but <a href="../addons/ryzen-backpacks.html">Ryzen Backpacks</a> is 4.5 MB.</div>
+      </section>
+      <section aria-labelledby="looks">
+        <h2 id="looks">It works for you, but looks wrong for a friend</h2>
+        <p>The friend is missing the resource pack. Check that it's active in the world settings and not only in your own Global Resources, which nobody else receives. Then let the friend rejoin. More in <a href="fix-missing-textures.html">fixing missing textures</a>.</p>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="settings">
+        <h2 id="settings">A friend can&#x27;t open an addon&#x27;s menu</h2>
+        <p>That's often on purpose. Some addons let only operators change settings, so one player can't change the world for everyone:</p>
+        <table class="data cols-2">
+          <caption>Who can change settings</caption>
+          <thead><tr><th scope="col">Addon</th><th scope="col">Settings</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="../addons/ryzen-glowing-ores.html">Ryzen Glowing Ores</a></th><td>Operators only, one setting for the world</td></tr>
+            <tr><th scope="row"><a href="../addons/health-bar.html">Health Bar</a></th><td>Operators decide whether players may change their own</td></tr>
+            <tr><th scope="row"><a href="../addons/ryzen-vein-miner.html">Vein Miner</a>, <a href="../addons/ryzen-hud-plus.html">HUD+</a>, <a href="../addons/ryzen-map-plus.html">Map+</a></th><td>Each player has their own</td></tr>
+            <tr><th scope="row"><a href="../addons/ryzen-tree-capitator.html">Tree Capitator</a></th><td>One setting for everyone</td></tr>
+          </tbody>
+        </table>
+        <p>To make a friend an operator, open the player list while you're in the world and change their permission. Only do that for people you trust, because operators can also use commands.</p>
+      </section>
+      <section aria-labelledby="console">
+        <h2 id="console">Playing on Xbox, PlayStation or Switch</h2>
+        <p>A console can't open downloaded addon files, but it can join a world that has them:</p>
+        <ol class="steps">
+          <li>On a Windows PC, set up the world with the addon and test it.</li>
+          <li>Upload that world to your Realm.</li>
+          <li>Start Minecraft on the console and join the Realm.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Does everyone lose achievements?</summary>
+            <div><p>Yes, for as long as they play in that world. A world with an addon from outside the Marketplace can't give achievements to anyone.</p></div>
+          </details>
+          <details>
+            <summary>Do friends keep the addon after they leave?</summary>
+            <div><p>The packs are stored on their device for that world. They can't use them in their own worlds that way. For that, they need to install the addon themselves.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> Checked in December 2026 against Microsoft's console instructions, Mojang's article on achievements and player reports about stuck downloads. The settings table comes from the addons' own files and descriptions.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/gettingstarted" target="_blank" rel="noopener">Microsoft: installing add-ons on each device</a>, <a href="https://www.minecraft.net/en-us/article/achievements-now-work-with-add-ons" target="_blank" rel="noopener">Minecraft.net: achievements and add-ons</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related tutorials</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="activate-packs.html" data-find="how to turn on behavior packs and resource packs switch packs on for a world, and know what that changes for good. installing activate enable experiments beta apis achievements global resources remove addon" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>How to turn on behavior packs and resource packs</b><span>Switch packs on for a world, and know what that changes for good.</span></span></a>
+          <a class="tut-card" href="fix-missing-textures.html" data-find="how to fix missing textures in bedrock addons no icons, purple blocks or odd item names: find the cause by what you see. fixing problems purple black invisible no icon missing texture resource pack names tile item" data-cat="Fixing problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to fix missing textures in Bedrock addons</b><span>No icons, purple blocks or odd item names: find the cause by what you see.</span></span></a>
+          <a class="tut-card" href="fix-pack-conflicts.html" data-find="how to fix resource pack and addon conflicts how pack order decides who wins, with real examples from my own addons. fixing problems order priority stack overlap incompatible two addons hud same recipe" data-cat="Fixing problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to fix resource pack and addon conflicts</b><span>How pack order decides who wins, with real examples from my own addons.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All tutorials</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../index.html#development">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

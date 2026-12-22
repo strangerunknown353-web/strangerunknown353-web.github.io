@@ -576,14 +576,8 @@ THUMB_CROPS = {
 FEATURED = ["smart-builder", "java-craft", "one-chunk-all-dimensions", "creepypasta-dimensions"]
 
 # Tutorials & guides on the homepage. To add one: (title, link, one-line summary).
-GUIDES = [
-  ("Install on Android", "install.html#android", "From the Downloads folder to an active addon."),
-  ("Install on iPhone and iPad", "install.html#ios", "Save the file in Safari, then share it to Minecraft."),
-  ("Install on Windows", "install.html#windows", "Double-click to import, or copy the packs by hand."),
-  ("Add maps and skin packs", "install.html#maps-skins", "Where .mcworld and .mcpack files end up in the game."),
-  ("Fix import problems", "install.html#trouble-title", "Failed imports, duplicate packs and missing textures."),
-  ("Achievements, Realms and consoles", "faq.html", "What addons change, and where you can use them."),
-]
+# Tutorials shown on the homepage (slugs from tutorials.py)
+GUIDES = ["install-addons-android", "fix-import-failed", "activate-packs", "fix-missing-textures", "multiplayer-addon-problems", "manage-storage"]
 
 # Development notes on the homepage. Each one comes from a project's own documentation.
 DEV_NOTES = [

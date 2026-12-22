@@ -204,17 +204,24 @@ const SITE_LINKS = {
     });
   });
 
-  // Addons page: search box, Minecraft version and type filters
+  // Addons and tutorials pages: search box and filters (addons also filter by Minecraft version)
   var finder = document.querySelector("[data-finder]");
   function versionKey(v) { return v.split(".").map(function (n) { return ("0000" + n).slice(-4); }).join("."); }
   function applyFinder() {
     if (!finder) return;
     var words = norm(finder.elements.find.value).split(/\s+/).filter(Boolean);
-    var mc = finder.elements.mc.value;
+    var mc = finder.elements.mc ? finder.elements.mc.value : "";
+    var unit = finder.getAttribute("data-unit") || "addon";
     var on = finder.querySelector(".chip.on"), group = on ? on.getAttribute("data-group") : "";
     var shown = 0;
     document.querySelectorAll("[data-group-block]").forEach(function (block) {
       var n = 0;
+      block.querySelectorAll("[data-find]").forEach(function (el) {
+        var hay = el.getAttribute("data-find");
+        var ok = (!group || el.getAttribute("data-cat") === group) && words.every(function (w) { return hay.indexOf(w) >= 0; });
+        el.hidden = !ok;
+        if (ok) n++;
+      });
       block.querySelectorAll(".card").forEach(function (el) {
         var slug = el.getAttribute("href").split("/").pop().replace(".html", "");
         var p = PROJECTS.filter(function (x) { return x.slug === slug; })[0];
@@ -227,7 +234,7 @@ const SITE_LINKS = {
       block.hidden = !n;
       shown += n;
     });
-    document.querySelector("[data-find-count]").textContent = shown + (shown === 1 ? " addon" : " addons");
+    document.querySelector("[data-find-count]").textContent = shown + " " + unit + (shown === 1 ? "" : "s");
     document.querySelector("[data-find-empty]").hidden = shown > 0;
   }
   if (finder) {
@@ -465,7 +472,9 @@ const SITE_LINKS = {
     { name: "About CarbodiumMc", url: "about.html", meta: "Page", description: "About the creator, plus YouTube, CurseForge, MCPEDL and Discord links." },
     { name: "FAQ", url: "faq.html", meta: "Help", description: "Achievements, Realms, consoles, updating addons and more." },
     { name: "Contact", url: "contact.html", meta: "Page", description: "Support, bug reports and social links." },
-    { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." }
+    { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." },
+    { name: "All tutorials", url: "tutorials/", meta: "Page", description: "Help with installing, fixing and organizing addons, maps and skins." },
+/*TUTORIALS*/
   ];
   var TYPE_LABEL = { addon: "Addon", map: "Map", skin: "Skin pack" };
 
@@ -497,7 +506,7 @@ const SITE_LINKS = {
                hay: norm([p.name, p.category, p.type, TYPE_LABEL[p.type], p.description, p.mc].join(" ")) };
     }).concat(PAGES.map(function (p) {
       return { name: p.name, url: ROOT + p.url, meta: p.meta, description: p.description,
-               hay: norm([p.name, p.meta, p.description].join(" ")) };
+               hay: norm([p.name, p.meta, p.description, p.keys || ""].join(" ")) };
     }));
     if (!words.length) return pool.slice(0, 8);
     return pool.map(function (it) {
@@ -528,7 +537,7 @@ const SITE_LINKS = {
     current = search(q);
     active = 0;
     if (!current.length) {
-      sResults.innerHTML = '<p class="search-empty">No results for “' + esc(q) + '”. Try “miner”, “storage” or “map”.</p>';
+      sResults.innerHTML = '<p class="search-empty">No results for “' + esc(q) + '”. Try “miner”, “textures” or “map”.</p>';
       return;
     }
     sResults.innerHTML = (q ? "" : '<p class="search-label">Popular</p>') + current.map(function (it, n) {

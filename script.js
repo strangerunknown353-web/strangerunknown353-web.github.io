@@ -476,17 +476,24 @@ const SITE_LINKS = {
     });
   });
 
-  // Addons page: search box, Minecraft version and type filters
+  // Addons and tutorials pages: search box and filters (addons also filter by Minecraft version)
   var finder = document.querySelector("[data-finder]");
   function versionKey(v) { return v.split(".").map(function (n) { return ("0000" + n).slice(-4); }).join("."); }
   function applyFinder() {
     if (!finder) return;
     var words = norm(finder.elements.find.value).split(/\s+/).filter(Boolean);
-    var mc = finder.elements.mc.value;
+    var mc = finder.elements.mc ? finder.elements.mc.value : "";
+    var unit = finder.getAttribute("data-unit") || "addon";
     var on = finder.querySelector(".chip.on"), group = on ? on.getAttribute("data-group") : "";
     var shown = 0;
     document.querySelectorAll("[data-group-block]").forEach(function (block) {
       var n = 0;
+      block.querySelectorAll("[data-find]").forEach(function (el) {
+        var hay = el.getAttribute("data-find");
+        var ok = (!group || el.getAttribute("data-cat") === group) && words.every(function (w) { return hay.indexOf(w) >= 0; });
+        el.hidden = !ok;
+        if (ok) n++;
+      });
       block.querySelectorAll(".card").forEach(function (el) {
         var slug = el.getAttribute("href").split("/").pop().replace(".html", "");
         var p = PROJECTS.filter(function (x) { return x.slug === slug; })[0];
@@ -499,7 +506,7 @@ const SITE_LINKS = {
       block.hidden = !n;
       shown += n;
     });
-    document.querySelector("[data-find-count]").textContent = shown + (shown === 1 ? " addon" : " addons");
+    document.querySelector("[data-find-count]").textContent = shown + " " + unit + (shown === 1 ? "" : "s");
     document.querySelector("[data-find-empty]").hidden = shown > 0;
   }
   if (finder) {
@@ -737,7 +744,18 @@ const SITE_LINKS = {
     { name: "About CarbodiumMc", url: "about.html", meta: "Page", description: "About the creator, plus YouTube, CurseForge, MCPEDL and Discord links." },
     { name: "FAQ", url: "faq.html", meta: "Help", description: "Achievements, Realms, consoles, updating addons and more." },
     { name: "Contact", url: "contact.html", meta: "Page", description: "Support, bug reports and social links." },
-    { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." }
+    { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." },
+    { name: "All tutorials", url: "tutorials/", meta: "Page", description: "Help with installing, fixing and organizing addons, maps and skins." },
+    {"name": "How to install Minecraft Bedrock addons on Android", "url": "tutorials/install-addons-android.html", "meta": "Tutorial", "description": "From the download to a working addon, with a quick test at the end.", "keys": "mcaddon mcpack phone tablet download files by google open with mcpe"},
+    {"name": "How to install Minecraft Bedrock maps on Android", "url": "tutorials/install-maps-android.html", "meta": "Tutorial", "description": "Import a .mcworld file, and start a map over without losing progress.", "keys": "mcworld world skyblock oneblock one chunk import worlds list"},
+    {"name": "How to install Minecraft Bedrock skin packs", "url": "tutorials/install-skin-packs.html", "meta": "Tutorial", "description": "Find an imported pack in the Dressing Room, and fix skins others can't see.", "keys": "skins dressing room classic skins steve alex trusted skins 4d 5d custom model"},
+    {"name": "MCAddon, MCPack and MCWorld files: what's the difference?", "url": "tutorials/file-types.html", "meta": "Tutorial", "description": "What's inside each file, and where it ends up in the game.", "keys": "zip rename extension manifest behavior pack resource pack mctemplate"},
+    {"name": "How to turn on behavior packs and resource packs", "url": "tutorials/activate-packs.html", "meta": "Tutorial", "description": "Switch packs on for a world, and know what that changes for good.", "keys": "activate enable experiments beta apis achievements global resources remove addon"},
+    {"name": "How to fix a failed addon import in Minecraft Bedrock", "url": "tutorials/fix-import-failed.html", "meta": "Tutorial", "description": "What each error message means, and the quickest fix for it.", "keys": "failed to import duplicate pack detected not a valid zip archive unknown pack name error"},
+    {"name": "How to fix missing textures in Bedrock addons", "url": "tutorials/fix-missing-textures.html", "meta": "Tutorial", "description": "No icons, purple blocks or odd item names: find the cause by what you see.", "keys": "purple black invisible no icon missing texture resource pack names tile item"},
+    {"name": "How to fix resource pack and addon conflicts", "url": "tutorials/fix-pack-conflicts.html", "meta": "Tutorial", "description": "How pack order decides who wins, with real examples from my own addons.", "keys": "order priority stack overlap incompatible two addons hud same recipe"},
+    {"name": "How to fix addon problems in Bedrock multiplayer", "url": "tutorials/multiplayer-addon-problems.html", "meta": "Tutorial", "description": "Who needs the addon, stuck downloads, Realms, servers and consoles.", "keys": "friends join realms server console xbox playstation switch download packs stuck host lan"},
+    {"name": "How to manage Minecraft Bedrock storage and addon files", "url": "tutorials/manage-storage.html", "meta": "Tutorial", "description": "Clean up packs in the right order, and back up worlds before you do.", "keys": "delete packs space cache backup world export com.mojang folder uninstall android data update"}
   ];
   var TYPE_LABEL = { addon: "Addon", map: "Map", skin: "Skin pack" };
 
@@ -769,7 +787,7 @@ const SITE_LINKS = {
                hay: norm([p.name, p.category, p.type, TYPE_LABEL[p.type], p.description, p.mc].join(" ")) };
     }).concat(PAGES.map(function (p) {
       return { name: p.name, url: ROOT + p.url, meta: p.meta, description: p.description,
-               hay: norm([p.name, p.meta, p.description].join(" ")) };
+               hay: norm([p.name, p.meta, p.description, p.keys || ""].join(" ")) };
     }));
     if (!words.length) return pool.slice(0, 8);
     return pool.map(function (it) {
@@ -800,7 +818,7 @@ const SITE_LINKS = {
     current = search(q);
     active = 0;
     if (!current.length) {
-      sResults.innerHTML = '<p class="search-empty">No results for “' + esc(q) + '”. Try “miner”, “storage” or “map”.</p>';
+      sResults.innerHTML = '<p class="search-empty">No results for “' + esc(q) + '”. Try “miner”, “textures” or “map”.</p>';
       return;
     }
     sResults.innerHTML = (q ? "" : '<p class="search-label">Popular</p>') + current.map(function (it, n) {

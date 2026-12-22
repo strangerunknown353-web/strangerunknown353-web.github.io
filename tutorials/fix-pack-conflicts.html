@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Fix Minecraft Bedrock Resource Pack Conflicts</title>
+  <meta name="description" content="Why two Bedrock packs clash, how pack order decides which one wins, and how to find the conflict fast. With real examples of addons that overlap.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/tutorials/fix-pack-conflicts.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="How to Fix Minecraft Bedrock Resource Pack Conflicts">
+  <meta property="og:description" content="Why two Bedrock packs clash, how pack order decides which one wins, and how to find the conflict fast. With real examples of addons that overlap.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/tutorials/fix-pack-conflicts.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Fix Minecraft Bedrock Resource Pack Conflicts">
+  <meta name="twitter:description" content="Why two Bedrock packs clash, how pack order decides which one wins, and how to find the conflict fast. With real examples of addons that overlap.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to fix resource pack and addon conflicts",
+  "description": "Why two Bedrock packs clash, how pack order decides which one wins, and how to find the conflict fast. With real examples of addons that overlap.",
+  "url": "https://strangerunknown353-web.github.io/tutorials/fix-pack-conflicts.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/tutorials/fix-pack-conflicts.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorials",
+      "item": "https://strangerunknown353-web.github.io/tutorials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to fix resource pack and addon conflicts",
+      "item": "https://strangerunknown353-web.github.io/tutorials/fix-pack-conflicts.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do global resource packs clash with a world's packs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They can. If they change the same texture, the world's own pack normally wins. Turn off your global packs while you test."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many addons can I use at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There's no fixed number. It depends on what they do and on your device. Performance usually gets worse before anything breaks, so add them one by one."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/" aria-current="page">Tutorials</a></li>
+          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Tutorials</a></li>
+        <li aria-current="page">How to fix resource pack and addon conflicts</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>How to fix resource pack and addon conflicts</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Fixing problems</p>
+        <p class="lead">Two packs clash when both change the same thing. Minecraft doesn't warn you. It uses one of them and ignores the other, so half of an addon seems to be missing.</p>
+      </header>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this tutorial</h2>
+        <ul>
+          <li><a href="#why">Why it happens</a></li>
+          <li><a href="#examples">Real examples from my own addons</a></li>
+          <li><a href="#find">Find the conflict in any world</a></li>
+          <li><a href="#fix">Fix it</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="why">
+        <h2 id="why">Why it happens</h2>
+        <p>Packs are stacked on top of each other. If two contain a file or item with the same name, the one applied last wins. In the active list, that's the pack nearer the top.</p>
+        <p>The same goes for behavior packs. If two of them change creepers, only one version of the creeper exists in your world.</p>
+      </section>
+      <section aria-labelledby="examples">
+        <h2 id="examples">Real examples from my own addons</h2>
+        <p>I compared the files of all my addons with each other. These are the ones that overlap:</p>
+        <table class="data cols-3">
+          <caption>Addons that change the same thing</caption>
+          <thead><tr><th scope="col">Together</th><th scope="col">What overlaps</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="../addons/ryzen-dynamic-lights.html">Dynamic Lights</a> and <a href="../addons/ryzen-miner-helmets.html">Miner Helmets</a></th><td>The Iron, Gold, Diamond and Netherite helmets have the same item names and texture files</td><td>Use only one of them</td></tr>
+            <tr><th scope="row"><a href="../addons/java-craft.html">Java Craft</a>, <a href="../addons/ryzen-hud-plus.html">HUD+</a> and <a href="../addons/ryzen-map-plus.html">Map+</a></th><td>All three add to the same HUD screen file</td><td>Pick one HUD. In Map+ you can switch to Compatibility style.</td></tr>
+            <tr><th scope="row"><a href="../addons/smart-miner.html">Smart Miner</a> and <a href="../addons/smart-storage-remastered.html">Smart Storage</a></th><td>The basic backpack has the same recipe in both: leather around a chest</td><td>You can only craft one of the two. The rest isn't affected.</td></tr>
+          </tbody>
+        </table>
+        <p>None of my addons change <code>player.json</code>, a file that many combat and animation addons fight over.</p>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="find">
+        <h2 id="find">Find the conflict in any world</h2>
+        <ol class="steps">
+          <li>Make a copy of the world and work in the copy.</li>
+          <li>Deactivate half of your addons. Always switch both packs of an addon together.</li>
+          <li>Start the world. Is the problem gone? Then it's in the half you turned off. If not, it's in the other half.</li>
+          <li>Halve that group again until one addon is left.</li>
+          <li>Turn everything back on except that one, to be sure.</li>
+        </ol>
+        <p>With 8 addons, this takes 3 rounds instead of 8.</p>
+      </section>
+      <section aria-labelledby="fix">
+        <h2 id="fix">Fix it</h2>
+        <ol class="steps">
+          <li><strong>Change the order.</strong> Move the pack that should win to the top of the active list, and do the same for its behavior pack.</li>
+          <li><strong>Look for a setting.</strong> HUD and visual addons often have a compatibility mode, or let you turn parts off.</li>
+          <li><strong>Choose one.</strong> If both change the same mob, item or screen, no order gives you both.</li>
+        </ol>
+        <div class="callout warn"><strong>Important.</strong> Don't remove an addon from your main world just to test. Its blocks and items can disappear. Use a copy.</div>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Do global resource packs clash with a world&#x27;s packs?</summary>
+            <div><p>They can. If they change the same texture, the world's own pack normally wins. Turn off your global packs while you test.</p></div>
+          </details>
+          <details>
+            <summary>How many addons can I use at once?</summary>
+            <div><p>There's no fixed number. It depends on what they do and on your device. Performance usually gets worse before anything breaks, so add them one by one.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> Checked in December 2026 against Microsoft's documentation on pack stacking. The overlaps were found by comparing the files, not by playing every combination.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/resourcepack" target="_blank" rel="noopener">Microsoft: resource packs and pack stacking</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/practices/guidelinesforbuildingcooperativeaddons" target="_blank" rel="noopener">Microsoft: how add-ons get in each other&#x27;s way</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related tutorials</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="fix-missing-textures.html" data-find="how to fix missing textures in bedrock addons no icons, purple blocks or odd item names: find the cause by what you see. fixing problems purple black invisible no icon missing texture resource pack names tile item" data-cat="Fixing problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to fix missing textures in Bedrock addons</b><span>No icons, purple blocks or odd item names: find the cause by what you see.</span></span></a>
+          <a class="tut-card" href="activate-packs.html" data-find="how to turn on behavior packs and resource packs switch packs on for a world, and know what that changes for good. installing activate enable experiments beta apis achievements global resources remove addon" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>How to turn on behavior packs and resource packs</b><span>Switch packs on for a world, and know what that changes for good.</span></span></a>
+          <a class="tut-card" href="multiplayer-addon-problems.html" data-find="how to fix addon problems in bedrock multiplayer who needs the addon, stuck downloads, realms, servers and consoles. multiplayer friends join realms server console xbox playstation switch download packs stuck host lan" data-cat="Multiplayer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.6 3.1-6 7-6s7 2.4 7 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.4.6 4 2.8 4 6"/></svg><span><b>How to fix addon problems in Bedrock multiplayer</b><span>Who needs the addon, stuck downloads, Realms, servers and consoles.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All tutorials</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../index.html#development">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

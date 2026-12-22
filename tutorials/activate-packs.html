@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Turn On Behavior and Resource Packs in Bedrock</title>
+  <meta name="description" content="Activate behavior and resource packs for a Bedrock world, understand what happens to achievements and experiments, and remove an addon again safely.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/tutorials/activate-packs.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="How to Turn On Behavior and Resource Packs in Bedrock">
+  <meta property="og:description" content="Activate behavior and resource packs for a Bedrock world, understand what happens to achievements and experiments, and remove an addon again safely.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/tutorials/activate-packs.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Turn On Behavior and Resource Packs in Bedrock">
+  <meta name="twitter:description" content="Activate behavior and resource packs for a Bedrock world, understand what happens to achievements and experiments, and remove an addon again safely.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to turn on behavior packs and resource packs",
+  "description": "Activate behavior and resource packs for a Bedrock world, understand what happens to achievements and experiments, and remove an addon again safely.",
+  "url": "https://strangerunknown353-web.github.io/tutorials/activate-packs.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/tutorials/activate-packs.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorials",
+      "item": "https://strangerunknown353-web.github.io/tutorials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to turn on behavior packs and resource packs",
+      "item": "https://strangerunknown353-web.github.io/tutorials/activate-packs.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does a resource pack on its own turn off achievements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A texture pack in Global Resources doesn't change the world's rules, so it doesn't."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I have several addons active?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add them one at a time and test in between. If two clash, see how to fix pack conflicts."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/" aria-current="page">Tutorials</a></li>
+          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Tutorials</a></li>
+        <li aria-current="page">How to turn on behavior packs and resource packs</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>How to turn on behavior packs and resource packs</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Installing</p>
+        <p class="lead">An imported addon does nothing until you switch it on for a world. That takes a minute, but it can turn off achievements, and experiments can't be undone. It's worth knowing that first.</p>
+      </header>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this tutorial</h2>
+        <ul>
+          <li><a href="#two">What the two packs do</a></li>
+          <li><a href="#steps">Switch them on</a></li>
+          <li><a href="#global">World settings or Global Resources?</a></li>
+          <li><a href="#permanent">Achievements and experiments</a></li>
+          <li><a href="#remove">Take an addon out again</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="two">
+        <h2 id="two">What the two packs do</h2>
+        <table class="data cols-3">
+          <caption>Behavior pack or resource pack</caption>
+          <thead><tr><th scope="col">Pack</th><th scope="col">Does</th><th scope="col">If it's missing</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Behavior pack</th><td>Adds rules, items, recipes and scripts</td><td>Nothing new happens in the game</td></tr>
+            <tr><th scope="row">Resource pack</th><td>Adds textures, names, sounds and screens</td><td>Items work, but have no picture or a strange name</td></tr>
+          </tbody>
+        </table>
+        <p>Some addons only need one. <a href="../addons/wayfinder-hud-plus.html">Wayfinder HUD+</a> is just a behavior pack, and in <a href="../addons/health-bar.html">Health Bar</a> the resource pack is optional.</p>
+      </section>
+      <section aria-labelledby="steps">
+        <h2 id="steps">Switch them on</h2>
+        <ol class="steps">
+          <li>Tap Play, then the pencil next to the world.</li>
+          <li>Go to <strong>Behavior Packs</strong> and activate the addon.</li>
+          <li>Go to <strong>Resource Packs</strong> and check that the matching pack is active.</li>
+          <li>If the addon's page asks for an experiment, turn on exactly that one.</li>
+          <li>Start the world and test one feature.</li>
+        </ol>
+        <p>Many addons name their resource pack as required, so Minecraft usually adds it for you. <a href="../addons/health-bar.html">Health Bar</a> and <a href="../addons/ryzen-glowing-ores.html">Ryzen Glowing Ores</a> don't, so check both lists yourself.</p>
+      </section>
+      <section aria-labelledby="global">
+        <h2 id="global">World settings or Global Resources?</h2>
+        <p>You can also add a resource pack in the main Settings under Global Resources. It then applies in every world, but only on your device. Use that for texture packs. For an addon, use the world settings, so that the pack belongs to the world and your friends get it too.</p>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="permanent">
+        <h2 id="permanent">Achievements and experiments</h2>
+        <ul class="plain">
+          <li><strong>Achievements.</strong> Since July 2025, worlds with add-ons from the Minecraft Marketplace can earn them. Addons from any other site, including mine, still turn achievements off. Don't count on getting them back by removing the addon.</li>
+          <li><strong>Experiments.</strong> A world that has used an experiment can't go back to a normal world. Minecraft makes a copy when you turn one on, named “Copy of” and the world's name.</li>
+        </ul>
+        <div class="callout"><strong>Tip.</strong> Beta APIs is only for addons that use “-beta” script modules. None of my current addon files do.</div>
+      </section>
+      <section aria-labelledby="remove">
+        <h2 id="remove">Take an addon out again</h2>
+        <ol class="steps">
+          <li>Make a copy of the world.</li>
+          <li>In the game, collect anything important from the addon's chests or backpacks. Its blocks and items stop working once it's gone.</li>
+          <li>Use the addon's own clean-up option if it has one.</li>
+          <li>Deactivate both packs in the world settings.</li>
+        </ol>
+        <table class="data cols-2">
+          <caption>Clean-up options in my addons</caption>
+          <thead><tr><th scope="col">Addon</th><th scope="col">Do this first</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></th><td>Prepare for Removal, in its settings menu</td></tr>
+            <tr><th scope="row"><a href="../addons/ryzen-glowing-ores.html">Ryzen Glowing Ores</a></th><td>Turn Ore light off in <code>/ores</code></td></tr>
+            <tr><th scope="row"><a href="../addons/ryzen-map-plus.html">Ryzen Map+</a></th><td>Run <code>/ryzenmap:uninstall</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Does a resource pack on its own turn off achievements?</summary>
+            <div><p>A texture pack in Global Resources doesn't change the world's rules, so it doesn't.</p></div>
+          </details>
+          <details>
+            <summary>Can I have several addons active?</summary>
+            <div><p>Yes. Add them one at a time and test in between. If two clash, see <a href="fix-pack-conflicts.html">how to fix pack conflicts</a>.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> Checked in December 2026 against Microsoft's documentation and Mojang's article on achievements. Which addons link their packs, and which use beta modules, was read from the files. Menu names can differ a little between Minecraft versions, and file apps look different on every phone.</p>
+        <p>Sources: <a href="https://www.minecraft.net/en-us/article/achievements-now-work-with-add-ons" target="_blank" rel="noopener">Minecraft.net: achievements and add-ons</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/experimentalfeaturestoggle" target="_blank" rel="noopener">Microsoft: experimental features</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/gettingstarted" target="_blank" rel="noopener">Microsoft: installing add-ons on each device</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related tutorials</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="install-addons-android.html" data-find="how to install minecraft bedrock addons on android from the download to a working addon, with a quick test at the end. installing mcaddon mcpack phone tablet download files by google open with mcpe" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>How to install Minecraft Bedrock addons on Android</b><span>From the download to a working addon, with a quick test at the end.</span></span></a>
+          <a class="tut-card" href="fix-pack-conflicts.html" data-find="how to fix resource pack and addon conflicts how pack order decides who wins, with real examples from my own addons. fixing problems order priority stack overlap incompatible two addons hud same recipe" data-cat="Fixing problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to fix resource pack and addon conflicts</b><span>How pack order decides who wins, with real examples from my own addons.</span></span></a>
+          <a class="tut-card" href="fix-missing-textures.html" data-find="how to fix missing textures in bedrock addons no icons, purple blocks or odd item names: find the cause by what you see. fixing problems purple black invisible no icon missing texture resource pack names tile item" data-cat="Fixing problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to fix missing textures in Bedrock addons</b><span>No icons, purple blocks or odd item names: find the cause by what you see.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All tutorials</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../index.html#development">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>
