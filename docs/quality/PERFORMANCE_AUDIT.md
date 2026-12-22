@@ -16,7 +16,7 @@ Blocking time: 0 to 21 ms before, 0 to 6 ms after. INP needs real visitors and w
 - **Fonts (about 1.8 s):** they came from Google through two extra servers. Now in `/fonts/` (2 files, 48 KB, preloaded). Fallback fonts have matched widths, so text doesn't move.
 - **Pictures:** 800px covers for phones on 20 project pages. The blurred background uses a 128px picture. Header logo 114px instead of 256px. App icon 535 → 141 KB.
 - **JavaScript:** project cards refresh only their numbers instead of being rebuilt with their pictures. Removed the code that rebuilt the footer links.
-- **CSS:** checked all 446 selectors on 53 pages. Removed the 8 rules that nothing uses.
+- **CSS:** checked all 446 selectors on 53 pages. Removed 6 rules and 3 selectors that nothing uses.
 
 ## Left as it is
 - Minifying CSS and JavaScript would save about 6 KB, but makes the files hard to edit by hand.
