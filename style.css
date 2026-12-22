@@ -581,6 +581,7 @@ main .plain-steps a { text-decoration: underline; text-decoration-thickness: 1px
 .field [aria-invalid="true"] { border-color: #ff7b7b; }
 .field .error { margin: 6px 0 0; color: #ff9c9c; font-size: .93rem; }
 .report-form .btn { justify-self: start; }
+.field [hidden], .field[hidden] { display: none; }
 .report-out { margin-top: 28px; }
 .report-out .btn-row { margin-top: 12px; }
 main .prose td a, main .prose th a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

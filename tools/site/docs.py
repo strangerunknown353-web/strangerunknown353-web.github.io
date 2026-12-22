@@ -158,7 +158,8 @@ DOCS = {
   "multi": "Settings, build jobs and cancelling are separate for each player.",
   "limits": ["Bridges stop at 16 blocks high and tunnels at 20 blocks deep.",
              "Minecraft's own rail rules can change how tracks connect at crossings. Try important routes in a copy of your world first."],
-  "fixes": [("“This crossing has too much open water”", "Use Bridge mode to go over the water, or Underground mode to go beneath it."),
+  "fixes": [("The menu opens every time I place a rail", "That was version 1. Since version 2.0 it only opens while you crouch, so you can place rails by hand as usual."),
+            ("“This crossing has too much open water”", "Use Bridge mode to go over the water, or Underground mode to go beneath it."),
             ("“The tunnel would open into a cave”", "There's no solid floor for the rails at that depth. Try another depth or starting point."),
             ("No bridge materials are listed", "Carry solid blocks such as cobblestone, stone or wood. The builder lists what's in your inventory.")],
   "history": [("2026-10-11", "2.0.0", "Settings screen, cave filling, bridge guard rails and quick repeat."), ("2026-09-15", "1.0.0", "First release.")],
@@ -208,7 +209,8 @@ DOCS = {
   "multi": "On shared worlds, only operators can change the settings.",
   "limits": ["Two ores that share one open air pocket share one light.",
              "The old chat commands for toggling ores were removed in version 4. Use the menu instead."],
-  "fixes": [("The light is too weak on my phone", f"Open {C('/ores')} and raise Brightness. 14 is as bright as a torch."),
+  "fixes": [("Ores only light up when I'm close", f"Open {C('/ores')} and set Scan range to far. Version 4 also reacts at once when you break or uncover a block, so update if you use an older one."),
+            ("The light is too weak on my phone", f"Open {C('/ores')} and raise Brightness. 14 is as bright as a torch."),
             ("Lights remain after removing the addon", f"Turn Ore light off in {C('/ores')} before you remove the behavior pack, so the lights are cleaned up."),
             ("Outlines look wrong with Vibrant Visuals", "Use the separate Vibrant Visuals resource pack from the same release.")],
   "history": [("2026-10-20", "4.1", "Brighter default light, one menu for all settings, and a separate resource pack for Vibrant Visuals."), ("2026-10-08", "3", ""), ("2026-08-15", "Updated files", ""), ("2026-07-23", "1.0.0", "First stable release.")],
@@ -312,7 +314,8 @@ DOCS = {
   "packs": "Behavior pack only",
   "multi": "Settings, home, deaths and waypoints are separate for each player. The radar shows nearby players in your dimension.",
   "limits": ["The current version is a text HUD. It doesn't draw terrain.", "Nether coordinates for portals are estimates, not guaranteed locations."],
-  "fixes": [("The HUD disappeared", f"Run {C('/wayfinder:map')} to show it again."), ("There's too much on screen", f"Use {C('/wayfinder:preset minimal')}, which keeps coordinates, direction and the active waypoint.")],
+  "fixes": [("I can't see a minimap", "This addon has no minimap. The current version shows text and directions. For a round radar, use <a href=\"ryzen-map-plus.html\">Ryzen Map+</a>."),
+            ("The HUD disappeared", f"Run {C('/wayfinder:map')} to show it again."), ("There's too much on screen", f"Use {C('/wayfinder:preset minimal')}, which keeps coordinates, direction and the active waypoint.")],
   "history": [("2026-08-20", "1.6.0", "The updates up to this version added waypoints, death tracking, Nether conversion, a player radar and presets."), ("2026-07-03", "First release", "")],
   "files": [("Wayfinder HUD.mcaddon", "72 KB", "Behavior pack")],
   "related": ["ryzen-map-plus", "ryzen-hud-plus", "ryzen-dynamic-lights"]},
@@ -383,7 +386,7 @@ DOCS = {
   "limits": ["You can't hide the display above your own character. That's a Bedrock limitation."],
   "fixes": [("Nothing happens when I type !hb", f"Run {C('/healthbar:hb')} instead. It does the same and doesn't depend on chat."),
             ("Too many bars at once", "Lower the visibility range or set a maximum per group."), ("I can't change the settings", "On some worlds only operators can. Ask the world owner."),
-            ("It slows down near mob farms", "Limit the number of displays and shorten the tracking range.")],
+            ("Will it slow down my server?", "It depends on how many mobs and players are near each other. Limit the number of displays per group and shorten the tracking range, then watch how it runs with your usual number of players.")],
   "history": [("2026-11-05", "3", "Boss bars, damage numbers, combat information and personal profiles."), ("2026-09-04", "2", ""), ("2026-08-28", "First release", "")],
   "files": [("Health_Bar_V3.mcaddon", "151 KB", "Behavior pack and an optional resource pack")],
   "related": ["custom-swords", "java-craft", "ryzen-hud-plus"]},
@@ -470,6 +473,11 @@ DOCS = {
   "files": [("Modern-Fits.mcpack", "288 KB", "Skin pack with 100 skins")],
   "related": ["creepypasta-dimensions", "oneblock-beyond", "java-craft"]},
 }
+
+# Older downloads that are still listed on MCPEDL. The weekly check reports every file that is neither here nor in "files" above.
+OLD_FILES = ["Smart_builder.mcaddon", "Smart_Builder_v2.2.1.mcaddon", "Smart_Builder_v3.0.0.mcaddon", "Smart_Builder_Legacy_v3.0.0.mcaddon", "SmartRailBuilder-v1_0_0.mcaddon",
+             "Ryzen Dynamic Lights.mcaddon", "Ryzen Glowing Ores.mcaddon", "Ryzen_Glowing_Ores_v3.mcaddon", "RyzenMapPlus.mcaddon", "RyzenBackpacks.mcaddon",
+             "CustomSwords.mcaddon", "Health_Bar.mcaddon", "Health_Bar_V2.mcaddon"]
 
 # ================================================================ CATALOGUE PAGES (/addons/, /maps/, /skins/)
 # Groups are shown in this order; a group without projects is left out.
