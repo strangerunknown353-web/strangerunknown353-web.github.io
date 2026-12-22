@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Minecraft Bedrock Storage, Packs and Backups</title>
+  <meta name="description" content="Remove old packs in the right order, find out where Minecraft Bedrock keeps its files and back up your worlds on Android, iPhone and Windows.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/tutorials/manage-storage.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="Manage Minecraft Bedrock Storage, Packs and Backups">
+  <meta property="og:description" content="Remove old packs in the right order, find out where Minecraft Bedrock keeps its files and back up your worlds on Android, iPhone and Windows.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/tutorials/manage-storage.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Manage Minecraft Bedrock Storage, Packs and Backups">
+  <meta name="twitter:description" content="Remove old packs in the right order, find out where Minecraft Bedrock keeps its files and back up your worlds on Android, iPhone and Windows.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to manage Minecraft Bedrock storage and addon files",
+  "description": "Remove old packs in the right order, find out where Minecraft Bedrock keeps its files and back up your worlds on Android, iPhone and Windows.",
+  "url": "https://strangerunknown353-web.github.io/tutorials/manage-storage.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/tutorials/manage-storage.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorials",
+      "item": "https://strangerunknown353-web.github.io/tutorials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to manage Minecraft Bedrock storage and addon files",
+      "item": "https://strangerunknown353-web.github.io/tutorials/manage-storage.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I delete the downloaded .mcaddon file after installing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Minecraft made its own copy. Keep it if you may need that version again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does copying a world copy its addons?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The copy uses the same packs, which are still stored in Minecraft. If you delete the packs, both worlds lose them."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/" aria-current="page">Tutorials</a></li>
+          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Tutorials</a></li>
+        <li aria-current="page">How to manage Minecraft Bedrock storage and addon files</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>How to manage Minecraft Bedrock storage and addon files</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Storage and backups</p>
+        <p class="lead">Old packs pile up quickly when you try a lot of addons. Cleaning up is easy, but on a phone your worlds live inside the app, and a wrong tap can delete them. So start with the backup.</p>
+      </header>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this tutorial</h2>
+        <ul>
+          <li><a href="#backup">Back up your worlds first</a></li>
+          <li><a href="#clean">Remove an addon you no longer use</a></li>
+          <li><a href="#update">Update an addon without losing anything</a></li>
+          <li><a href="#where">Where the files are</a></li>
+          <li><a href="#space">What takes up space?</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="backup">
+        <h2 id="backup">Back up your worlds first</h2>
+        <h3>Windows</h3>
+        <p>Open the world's settings and choose <strong>Export World</strong>. You get a <code>.mcworld</code> file that you can keep anywhere and open on another device.</p>
+        <h3>Android</h3>
+        <p>Players report that Android has no Export World button, and newer Android versions keep other apps out of Minecraft's folder. These options remain:</p>
+        <ul class="plain">
+          <li><strong>Copy the world</strong> in its settings. That protects you when you test an addon, but not if you lose the phone or delete the app.</li>
+          <li><strong>Upload it to a Realm</strong> if you have one, then download it on another device.</li>
+          <li><strong>Keep the original file</strong> of any map you downloaded.</li>
+        </ul>
+        <h3>iPhone and iPad</h3>
+        <p>In the Files app, look under On My iPhone or On My iPad for the Minecraft folder. Worlds are in <code>games/com.mojang/minecraftWorlds</code>. Copy the whole folder of a world, not single files.</p>
+        <div class="callout warn"><strong>Important.</strong> Deleting Minecraft from a phone deletes its worlds too. Clearing the app's data does the same, and some players have also lost worlds with their phone's “clean up” or “clear cache” tools.</div>
+      </section>
+      <section aria-labelledby="clean">
+        <h2 id="clean">Remove an addon you no longer use</h2>
+        <ol class="steps">
+          <li>Make a copy of each world that uses it.</li>
+          <li>Empty its chests and backpacks in the game.</li>
+          <li>Deactivate both packs in the world settings.</li>
+          <li>Open Settings, then Storage.</li>
+          <li>Select the behavior pack and the resource pack and tap the trash can.</li>
+        </ol>
+        <p>If you delete a pack while a world still uses it, that world opens without the addon. Its custom blocks and items are then missing.</p>
+      </section>
+      <section aria-labelledby="update">
+        <h2 id="update">Update an addon without losing anything</h2>
+        <ol class="steps">
+          <li>Copy the world.</li>
+          <li>Import the new file. A higher version number replaces the old pack.</li>
+          <li>Open the world's settings and check that the new version is active, in both lists.</li>
+          <li>If Minecraft reports a duplicate, follow <a href="fix-import-failed.html">the steps for that message</a>.</li>
+        </ol>
+        <p>Keep the old addon file until the new version has worked for a while.</p>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="where">
+        <h2 id="where">Where the files are</h2>
+        <table class="data cols-2">
+          <caption>Minecraft's data folder</caption>
+          <thead><tr><th scope="col">Device</th><th scope="col">Location</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Windows, 1.21.120 and newer</th><td>Packs: <code>%appdata%\Minecraft Bedrock\users\shared\games\com.mojang</code></td></tr>
+            <tr><th scope="row">Windows, older versions</th><td><code>%localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang</code></td></tr>
+            <tr><th scope="row">Android</th><td><code>Android/data/com.mojang.minecraftpe/files/games/com.mojang</code>, usually not reachable with other apps</td></tr>
+          </tbody>
+        </table>
+        <p>On newer Windows versions, worlds are stored per account in the same <code>users</code> folder, not under <code>shared</code>. A copy of the shared folder alone doesn't include them.</p>
+        <p>World folders have random names. Open <code>levelname.txt</code> inside one to see which world it is.</p>
+      </section>
+      <section aria-labelledby="space">
+        <h2 id="space">What takes up space?</h2>
+        <p>Rarely the addons. All 16 of mine together are about 8 MB. Worlds you've explored a lot are usually much bigger, and so are texture packs with high resolution. The Storage page shows the size of each, so delete there instead of guessing.</p>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I delete the downloaded .mcaddon file after installing?</summary>
+            <div><p>Yes. Minecraft made its own copy. Keep it if you may need that version again.</p></div>
+          </details>
+          <details>
+            <summary>Does copying a world copy its addons?</summary>
+            <div><p>The copy uses the same packs, which are still stored in Minecraft. If you delete the packs, both worlds lose them.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> Checked in December 2026. Windows folders come from Microsoft's documentation. The notes about Android come from player reports, because there's no official page about it that I could confirm. Menu names can differ a little between Minecraft versions, and file apps look different on every phone.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/gdkpcprojectfolder" target="_blank" rel="noopener">Microsoft: folder locations on Windows</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest" target="_blank" rel="noopener">Microsoft: what a pack&#x27;s manifest contains</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related tutorials</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="fix-import-failed.html" data-find="how to fix a failed addon import in minecraft bedrock what each error message means, and the quickest fix for it. fixing problems failed to import duplicate pack detected not a valid zip archive unknown pack name error" data-cat="Fixing problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to fix a failed addon import in Minecraft Bedrock</b><span>What each error message means, and the quickest fix for it.</span></span></a>
+          <a class="tut-card" href="activate-packs.html" data-find="how to turn on behavior packs and resource packs switch packs on for a world, and know what that changes for good. installing activate enable experiments beta apis achievements global resources remove addon" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>How to turn on behavior packs and resource packs</b><span>Switch packs on for a world, and know what that changes for good.</span></span></a>
+          <a class="tut-card" href="install-maps-android.html" data-find="how to install minecraft bedrock maps on android import a .mcworld file, and start a map over without losing progress. installing mcworld world skyblock oneblock one chunk import worlds list" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>How to install Minecraft Bedrock maps on Android</b><span>Import a .mcworld file, and start a map over without losing progress.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All tutorials</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../index.html#development">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

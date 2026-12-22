@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix Minecraft Bedrock Addon “Import Failed” Errors</title>
+  <meta name="description" content="What “Failed to import”, “Duplicate pack detected” and “Not a valid zip archive” mean in Minecraft Bedrock, and the order in which to fix them.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/tutorials/fix-import-failed.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="Fix Minecraft Bedrock Addon “Import Failed” Errors">
+  <meta property="og:description" content="What “Failed to import”, “Duplicate pack detected” and “Not a valid zip archive” mean in Minecraft Bedrock, and the order in which to fix them.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/tutorials/fix-import-failed.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fix Minecraft Bedrock Addon “Import Failed” Errors">
+  <meta name="twitter:description" content="What “Failed to import”, “Duplicate pack detected” and “Not a valid zip archive” mean in Minecraft Bedrock, and the order in which to fix them.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to fix a failed addon import in Minecraft Bedrock",
+  "description": "What “Failed to import”, “Duplicate pack detected” and “Not a valid zip archive” mean in Minecraft Bedrock, and the order in which to fix them.",
+  "url": "https://strangerunknown353-web.github.io/tutorials/fix-import-failed.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/tutorials/fix-import-failed.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tutorials",
+      "item": "https://strangerunknown353-web.github.io/tutorials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to fix a failed addon import in Minecraft Bedrock",
+      "item": "https://strangerunknown353-web.github.io/tutorials/fix-import-failed.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will deleting a pack in Storage delete my world?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, but every world that uses the pack loses it. Import the new version before you open those worlds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "It imported, but it isn't in the list. Why?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look in the right place: skin packs are in the Dressing Room and maps in your worlds list. Addons are in the settings of a world."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/" aria-current="page">Tutorials</a></li>
+          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Tutorials</a></li>
+        <li aria-current="page">How to fix a failed addon import in Minecraft Bedrock</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>How to fix a failed addon import in Minecraft Bedrock</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Fixing problems</p>
+        <p class="lead">Minecraft's import messages are short, but each one points to a different cause. Find yours in the table, then follow the matching section.</p>
+      </header>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this tutorial</h2>
+        <ul>
+          <li><a href="#messages">Find your message</a></li>
+          <li><a href="#duplicate">Duplicate pack detected</a></li>
+          <li><a href="#archive">Not a valid zip archive</a></li>
+          <li><a href="#general">Failed to import, with no reason</a></li>
+          <li><a href="#nothing">Nothing happens when you open the file</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="messages">
+        <h2 id="messages">Find your message</h2>
+        <table class="data cols-3">
+          <caption>Import messages</caption>
+          <thead><tr><th scope="col">Message</th><th scope="col">Usual cause</th><th scope="col">Go to</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Duplicate pack detected</th><td>The pack is already installed</td><td><a href="#duplicate">Duplicate pack</a></td></tr>
+            <tr><th scope="row">Not a valid zip archive</th><td>The download is damaged, or it isn't a pack</td><td><a href="#archive">Broken file</a></td></tr>
+            <tr><th scope="row">Failed to import, without a reason</th><td>Wrong version, wrong packaging or a mistake in the pack</td><td><a href="#general">No reason given</a></td></tr>
+            <tr><th scope="row">Nothing happens at all</th><td>Another app opened the file</td><td><a href="#nothing">Nothing happens</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="duplicate">
+        <h2 id="duplicate">Duplicate pack detected</h2>
+        <p>First check whether it's already installed, because then you're done. Look in a world's Behavior Packs list.</p>
+        <p>If you're trying to update: Minecraft compares the pack's ID and version number. A higher version should replace the old one, but if you still get this message, remove the old pack yourself.</p>
+        <ol class="steps">
+          <li>Deactivate the old pack in your worlds.</li>
+          <li>Open Settings, then Storage.</li>
+          <li>Find the pack, select it and tap the trash can. Do this for the behavior pack and the resource pack.</li>
+          <li>Close Minecraft completely, open it and import the new file.</li>
+        </ol>
+        <div class="callout"><strong>Tip.</strong> The two <a href="../addons/smart-builder.html">Smart Builder</a> downloads are a good example. The main and Legacy files contain the same resource pack, with the same ID and version. If you import both, the second one can report a duplicate. You only need one of them.</div>
+      </section>
+      <section aria-labelledby="archive">
+        <h2 id="archive">Not a valid zip archive</h2>
+        <ol class="steps">
+          <li>Delete the file and download it again. Wait until the download is completely finished.</li>
+          <li>Compare its size with the size on the project page. A 499 KB addon that arrives as 12 KB is a saved web page, not the addon.</li>
+          <li>Try another browser, or switch from mobile data to Wi-Fi.</li>
+          <li>If you changed the file name, make sure that you only changed the ending.</li>
+        </ol>
+        <p>Got a <code>.zip</code>? <a href="file-types.html">See which ending it should have</a> before you rename it.</p>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="general">
+        <h2 id="general">Failed to import, with no reason</h2>
+        <p>Work through these in order. The first ones are the most common and the quickest.</p>
+        <ol class="steps">
+          <li><strong>Compare versions.</strong> The addon's page shows the oldest Minecraft version it was made for. Update Minecraft if yours is older.</li>
+          <li><strong>Restart Minecraft.</strong> Close it completely, not just to the home screen, and import again.</li>
+          <li><strong>Check your free space.</strong> Packs are unpacked during the import and can be several times larger than the download. Smart Builder grows from 685 KB to about 1.8 MB.</li>
+          <li><strong>Extract it.</strong> If the <code>.mcaddon</code> contains two <code>.mcpack</code> files, import them one by one.</li>
+          <li><strong>Test another addon.</strong> If that one imports, the problem is in the first file. Tell its creator which version and device you use.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="nothing">
+        <h2 id="nothing">Nothing happens when you open the file</h2>
+        <ul class="plain">
+          <li><strong>Android:</strong> long-press the file, choose Open with and pick Minecraft.</li>
+          <li><strong>iPhone and iPad:</strong> use Share in the Files app, then choose Minecraft.</li>
+          <li><strong>Windows:</strong> right-click the file, choose Open with, then Minecraft.</li>
+          <li>Open Minecraft first and wait for the main menu, then open the file again.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Will deleting a pack in Storage delete my world?</summary>
+            <div><p>No, but every world that uses the pack loses it. Import the new version before you open those worlds.</p></div>
+          </details>
+          <details>
+            <summary>It imported, but it isn&#x27;t in the list. Why?</summary>
+            <div><p>Look in the right place: skin packs are in the Dressing Room and maps in your worlds list. Addons are in the settings of a world.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> Checked in December 2026. The messages come from MCPEDL's guides and the version rule from Microsoft's documentation. The Smart Builder example was read from both files. Menu names can differ a little between Minecraft versions, and file apps look different on every phone.</p>
+        <p>Sources: <a href="https://mcpedl.com/android-install-guide/" target="_blank" rel="noopener">MCPEDL: Android install guide</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest" target="_blank" rel="noopener">Microsoft: what a pack&#x27;s manifest contains</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related tutorials</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="file-types.html" data-find="mcaddon, mcpack and mcworld files: what&#x27;s the difference? what&#x27;s inside each file, and where it ends up in the game. installing zip rename extension manifest behavior pack resource pack mctemplate" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>MCAddon, MCPack and MCWorld files: what&#x27;s the difference?</b><span>What&#x27;s inside each file, and where it ends up in the game.</span></span></a>
+          <a class="tut-card" href="install-addons-android.html" data-find="how to install minecraft bedrock addons on android from the download to a working addon, with a quick test at the end. installing mcaddon mcpack phone tablet download files by google open with mcpe" data-cat="Installing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span><b>How to install Minecraft Bedrock addons on Android</b><span>From the download to a working addon, with a quick test at the end.</span></span></a>
+          <a class="tut-card" href="manage-storage.html" data-find="how to manage minecraft bedrock storage and addon files clean up packs in the right order, and back up worlds before you do. storage and backups delete packs space cache backup world export com.mojang folder uninstall android data update" data-cat="Storage and backups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></svg><span><b>How to manage Minecraft Bedrock storage and addon files</b><span>Clean up packs in the right order, and back up worlds before you do.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All tutorials</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../index.html#development">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

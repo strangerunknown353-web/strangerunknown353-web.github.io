@@ -233,7 +233,7 @@
           <li><a href="addons/">Addons</a></li>
           <li><a href="maps/">Maps</a></li>
           <li><a href="skins/">Skins</a></li>
-          <li><a href="#guides">Tutorials</a></li>
+          <li><a href="tutorials/">Tutorials</a></li>
           <li><a href="#development">Development</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -252,7 +252,7 @@
           <div class="btn-row">
             <a class="btn btn-primary" href="addons/">Browse addons</a>
             <a class="btn btn-secondary" href="maps/">Browse maps</a>
-            <a class="btn btn-secondary" href="#guides">Read tutorials</a>
+            <a class="btn btn-secondary" href="tutorials/">Read tutorials</a>
           </div>
           <form class="hero-search" role="search" action="index.html" data-search-form>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -297,7 +297,7 @@
           <li><a href="addons/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><b>Addons</b><span>16 for building, mining, storage and combat</span></a></li>
           <li><a href="maps/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><b>Maps</b><span>3 survival worlds to download</span></a></li>
           <li><a href="skins/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><b>Skin packs</b><span>2 packs with 100 skins each</span></a></li>
-          <li><a href="#guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><b>Tutorials</b><span>Installing, updating and fixing addons</span></a></li>
+          <li><a href="tutorials/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><b>Tutorials</b><span>Installing, updating and fixing addons</span></a></li>
           <li><a href="#development"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><b>Development</b><span>Notes and references for addon makers</span></a></li>
         </ul>
       </div>
@@ -439,19 +439,20 @@
       </div>
     </section>
 
-    <!-- TUTORIALS: edit GUIDES in tools/site/projects.py to add more -->
+    <!-- TUTORIALS: chosen in GUIDES (tools/site/projects.py), written in tools/site/tutorials.py -->
     <section class="section" id="guides" aria-labelledby="guides-title">
       <div class="container">
         <h2 id="guides-title">Tutorials and guides</h2>
         <p class="sub">Start here if you're new to addons, or if something didn't import.</p>
         <ul class="guides">
-          <li><a href="install.html#android"><b>Install on Android</b><span>From the Downloads folder to an active addon.</span></a></li>
-          <li><a href="install.html#ios"><b>Install on iPhone and iPad</b><span>Save the file in Safari, then share it to Minecraft.</span></a></li>
-          <li><a href="install.html#windows"><b>Install on Windows</b><span>Double-click to import, or copy the packs by hand.</span></a></li>
-          <li><a href="install.html#maps-skins"><b>Add maps and skin packs</b><span>Where .mcworld and .mcpack files end up in the game.</span></a></li>
-          <li><a href="install.html#trouble-title"><b>Fix import problems</b><span>Failed imports, duplicate packs and missing textures.</span></a></li>
-          <li><a href="faq.html"><b>Achievements, Realms and consoles</b><span>What addons change, and where you can use them.</span></a></li>
+          <li><a href="tutorials/install-addons-android.html"><b>How to install Minecraft Bedrock addons on Android</b><span>From the download to a working addon, with a quick test at the end.</span></a></li>
+          <li><a href="tutorials/fix-import-failed.html"><b>How to fix a failed addon import in Minecraft Bedrock</b><span>What each error message means, and the quickest fix for it.</span></a></li>
+          <li><a href="tutorials/activate-packs.html"><b>How to turn on behavior packs and resource packs</b><span>Switch packs on for a world, and know what that changes for good.</span></a></li>
+          <li><a href="tutorials/fix-missing-textures.html"><b>How to fix missing textures in Bedrock addons</b><span>No icons, purple blocks or odd item names: find the cause by what you see.</span></a></li>
+          <li><a href="tutorials/multiplayer-addon-problems.html"><b>How to fix addon problems in Bedrock multiplayer</b><span>Who needs the addon, stuck downloads, Realms, servers and consoles.</span></a></li>
+          <li><a href="tutorials/manage-storage.html"><b>How to manage Minecraft Bedrock storage and addon files</b><span>Clean up packs in the right order, and back up worlds before you do.</span></a></li>
         </ul>
+        <p class="see-all"><a href="tutorials/">See all 10 tutorials</a></p>
       </div>
     </section>
 
@@ -548,7 +549,7 @@
             <li><a href="addons/">Addons</a></li>
             <li><a href="maps/">Maps</a></li>
             <li><a href="skins/">Skin packs</a></li>
-            <li><a href="#guides">Tutorials</a></li>
+            <li><a href="tutorials/">Tutorials</a></li>
             <li><a href="#development">Development</a></li>
           </ul>
         </div>

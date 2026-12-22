@@ -17,6 +17,7 @@ python tools/site/build.py
 |---|---|
 | `tools/site/projects.py` | Projects, featured picks, homepage guides and development notes |
 | `tools/site/docs.py` | Project page details (how to use, pictures, limits, fixes, changelog, files, related) and the addons, maps and skins pages |
+| `tools/site/tutorials.py` | Tutorials: text, topics, search words, related links, sources |
 | `tools/site/build.py` | Page layouts and text on About, Contact, FAQ, Install and Privacy |
 | `tools/site/script_template.js` | Browser code: menu, search, filters, stats, ad unit ID (`ADS.slot`) |
 | `style.css` | All styling (colors at the top in `:root`) |
@@ -31,11 +32,14 @@ GitHub Pages serves the generated files directly, so it needs no build step.
 
 Only state versions, features and limits that the project's files or description confirm. The minimum version is `min_engine_version` in the pack's `manifest.json`.
 
-If the cover is wide, set a square crop for it in `THUMB_CROPS`. To add a tutorial to the homepage, add a line to `GUIDES`.
+If the cover is wide, set a square crop for it in `THUMB_CROPS`.
 
 ## Add pictures to a project page
 Save each picture twice in `images/gallery/`: `<slug>-1.webp` (up to 1400px wide) and `<slug>-1-s.webp` (700px).
 Then add it to `images` in `docs.py`. Use `"shot"` only for real in-game screenshots and `"art"` for anything drawn or edited.
+
+## Add a tutorial
+Add an entry to `TUTORIALS` in `tools/site/tutorials.py`; the top of the file explains the fields. Say in `checked` how you checked it. Set `updated` only when the content really changes. The tutorials page, search, sitemap and related links follow from the build. To show it on the homepage, add its slug to `GUIDES` in `projects.py`.
 
 ## Release a new version
 Update `version` (and `mc`) in `projects.py`, then `min`, `files` and a new line at the top of `history` in `docs.py`. Change `UPDATED` in `projects.py` and build.
