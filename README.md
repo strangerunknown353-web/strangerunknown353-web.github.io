@@ -60,6 +60,14 @@ The build compares each page's text with `tools/site/lastmod.json` and changes i
 
 To publish data about a project's video, add `"video_date": "YYYY-MM-DD"` (the real upload date on YouTube) next to `"video"` in `projects.py`.
 
+## Check the site
+```
+python tools/check_site.py              # links, titles, pictures, structured data, sitemap
+python tools/check_site.py --projects   # also: does MCPEDL have newer files?
+python tools/inspect_pack.py <file>     # version, minimum, commands, recipes, license of a pack
+```
+GitHub runs the first one after every change and the second one every Monday (`.github/workflows/check-site.yml`). If something is wrong, the run fails and the owner gets an email. When you add a new version, move the old file name to `OLD_FILES` in `docs.py`.
+
 ## Search
 The search panel (header button, home page box, `/` or Ctrl+K) searches everything in `PROJECTS` plus the pages
 listed in `PAGES` in `script.js`. New projects show up in search automatically.

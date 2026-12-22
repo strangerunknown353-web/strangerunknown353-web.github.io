@@ -713,10 +713,24 @@ const SITE_LINKS = {
   var report = document.querySelector("[data-report]");
   if (report) {
     var out = document.querySelector("[data-report-out]"), outText = out.querySelector("textarea");
-    var wanted = new URLSearchParams(window.location.search).get("project");
+    var asked = new URLSearchParams(window.location.search), wanted = asked.get("project");
     if (wanted && PROJECTS.some(function (p) { return p.slug === wanted; })) report.elements.project.value = wanted;
+    if (asked.get("page")) report.elements.page.value = asked.get("page").slice(0, 120);
+    if (/^(bug|download|mistake|idea)$/.test(asked.get("kind") || "")) report.elements.kind.value = asked.get("kind");
+    var QUESTION = { bug: "What happened, and what did you expect?", download: "What happens when you download or open it?",
+                     mistake: "What is wrong, and what would be right?", idea: "What would you like to see, and what would it help you with?" };
+    // Show only the fields that fit the topic. Hidden fields are never required.
+    var showFields = function () {
+      var kind = report.elements.kind.value;
+      report.querySelectorAll("[data-for]").forEach(function (box) {
+        box.hidden = box.getAttribute("data-for").split(" ").indexOf(kind) < 0;
+      });
+      report.querySelector("[data-what]").textContent = QUESTION[kind];
+    };
+    showFields();
+    report.elements.kind.addEventListener("change", showFields);
     var checkField = function (el) {
-      var bad = el.required && !el.value.trim(), msg = document.getElementById("e-" + el.name);
+      var bad = el.required && !el.closest("[hidden]") && !el.value.trim(), msg = document.getElementById("e-" + el.name);
       if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
       if (msg) msg.hidden = !bad;
       return !bad;
@@ -730,27 +744,33 @@ const SITE_LINKS = {
       var f = report.elements;
       var bad = [f.project, f.mc, f.what].filter(function (el) { return !checkField(el); });
       if (bad.length) { bad[0].focus(); return; }
-      var opt = f.project.options[f.project.selectedIndex];
+      var kind = f.kind.value, opt = f.project.options[f.project.selectedIndex];
+      var about = kind === "bug" || kind === "download" ? opt.text : kind === "mistake" ? "website" : "idea";
+      var subject = { bug: "Bug report: ", download: "Download problem: ", mistake: "Mistake on the ", idea: "New " }[kind] + about;
+      var line = function (label, el, none) { return el.closest("[hidden]") ? null : label + (el.value.trim() || none); };
       outText.value = [
-        "Bug report: " + opt.text,
-        "Newest version on the website: " + opt.getAttribute("data-version"),
-        "Minecraft version: " + f.mc.value.trim(),
-        "Device: " + (f.device.value.trim() || "not given"),
-        "Other addons: " + (f.other.value.trim() || "none"),
+        subject,
+        kind === "bug" || kind === "download" ? "Newest version on the website: " + opt.getAttribute("data-version") : null,
+        line("Page: ", f.page, "not given"),
+        line("Minecraft version: ", f.mc),
+        line("Device: ", f.device, "not given"),
+        line("Other addons: ", f.other, "none"),
         "",
-        "What happened:",
+        QUESTION[kind],
         f.what.value.trim()
-      ].join("\n");
+      ].filter(function (x) { return x !== null; }).join("\n");
       var mail = out.querySelector("[data-report-mail]");
-      mail.href = mail.href.split("?")[0] + "?subject=" + encodeURIComponent("Bug report: " + opt.text) + "&body=" + encodeURIComponent(outText.value);
-      out.querySelector("[data-report-page]").href = opt.getAttribute("data-page");
+      mail.href = mail.href.split("?")[0] + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(outText.value);
+      var link = out.querySelector("[data-report-page]");
+      link.hidden = !opt.getAttribute("data-page") || !(kind === "bug" || kind === "download");
+      if (!link.hidden) link.href = opt.getAttribute("data-page");
       out.hidden = false;
       document.getElementById("out-title").focus();
     });
     out.querySelector("[data-report-copy]").addEventListener("click", function () {
       var manual = function () { outText.focus(); outText.select(); toast("Press copy on your keyboard or phone"); };
       if (!navigator.clipboard) { manual(); return; }
-      navigator.clipboard.writeText(outText.value).then(function () { toast("Report copied"); }, manual);
+      navigator.clipboard.writeText(outText.value).then(function () { toast("Message copied"); }, manual);
     });
   }
 

@@ -1032,7 +1032,7 @@ def article_page(t, S):
       <aside class="checked" aria-label="How this was checked">
         <p><strong>How this was checked.</strong> {t["checked"]}</p>
         <p>Sources: {src}.</p>
-        <p>Something doesn't match your game? <a href="{LINKS["discord"]}" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+        <p>Something doesn't match your game? <a href="../contact.html?kind=mistake&amp;page={S["dir"]}/{t["slug"]}#report">Tell me</a> so I can correct it.</p>
       </aside>
     </article>
     <section class="section" aria-labelledby="related-title">
@@ -1256,10 +1256,10 @@ contact = head("Contact and Support | CarbodiumMc",
         <h2 id="topic-title" style="margin-top:0">What is it about?</h2>
 {table("Contact topics", ["Topic", "Try this first", "Then"], [
   ["Something doesn't work", '<a href="tutorials/">Tutorials</a>, and the known limits on the project page', '<a href="#report">Prepare a bug report</a>'],
-  ["A download fails", '<a href="tutorials/fix-import-failed.html">Fix a failed import</a>', f'{DISCORD}, with the name of the file and the site you used'],
+  ["A download fails", '<a href="tutorials/fix-import-failed.html">Fix a failed import</a>', '<a href="?kind=download#report">Report it</a>'],
   ["Will it run on my version?", 'The version filter on the <a href="addons/">addons page</a>', DISCORD],
-  ["An idea or a question", '<a href="faq.html">FAQ</a>', f'{DISCORD}, email or a comment on MCPEDL'],
-  ["A mistake on this website", "Copy the link of the page", f"{DISCORD} or email"],
+  ["An idea or a question", '<a href="faq.html">FAQ</a>', f'<a href="?kind=idea#report">Send your idea</a>, or ask on {DISCORD}'],
+  ["A mistake on this website", "Copy the link of the page", '<a href="?kind=mistake#report">Report it</a>'],
   ["Copyright or content", '<a href="terms.html#copyright">What to include</a>', MAIL.replace(EMAIL + "</a>", "Email</a>")]], show_caption=False)}
         <p class="note">I read messages myself and can't promise a reply within a certain time. Discord and MCPEDL need an account, and Discord has its own minimum age. Email works without either.</p>
       </div>
@@ -1268,10 +1268,19 @@ contact = head("Contact and Support | CarbodiumMc",
     <!-- BUG REPORT: runs only in the browser. It prepares text to copy and sends nothing. -->
     <section class="section" id="report" aria-labelledby="report-title">
       <div class="container narrow">
-        <h2 id="report-title">Prepare a bug report</h2>
-        <p>Fill this in and you get a complete report to send by email or paste into Discord or an MCPEDL comment. <strong>Nothing is sent or saved by this page.</strong></p>
+        <h2 id="report-title">Report a problem or send an idea</h2>
+        <p>Fill this in and you get a complete message to send by email or paste into Discord or an MCPEDL comment. <strong>Nothing is sent or saved by this page.</strong></p>
         <form class="report-form" data-report novalidate>
           <div class="field">
+            <label for="r-kind">What is it about?</label>
+            <select id="r-kind" name="kind">
+              <option value="bug">A bug in a project</option>
+              <option value="download">A download that doesn't work</option>
+              <option value="mistake">A mistake on this website</option>
+              <option value="idea">An idea for a tutorial or project</option>
+            </select>
+          </div>
+          <div class="field" data-for="bug download">
             <label for="r-project">Project <span class="req">(required)</span></label>
             <select id="r-project" name="project" required aria-describedby="e-project">
                 <option value="">Choose a project</option>
@@ -1279,31 +1288,35 @@ contact = head("Contact and Support | CarbodiumMc",
             </select>
             <p class="error" id="e-project" hidden>Choose the project.</p>
           </div>
-          <div class="field half">
+          <div class="field" data-for="mistake">
+            <label for="r-page">Which page?</label>
+            <input id="r-page" name="page" autocomplete="off" placeholder="The address or the title">
+          </div>
+          <div class="field half" data-for="bug">
             <label for="r-mc">Minecraft version <span class="req">(required)</span></label>
             <input id="r-mc" name="mc" required autocomplete="off" placeholder="For example 1.26.30" aria-describedby="e-mc">
             <p class="error" id="e-mc" hidden>Enter the version shown on Minecraft's main menu.</p>
           </div>
-          <div class="field half">
+          <div class="field half" data-for="bug download">
             <label for="r-device">Device</label>
             <input id="r-device" name="device" autocomplete="off" placeholder="For example Redmi Note 12, Android 14">
           </div>
           <div class="field">
-            <label for="r-what">What happened, and what did you expect? <span class="req">(required)</span></label>
+            <label for="r-what"><span data-what>What happened, and what did you expect?</span> <span class="req">(required)</span></label>
             <textarea id="r-what" name="what" rows="4" required aria-describedby="e-what"></textarea>
-            <p class="error" id="e-what" hidden>Describe the problem in a sentence or two.</p>
+            <p class="error" id="e-what" hidden>Write a sentence or two.</p>
           </div>
-          <div class="field">
+          <div class="field" data-for="bug">
             <label for="r-other">Other addons in the same world</label>
             <input id="r-other" name="other" autocomplete="off">
           </div>
-          <button type="submit" class="btn btn-primary">Create the report</button>
+          <button type="submit" class="btn btn-primary">Create the message</button>
         </form>
         <div class="report-out" data-report-out hidden>
-          <h3 id="out-title" tabindex="-1">Your report</h3>
+          <h3 id="out-title" tabindex="-1">Your message</h3>
           <textarea rows="9" readonly aria-labelledby="out-title"></textarea>
           <div class="btn-row">
-            <button type="button" class="btn btn-primary" data-report-copy>Copy the report</button>
+            <button type="button" class="btn btn-primary" data-report-copy>Copy the message</button>
             <a class="btn btn-secondary" href="{LINKS["discord"]}" target="_blank" rel="noopener">Open Discord</a>
             <a class="btn btn-secondary" data-report-mail href="mailto:{EMAIL}">Write an email</a>
             <a class="btn btn-secondary" data-report-page href="{LINKS["mcpedl"]}" target="_blank" rel="noopener">Open the MCPEDL page</a>
@@ -1562,8 +1575,8 @@ privacy = head("Privacy Policy | CarbodiumMc",
           <li>In the European Economic Area, the UK and Switzerland, Google requires your consent before ads can be personalized.</li>
         </ul>
         <p>You can block or delete cookies in your browser at any time. Everything on this site except ads and videos works without them.</p>
-        <h2 id="tools">Search, filters and the bug report form</h2>
-        <p>They run entirely in your browser. What you type isn't sent to me or anyone else, and it's gone when you close the page. The bug report form only prepares a text. You decide whether and where to post it.</p>
+        <h2 id="tools">Search, filters and the message form</h2>
+        <p>They run entirely in your browser. What you type isn't sent to me or anyone else, and it's gone when you close the page. The message form only prepares a text. You decide whether and where to post it.</p>
         <h2 id="contacting">If you contact me</h2>
         <p>If you write an email, I see your address and your message. Google's Gmail stores them for me. Messages on Discord, MCPEDL, CurseForge or YouTube go through those services, so their privacy policies apply, and I see your name there and what you write. I use it to answer you and to fix problems, and I don't copy it into a separate list. If you want an email or message deleted, just ask. Comments are public, so don't include private details.</p>
         <h2 id="links">Links and downloads</h2>

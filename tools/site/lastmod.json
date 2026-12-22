@@ -20,51 +20,51 @@
   "date": "2026-12-22"
  },
  "tutorials/install-addons-android.html": {
-  "hash": "e46f650159eab0c1",
+  "hash": "4e956b10b8166c51",
   "date": "2026-12-22"
  },
  "tutorials/install-maps-android.html": {
-  "hash": "408bea4508df58d1",
+  "hash": "818eb96766bfbc67",
   "date": "2026-12-22"
  },
  "tutorials/install-skin-packs.html": {
-  "hash": "5a2e91e39657a604",
+  "hash": "6ae2b6fa9fce320d",
   "date": "2026-12-22"
  },
  "tutorials/file-types.html": {
-  "hash": "e1be9c3f7ae8275b",
+  "hash": "40ea21c37ca6232c",
   "date": "2026-12-22"
  },
  "tutorials/activate-packs.html": {
-  "hash": "960ce97bc02b44b9",
+  "hash": "2428806cc87f8639",
   "date": "2026-12-22"
  },
  "tutorials/fix-import-failed.html": {
-  "hash": "53a65e7495cfdb40",
+  "hash": "f69d6786d20be04d",
   "date": "2026-12-22"
  },
  "tutorials/fix-missing-textures.html": {
-  "hash": "9a2610865d1d2064",
+  "hash": "5e5084465c283ac2",
   "date": "2026-12-22"
  },
  "tutorials/fix-pack-conflicts.html": {
-  "hash": "fd05ca67feda6309",
+  "hash": "d0552b7dfd707847",
   "date": "2026-12-22"
  },
  "tutorials/multiplayer-addon-problems.html": {
-  "hash": "bf46d0677229e681",
+  "hash": "ef14d9133e3383b2",
   "date": "2026-12-22"
  },
  "tutorials/manage-storage.html": {
-  "hash": "14505faa6173b253",
+  "hash": "0839b8b000fbc66b",
   "date": "2026-12-22"
  },
  "tutorials/oneblock-beyond-phases.html": {
-  "hash": "0556077589d22491",
+  "hash": "6aa5923201065c3c",
   "date": "2026-12-22"
  },
  "tutorials/skyblock-walkthrough.html": {
-  "hash": "3abb44026f39ad37",
+  "hash": "b17c0a84446d45f4",
   "date": "2026-12-22"
  },
  "development/": {
@@ -72,39 +72,39 @@
   "date": "2026-12-22"
  },
  "development/behavior-packs.html": {
-  "hash": "5d6cda823cda65d2",
+  "hash": "d736aacfd7f850d9",
   "date": "2026-12-22"
  },
  "development/resource-packs.html": {
-  "hash": "f240fbee4bf09584",
+  "hash": "be2999cbfbe1e923",
   "date": "2026-12-22"
  },
  "development/custom-item.html": {
-  "hash": "7de33b1b706f2190",
+  "hash": "5c33bc25e9d330db",
   "date": "2026-12-22"
  },
  "development/entities.html": {
-  "hash": "319fa6947e57d8d5",
+  "hash": "9eb6594f8cf02f68",
   "date": "2026-12-22"
  },
  "development/script-api.html": {
-  "hash": "47d0448713ddfefd",
+  "hash": "cff42626fa347399",
   "date": "2026-12-22"
  },
  "development/api-versions.html": {
-  "hash": "aaf8cba7a75367bf",
+  "hash": "d97376065f017872",
   "date": "2026-12-22"
  },
  "development/script-patterns.html": {
-  "hash": "d2eab3f625ce43d9",
+  "hash": "ad07b8a1a0fddf37",
   "date": "2026-12-22"
  },
  "development/performance.html": {
-  "hash": "8270ecf4f12cba5c",
+  "hash": "6e4ae833035cf34f",
   "date": "2026-12-22"
  },
  "development/debugging.html": {
-  "hash": "3a525d411b7c9802",
+  "hash": "991843756c53cb14",
   "date": "2026-12-22"
  },
  "addons/smart-builder.html": {
@@ -124,7 +124,7 @@
   "date": "2026-12-22"
  },
  "addons/smart-rail-builder.html": {
-  "hash": "e0c3e2139015358f",
+  "hash": "934c59b184a8eb39",
   "date": "2026-12-22"
  },
  "addons/ryzen-dynamic-lights.html": {
@@ -132,7 +132,7 @@
   "date": "2026-12-22"
  },
  "addons/ryzen-glowing-ores.html": {
-  "hash": "f9da6448f0d14307",
+  "hash": "bb44614c7aa56867",
   "date": "2026-12-22"
  },
  "addons/ryzen-map-plus.html": {
@@ -152,7 +152,7 @@
   "date": "2026-12-22"
  },
  "addons/wayfinder-hud-plus.html": {
-  "hash": "ef51143922d5a8e2",
+  "hash": "06cc19279d0e6cb7",
   "date": "2026-12-22"
  },
  "addons/ryzen-vein-miner.html": {
@@ -168,7 +168,7 @@
   "date": "2026-12-22"
  },
  "addons/health-bar.html": {
-  "hash": "1ca7236ae919bdb4",
+  "hash": "d954e54b805768ce",
   "date": "2026-12-22"
  },
  "maps/one-chunk-all-dimensions.html": {
@@ -204,11 +204,11 @@
   "date": "2026-12-22"
  },
  "contact.html": {
-  "hash": "a4c79b97a2be06b8",
+  "hash": "4e1041639ae025c8",
   "date": "2026-12-22"
  },
  "privacy.html": {
-  "hash": "6e2800f4aaf96b1e",
+  "hash": "20744cbdc4b18601",
   "date": "2026-12-22"
  },
  "terms.html": {

@@ -1,0 +1,35 @@
+# Checks the site after every change, and once a week whether MCPEDL has files that the site doesn't know yet.
+# If something is wrong, the run fails and GitHub sends the owner an email. It never changes anything.
+# By hand: GitHub → Actions → "Check site" → Run workflow.
+name: Check site
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["data/**", "README.md"]
+  schedule:
+    - cron: "41 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pages, links, titles and pictures
+        run: python tools/check_site.py
+      - name: The page builder still works
+        run: |
+          pip install --quiet pillow
+          python tools/site/build.py
+          python tools/check_site.py
+      - name: Projects on MCPEDL
+        if: github.event_name != 'push'
+        run: python tools/check_site.py --projects
