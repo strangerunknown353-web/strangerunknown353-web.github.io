@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "1a67ef0d5d79e7ae",
+  "hash": "a93381d4814523eb",
   "date": "2026-12-22"
  },
  "addons/": {
@@ -8,7 +8,7 @@
   "date": "2026-12-22"
  },
  "maps/": {
-  "hash": "06bb30a5f2254d84",
+  "hash": "c60fa28c843f0b8a",
   "date": "2026-12-22"
  },
  "skins/": {
@@ -16,7 +16,7 @@
   "date": "2026-12-22"
  },
  "tutorials/": {
-  "hash": "46debd5fad2f4dce",
+  "hash": "10380f3de205e2a4",
   "date": "2026-12-22"
  },
  "tutorials/install-addons-android.html": {
@@ -57,6 +57,14 @@
  },
  "tutorials/manage-storage.html": {
   "hash": "14505faa6173b253",
+  "date": "2026-12-22"
+ },
+ "tutorials/oneblock-beyond-phases.html": {
+  "hash": "0556077589d22491",
+  "date": "2026-12-22"
+ },
+ "tutorials/skyblock-walkthrough.html": {
+  "hash": "3abb44026f39ad37",
   "date": "2026-12-22"
  },
  "development/": {
@@ -100,11 +108,11 @@
   "date": "2026-12-22"
  },
  "addons/smart-builder.html": {
-  "hash": "4c89835c5e9cbb7b",
+  "hash": "a855abc6ffac0d41",
   "date": "2026-12-22"
  },
  "addons/java-craft.html": {
-  "hash": "3784782b85fb9425",
+  "hash": "a7263434814a6e16",
   "date": "2026-12-22"
  },
  "addons/smart-miner.html": {
@@ -168,19 +176,19 @@
   "date": "2026-12-22"
  },
  "maps/oneblock-beyond.html": {
-  "hash": "42ebbfe6f906ad02",
+  "hash": "29fb7285fc94d15a",
   "date": "2026-12-22"
  },
  "maps/skyblock-survival.html": {
-  "hash": "4271443f81eb3f34",
+  "hash": "5a91d6abdba69187",
   "date": "2026-12-22"
  },
  "skins/creepypasta-dimensions.html": {
-  "hash": "1c863396c38dce80",
+  "hash": "a3f0cd2f0b33593f",
   "date": "2026-12-22"
  },
  "skins/modern-fits-skinpack.html": {
-  "hash": "cdafc42804d332a1",
+  "hash": "aa1af40a0ac2ce9f",
   "date": "2026-12-22"
  },
  "install.html": {
@@ -192,7 +200,7 @@
   "date": "2026-12-22"
  },
  "about.html": {
-  "hash": "38729c004a98c390",
+  "hash": "95289badde462813",
   "date": "2026-12-22"
  },
  "contact.html": {
@@ -204,7 +212,7 @@
   "date": "2026-12-22"
  },
  "terms.html": {
-  "hash": "b9450ff9ac3b0470",
+  "hash": "29c07c7ad4069a1e",
   "date": "2026-12-22"
  }
 }

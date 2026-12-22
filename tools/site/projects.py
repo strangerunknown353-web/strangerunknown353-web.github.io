@@ -31,7 +31,7 @@ PROJECTS = [
       ("Patterns", "Checkerboards, stripes, gradients, repeating patterns and randomized block designs."),
       ("Structure generation", "Houses in modern, medieval and rustic styles, towers, farms, storage rooms and castle walls."),
       ("Special builders", "Roads, paths, sidewalks, fences, staircases, bridges, tunnels and supports."),
-      ("Copy, paste and blueprints", "Clone, move, stack, rotate, mirror and flip builds. Save blueprints, preview placement and mark favourites."),
+      ("Copy, paste and blueprints", "Clone, move, stack, rotate, mirror and flip builds. Save blueprints, preview placement and mark favorites."),
       ("Advanced controls", "Two-corner selection with a particle outline, palettes, symmetry, grid snapping, axis locking and undo/redo history."),
       ("Build management", "Monitor progress, queue or cancel operations, and set build speed and operation limits."),
     ],
@@ -58,7 +58,7 @@ PROJECTS = [
       ("Shields and weapons", "Java-style directional shield blocking, shield durability and axes that disable shields."),
       ("Java HUD", "Attack indicator and active effect display, with configurable styles, positions and sizes."),
       ("Inventory and containers", "Java-inspired inventory: split stacks, shift-click, collect matching items, drag-to-distribute and Java-style tooltips."),
-      ("Mob mechanics", "Java-inspired mob combat and behaviour, including experimental skeleton strafing."),
+      ("Mob mechanics", "Java-inspired mob combat and behavior, including experimental skeleton strafing."),
       ("World and progression", "Java-style coordinates, death location info and Java-style advancements."),
       ("Items and enchantments", "Weapon and tool damage profiles, enchantment damage, food and potion tweaks and item cooldown indicators."),
       ("Technical tools", "Redstone inspection tools, technical info commands and compatibility diagnostics."),
@@ -521,7 +521,7 @@ PROJECTS = [
     "tagline": "Bring internet horror into Minecraft.",
     "description": [
       "Creepypasta Dimensions is a horror-themed skin pack for Minecraft Bedrock Edition, with 100 skins inspired by some of the most popular Creepypasta characters and internet horror legends.",
-      "Bring your favourite horror legends into your world for horror roleplay, multiplayer sessions or a darker survival playthrough.",
+      "Bring your favorite horror legends into your world for horror roleplay, multiplayer sessions or a darker survival playthrough.",
     ],
     "features": [
       ("100 horror skins", "A large collection of detailed horror character designs."),

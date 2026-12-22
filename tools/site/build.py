@@ -221,6 +221,7 @@ def footer(root, abs_root=False):
             <li><a href="{r}faq.html">FAQ</a></li>
             <li><a href="{r}about.html">About</a></li>
             <li><a href="{r}contact.html">Contact</a></li>
+            <li><a href="mailto:carbodiummc@gmail.com">carbodiummc@gmail.com</a></li>
             <li><a href="{r}privacy.html">Privacy policy</a></li>
             <li><a href="{r}terms.html">Terms and disclaimer</a></li>
           </ul>
@@ -595,6 +596,8 @@ def usage_block(b):
         return f"        <p>{b[1]}</p>"
     if kind == "table":
         return table(b[1], b[2], b[3])
+    if kind == "names":
+        return (f'        <div class="faq"><details><summary>{b[1]}</summary><div><ol class="names">' + "".join(f"<li>{E(x)}</li>" for x in b[2]) + "</ol></div></details></div>")
     return f"        <h3>{b[1]}</h3>\n" + li(b[2], "plain-steps" if kind == "ol" else "plain", kind)
 
 def details(items):
@@ -948,7 +951,7 @@ def code_block(lang, title, text):
     return (f'        <figure class="code"><figcaption><span>{E(title)}</span>{copy}</figcaption>'
             f'<pre tabindex="0"><code>{"".join(out)}</code></pre></figure>')
 
-CAT_ICON = {"Installing": "dl", "Fixing problems": "bolt", "Multiplayer": "users", "Storage and backups": "shield",
+CAT_ICON = {"Installing": "dl", "Fixing problems": "bolt", "Multiplayer": "users", "Storage and backups": "shield", "Map guides": "map",
             "Pack basics": "cube", "Items and entities": "skin", "Script API": "code", "Testing and performance": "bolt"}
 
 def tut_card(t, root=""):
@@ -1225,7 +1228,7 @@ about = head("About CarbodiumMc | Minecraft Bedrock Creator",
         <p>Mistakes on this website count too. If a version, a recipe or a step is wrong, tell me and I'll correct the page.</p>
         <h2 id="who-title">Who runs this site</h2>
         <p>This is a personal, independent website, run by me as CarbodiumMc. It isn't an official Minecraft site and isn't approved by or associated with Mojang or Microsoft.</p>
-        <p>All downloads are free. The site may show ads from Google. They don't influence what I write, and they're kept away from the download buttons. More in the <a href="privacy.html">privacy policy</a> and the <a href="terms.html">terms</a>.</p>
+        <p>All downloads are free. The site may show ads from Google. They don't influence what I write. The ad spaces I place myself are never next to a download button, but Google can also place ads automatically. More in the <a href="privacy.html">privacy policy</a> and the <a href="terms.html">terms</a>.</p>
       </div>
     </section>
 {ad(1, "about page")}
@@ -1361,7 +1364,7 @@ terms = head("Terms, Disclaimer and Copyright | CarbodiumMc",
           <li><strong>Ask me first:</strong> uploading the files to another site, putting them in a modpack, or publishing a changed version.</li>
           <li><strong>Please don't:</strong> present a project as your own work, or sell it.</li>
         </ul>
-        <p>Some files released so far contain their own licence note. Where a file states a licence, that licence applies to that file.</p>
+        <p>Some files released so far contain their own license note. Where a file states a license, that license applies to that file.</p>
         <h2 id="copyright">Report a copyright concern</h2>
         <p>If something here or in one of my projects uses your work without permission, write to {MAIL}. Please include:</p>
         <ul>
