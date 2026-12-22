@@ -59,7 +59,7 @@ ADSENSE = """  <!-- Google AdSense -->
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">')
-ORG = {"@type": "Person", "@id": BASE + "#person", "name": "CarbodiumMc", "url": BASE, "image": BASE + "images/logo-512.webp",
+ORG = {"@type": "Person", "@id": BASE + "#person", "name": "CarbodiumMc", "url": BASE, "image": BASE + "images/logo-512.webp", "email": "carbodiummc@gmail.com",
        "description": "Creator of free Minecraft Bedrock addons, maps and skins.",
        "sameAs": [LINKS["youtube"], LINKS["curseforge"], LINKS["mcpedl"], LINKS["discord"]]}
 
@@ -601,6 +601,8 @@ def install_steps(p, d):
         imp, act = "with Minecraft. It imports the behavior pack and the resource pack together.", f"create or edit a world and turn on {n} under <em>Behavior Packs</em> and <em>Resource Packs</em>."
     return [get, ("Open the file", imp), ("Activate it:", act), ("Play:", "load the world.")]
 
+TESTED = "Minecraft 26.60 on a phone or tablet, by the creator. Other versions haven't been confirmed."  # change when you test on a newer version
+
 def compat(p, d):
     rows = []
     if d.get("min"):
@@ -614,11 +616,13 @@ def compat(p, d):
         if p["slug"] == "java-craft":
             note += " One optional feature, skeleton strafing, needs experimental features."
         rows += [("Experiments", note), ("Script modules", f'<code>{d["api"].replace(", ", "</code> and <code>")}</code>')]
+    if p["type"] == "addon":
+        rows.append(("Tested on", TESTED))
     if d.get("multi"):
         rows.append(("Multiplayer", d["multi"]))
     body = '        <dl class="facts">\n' + "\n".join(f"          <div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + "\n        </dl>"
     if d.get("min"):
-        body += '\n        <p class="note">The minimum version comes from the newest file and the script version it uses. It isn\'t a list of tested devices, and versions below it aren\'t supported by that file.</p>'
+        body += '\n        <p class="note">The minimum version comes from the newest file and the script version it uses. Versions below it aren\'t supported by that file.</p>'
     return body
 
 def changelog(d):
@@ -1106,6 +1110,8 @@ def social_cards(h="h3"):
             <div><{h}>{n}</{h}><p>{d}</p></div>
           </a>''' for c, ic, n, d, u in socials)
 
+EMAIL = "carbodiummc@gmail.com"
+MAIL = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 DISCORD = f'<a href="{LINKS["discord"]}" target="_blank" rel="noopener">Discord</a>'
 
 def page_top(crumb, h1, intro, label=""):
@@ -1160,11 +1166,14 @@ about = head("About CarbodiumMc | Minecraft Bedrock Creator",
         <ul>
           <li><strong>Versions</strong> come from the newest file: its manifest, and the script version it asks for. Where that differs from the text on MCPEDL, the project page says so.</li>
           <li><strong>Recipes, commands and settings</strong> are taken from the files, not from memory.</li>
-          <li><strong>Tested devices</strong> aren't listed yet. A minimum version tells you what a file was made for. It doesn't mean that it was tried on every phone.</li>
+          <li><strong>Tests</strong> are listed separately from the minimum version. The minimum tells you what a file was made for, not that it was tried on every version or phone.</li>
           <li><strong>Pictures</strong> are labelled “Screenshot” only if they were taken in the game. Everything else is marked “Artwork”.</li>
           <li><strong>Downloads and ratings</strong> are read from MCPEDL every few hours. Low ratings are shown like any others.</li>
           <li><strong>Tutorials</strong> end with a note on how they were checked and which sources they use.</li>
         </ul>
+        <h2 id="make-title">How I make addons</h2>
+        <p>I make my addons with the help of AI tools and test them in Minecraft on a phone or tablet, most recently on version 26.60. AI speeds up the writing of code, but it also makes mistakes that look convincing. So what counts is whether an addon works in the game.</p>
+        <p>I can't try every device and every combination of addons. That's why reports from players matter, and why each page tells you which version was tested.</p>
         <h2 id="fix-title">When something is wrong</h2>
         <p>Every project page lists its known limits. If you find a bug that isn't there, <a href="contact.html#report">send a report</a>. Confirmed problems are added to the project page, and fixes come out as a new file on CurseForge and MCPEDL with an entry in the changelog.</p>
         <p>Mistakes on this website count too. If a version, a recipe or a step is wrong, tell me and I'll correct the page.</p>
@@ -1192,7 +1201,7 @@ contact = head("Contact and Support | CarbodiumMc",
                "Contact CarbodiumMc about a bug, a download, compatibility, an idea or a copyright concern. Includes a form that prepares a complete bug report.",
                "contact.html", "", [{"@context": "https://schema.org", "@type": "ContactPage", "url": BASE + "contact.html", "name": "Contact CarbodiumMc"},
                crumbs_ld([("Home", ""), ("Contact", "contact.html")])]) + navbar("", "contact") + page_top("Contact", "Contact and support",
-               f"Discord is the best place to reach me. If you don't use Discord, leave a comment on the project's MCPEDL page.") + f'''
+               f"Join me on Discord, or write to {MAIL}. You can also leave a comment on the project's MCPEDL page.") + f'''
     <section class="section prose" style="border-top:0;padding-top:20px" aria-labelledby="topic-title">
       <div class="container narrow">
         <h2 id="topic-title" style="margin-top:0">What is it about?</h2>
@@ -1200,10 +1209,10 @@ contact = head("Contact and Support | CarbodiumMc",
   ["Something doesn't work", '<a href="tutorials/">Tutorials</a>, and the known limits on the project page', '<a href="#report">Prepare a bug report</a>'],
   ["A download fails", '<a href="tutorials/fix-import-failed.html">Fix a failed import</a>', f'{DISCORD}, with the name of the file and the site you used'],
   ["Will it run on my version?", 'The version filter on the <a href="addons/">addons page</a>', DISCORD],
-  ["An idea or a question", '<a href="faq.html">FAQ</a>', f'{DISCORD}, or a comment on MCPEDL'],
-  ["A mistake on this website", "Copy the link of the page", DISCORD],
-  ["Copyright or content", '<a href="terms.html#copyright">What to include</a>', f"{DISCORD}, as a private message if you prefer"]], show_caption=False)}
-        <p class="note">I read messages myself and can't promise a reply within a certain time. Discord and MCPEDL need an account, and Discord has its own minimum age.</p>
+  ["An idea or a question", '<a href="faq.html">FAQ</a>', f'{DISCORD}, email or a comment on MCPEDL'],
+  ["A mistake on this website", "Copy the link of the page", f"{DISCORD} or email"],
+  ["Copyright or content", '<a href="terms.html#copyright">What to include</a>', MAIL.replace(EMAIL + "</a>", "Email</a>")]], show_caption=False)}
+        <p class="note">I read messages myself and can't promise a reply within a certain time. Discord and MCPEDL need an account, and Discord has its own minimum age. Email works without either.</p>
       </div>
     </section>
 
@@ -1211,7 +1220,7 @@ contact = head("Contact and Support | CarbodiumMc",
     <section class="section" id="report" aria-labelledby="report-title">
       <div class="container narrow">
         <h2 id="report-title">Prepare a bug report</h2>
-        <p>Fill this in and you get a complete report to paste into Discord or an MCPEDL comment. <strong>Nothing is sent or saved by this page.</strong></p>
+        <p>Fill this in and you get a complete report to send by email or paste into Discord or an MCPEDL comment. <strong>Nothing is sent or saved by this page.</strong></p>
         <form class="report-form" data-report novalidate>
           <div class="field">
             <label for="r-project">Project <span class="req">(required)</span></label>
@@ -1247,9 +1256,10 @@ contact = head("Contact and Support | CarbodiumMc",
           <div class="btn-row">
             <button type="button" class="btn btn-primary" data-report-copy>Copy the report</button>
             <a class="btn btn-secondary" href="{LINKS["discord"]}" target="_blank" rel="noopener">Open Discord</a>
+            <a class="btn btn-secondary" data-report-mail href="mailto:{EMAIL}">Write an email</a>
             <a class="btn btn-secondary" data-report-page href="{LINKS["mcpedl"]}" target="_blank" rel="noopener">Open the MCPEDL page</a>
           </div>
-          <p class="note">Copy the text first, then paste it there. A screenshot or a short video helps a lot.</p>
+          <p class="note">The email button opens your own mail app with the report filled in. For the others, copy the text first and paste it there. A screenshot or a short video helps a lot.</p>
         </div>
         <noscript><p class="callout">This form needs JavaScript. Without it, send me the project name, your Minecraft version, your device and what happened.</p></noscript>
       </div>
@@ -1312,7 +1322,7 @@ terms = head("Terms, Disclaimer and Copyright | CarbodiumMc",
   ["Not stated", proj_links(REST), "Ask me first"]], show_caption=False)}
         <p>You never need permission to play with a project, to use it on your server or Realm, or to show it in a video. A link to the project page is appreciated. Please don't upload the files again on another site. Link to the page instead, so that people get updates.</p>
         <h2 id="copyright">Report a copyright concern</h2>
-        <p>If something here or in one of my projects uses your work without permission, tell me on {DISCORD}. A private message is fine. Please include:</p>
+        <p>If something here or in one of my projects uses your work without permission, write to {MAIL}. Please include:</p>
         <ul>
           <li>what your work is, and a link to the original</li>
           <li>where it's used: the page, or the project and file</li>
@@ -1478,7 +1488,7 @@ privacy = head("Privacy Policy | CarbodiumMc",
         <ul>
           <li>This website has no accounts, no comments and no analytics. It sets no cookies of its own and stores nothing in your browser.</li>
           <li>It loads files from a few other services, and those can see your IP address. The most important one is Google AdSense, which may use cookies.</li>
-          <li>The site is run by CarbodiumMc. You can reach me through the <a href="contact.html">contact page</a>.</li>
+          <li>The site is run by CarbodiumMc. For privacy questions, write to {MAIL}.</li>
         </ul>
         <h2 id="services">Services that load with a page</h2>
         <p>To load a file from another server, your browser sends it your IP address, your browser type and usually the address of this site.</p>
@@ -1500,7 +1510,7 @@ privacy = head("Privacy Policy | CarbodiumMc",
         <h2 id="tools">Search, filters and the bug report form</h2>
         <p>They run entirely in your browser. What you type isn't sent to me or anyone else, and it's gone when you close the page. The bug report form only prepares a text. You decide whether and where to post it.</p>
         <h2 id="contacting">If you contact me</h2>
-        <p>Messages go through Discord, MCPEDL, CurseForge or YouTube, so their privacy policies apply. I see your name on that service and what you write. I use it to answer you and to fix problems, and I don't copy it into a separate list. If you want me to delete a message I can delete, just ask. Comments are public, so don't include private details.</p>
+        <p>If you write an email, I see your address and your message. Google's Gmail stores them for me. Messages on Discord, MCPEDL, CurseForge or YouTube go through those services, so their privacy policies apply, and I see your name there and what you write. I use it to answer you and to fix problems, and I don't copy it into a separate list. If you want an email or message deleted, just ask. Comments are public, so don't include private details.</p>
         <h2 id="links">Links and downloads</h2>
         <p>Downloads open CurseForge or MCPEDL. The share buttons open WhatsApp or X only when you press them. Once you're on another site, its rules apply.</p>
         <h2 id="rights">Your rights</h2>

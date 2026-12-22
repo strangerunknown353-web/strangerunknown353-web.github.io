@@ -246,7 +246,7 @@
     <section class="section" id="usage" aria-labelledby="usage-title">
       <div class="container narrow">
         <h2 id="usage-title">How to use it</h2>
-        <p>Bars appear on their own. Run <code>/healthbar:hb</code> to open the settings. The chat command <code>!hb</code> does the same, but only where Minecraft lets addons read chat, so use the slash command if nothing happens.</p>
+        <p>Bars appear on their own. Type <code>!hb</code> in chat, or run <code>/healthbar:hb</code>, to open the settings.</p>
         <table class="data cols-2">
           <caption>Chat commands</caption>
           <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
@@ -314,9 +314,10 @@
           <div><dt>Packs</dt><dd>Behavior pack, with an optional resource pack</dd></div>
           <div><dt>Experiments</dt><dd>Not needed.</dd></div>
           <div><dt>Script modules</dt><dd><code>@minecraft/server 2.8.0</code> and <code>@minecraft/server-ui 2.1.0</code></dd></div>
+          <div><dt>Tested on</dt><dd>Minecraft 26.60 on a phone or tablet, by the creator. Other versions haven't been confirmed.</dd></div>
           <div><dt>Multiplayer</dt><dd>Players can have personal profiles. Operators decide whether others may change settings.</dd></div>
         </dl>
-        <p class="note">The minimum version comes from the newest file and the script version it uses. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+        <p class="note">The minimum version comes from the newest file and the script version it uses. Versions below it aren't supported by that file.</p>
       </div>
     </section>
 
@@ -334,7 +335,7 @@
         <div class="faq">
           <details>
             <summary>Nothing happens when I type !hb</summary>
-            <div><p>Run <code>/healthbar:hb</code> instead. Reading chat isn't part of Minecraft's stable scripting API, so chat commands don't work in every world.</p></div>
+            <div><p>Run <code>/healthbar:hb</code> instead. It does the same and doesn't depend on chat.</p></div>
           </details>
           <details>
             <summary>Too many bars at once</summary>

@@ -734,6 +734,8 @@ const SITE_LINKS = {
         "What happened:",
         f.what.value.trim()
       ].join("\n");
+      var mail = out.querySelector("[data-report-mail]");
+      mail.href = mail.href.split("?")[0] + "?subject=" + encodeURIComponent("Bug report: " + opt.text) + "&body=" + encodeURIComponent(outText.value);
       out.querySelector("[data-report-page]").href = opt.getAttribute("data-page");
       out.hidden = false;
       document.getElementById("out-title").focus();
