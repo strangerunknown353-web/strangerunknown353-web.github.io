@@ -29,9 +29,8 @@
   <meta name="twitter:description" content="Import a .mcpack skin pack, find it under Classic Skins in the Dressing Room, and fix skins that look like Steve to you or to your friends.">
   <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/social/tutorials-install-skin-packs.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="preload" href="../fonts/exo2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
   <script>document.documentElement.classList.add("js")</script>
 
@@ -133,7 +132,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="../" aria-label="CarbodiumMc home">
-        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <img src="../images/logo-114.webp" width="38" height="38" alt="CarbodiumMc logo">
         <span class="brand-name">Carbodium<span>Mc</span></span>
       </a>
       <div class="nav-actions">
@@ -271,7 +270,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="../">
-            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <img src="../images/logo-114.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
             <span class="brand-name">Carbodium<span>Mc</span></span>
           </a>
           <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
@@ -284,8 +283,7 @@
         </div>
         <div class="footer-col">
           <h2>Popular addons</h2>
-          <!-- Filled automatically from the PROJECTS list in script.js -->
-          <ul data-footer-links>
+          <ul>
             <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
             <li><a href="../addons/java-craft.html">Java Craft</a></li>
             <li><a href="../addons/smart-miner.html">Smart Miner</a></li>

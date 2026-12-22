@@ -2,7 +2,12 @@
    CarbodiumMc — shared stylesheet
    Dark navy, cyan accent, sharp edges. Mobile-first.
    ========================================================================= */
-:root { --bg: #040b16; --bg-2: #07111f; --surface: #0a1626; --surface-2: #0d1c30; --line: #16283f; --line-2: #1f3a5a; --cyan: #22e4ff; --blue: #0fb8ff; --text: #dbe7f3; --muted: #8396ab; --white: #ffffff; --radius: 4px; --head: "Russo One", "Segoe UI", system-ui, sans-serif; --body: "Exo 2", "Segoe UI", system-ui, sans-serif; --nav-h: 64px; --gutter: 16px; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .25); }
+/* Fonts are hosted here (licences in /fonts/). The "fallback" fonts have the same width, so text doesn't move when the real ones arrive. */
+@font-face { font-family: "Exo 2"; src: url("fonts/exo2.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Russo One"; src: url("fonts/russo-one.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Exo 2 fallback"; src: local("Arial"), local("Liberation Sans"), local("Roboto"); size-adjust: 102.6%; ascent-override: 97.4%; descent-override: 19.6%; line-gap-override: 0%; }
+@font-face { font-family: "Russo One fallback"; src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"); size-adjust: 107.5%; ascent-override: 86.1%; descent-override: 26%; line-gap-override: 0%; }
+:root { --bg: #040b16; --bg-2: #07111f; --surface: #0a1626; --surface-2: #0d1c30; --line: #16283f; --line-2: #1f3a5a; --cyan: #22e4ff; --blue: #0fb8ff; --text: #dbe7f3; --muted: #8396ab; --white: #ffffff; --radius: 4px; --head: "Russo One", "Russo One fallback", "Segoe UI", system-ui, sans-serif; --body: "Exo 2", "Exo 2 fallback", "Segoe UI", system-ui, sans-serif; --nav-h: 64px; --gutter: 16px; --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .25); }
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); -webkit-text-size-adjust: 100%; }
@@ -34,7 +39,6 @@ main { display: block; padding-top: var(--nav-h); }
 .section + .section, .ad-slot + .section { border-top: 1px solid rgba(22, 40, 63, .6); }
 .section-head { margin-bottom: 26px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px 24px; }
 .section-head h2 { margin: 0; }
-.section-head p { grid-column: 1 / -1; margin: 4px 0 0; color: var(--muted); max-width: 640px; }
 /* ---------- Surfaces ---------- */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 /* ---------- Buttons ---------- */
@@ -46,8 +50,6 @@ main { display: block; padding-top: var(--nav-h); }
 .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
 .btn-yt { background: #e62117; color: #fff; }
 .btn-yt:hover { background: #ff3b30; color: #fff; }
-.btn-discord { background: #5865f2; color: #fff; }
-.btn-discord:hover { background: #6f7bff; color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
 /* ---------- Header ---------- */
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--nav-h); background: rgba(4, 11, 22, .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -70,8 +72,6 @@ main { display: block; padding-top: var(--nav-h); }
 .site-nav .nav-cta { margin-top: 14px; }
 .site-nav .nav-cta .btn { display: flex; width: 100%; border-bottom: 0; padding: .65em 1.2em; color: #fff; }
 /* ---------- Hero ---------- */
-.tagline { font-family: var(--head); font-size: clamp(1rem, 3.6vw, 1.2rem); color: var(--white); margin-bottom: .2em; }
-.tagline .dot { color: var(--cyan); margin: 0 .4em; }
 /* ---------- Project cards ---------- */
 .media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-2); }
 .media .blur { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); max-width: none; object-fit: cover; filter: blur(18px) brightness(.45); }
@@ -125,7 +125,7 @@ main { display: block; padding-top: var(--nav-h); }
 .social-card:hover { color: var(--text); border-color: var(--line-2); }
 .social-card .icon { flex: none; width: 44px; height: 44px; border-radius: var(--radius); display: grid; place-items: center; color: #fff; }
 .social-card .icon svg { width: 22px; height: 22px; }
-.social-card h2, .social-card h3 { margin: 0; font-size: 1.02rem; }
+.social-card h3 { margin: 0; font-size: 1.02rem; }
 .social-card p { margin: 0; color: var(--muted); font-size: .9rem; }
 .ic-yt { background: #e62117; }
 .ic-cf { background: #f16436; }
@@ -160,7 +160,7 @@ main { display: block; padding-top: var(--nav-h); }
 .footer-social svg { width: 18px; height: 18px; }
 .disclaimer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .78rem; color: var(--muted); display: grid; gap: 6px; }
 .disclaimer strong { color: #a9bccf; font-weight: 600; letter-spacing: .03em; }
-/* ---------- Fade-in (only with JS) ---------- */
+/* ---------- Less motion, for people who asked for it ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -244,7 +244,6 @@ html.search-open { overflow: hidden; }
 /* =========================================================================
    HOME — hero, tally, latest update
    ========================================================================= */
-.hero-side { display: grid; gap: 12px; align-content: start; }
 /* Star ratings */
 .stars { position: relative; display: inline-block; line-height: 1; letter-spacing: 1px; font-size: .95em; white-space: nowrap; }
 .stars-bg { color: #2a3b50; }
@@ -289,7 +288,7 @@ html.search-open { overflow: hidden; }
 /* Recently updated list (home) */
 
 /* Links inside running text are underlined, not only coloured */
-main p a, main dd a, main .prose li a, main .faq a, main .refs a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+main p a, main .prose li a, main .faq a, main .refs a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 main a.btn, main a.share-btn { text-decoration: none; }
 .sub { color: var(--muted); max-width: 640px; margin: -.35em 0 1.4em; }
 
@@ -301,7 +300,7 @@ main a.btn, main a.share-btn { text-decoration: none; }
 .hero h1 { font-size: clamp(1.75rem, 6.6vw, 2.9rem); line-height: 1.14; margin-bottom: .45em; text-wrap: balance; }
 .hero-text { font-size: 1.12rem; color: #c3d3e2; max-width: 34em; margin-bottom: 1.3em; }
 .hero-search { display: flex; align-items: center; gap: 10px; max-width: 460px; height: 48px; margin-top: 16px; padding: 0 14px; background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--radius); }
-.hero-search:focus-within { border-color: var(--cyan); }
+.hero-search:focus-within { border-color: var(--cyan); outline: 2px solid var(--cyan); outline-offset: 2px; }
 .hero-search svg { width: 19px; height: 19px; color: var(--muted); flex: none; }
 .hero-search input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; color: var(--white); font: 1rem var(--body); }
 .hero-search input::placeholder { color: var(--muted); opacity: 1; }
@@ -406,7 +405,7 @@ main a.btn, main a.share-btn { text-decoration: none; }
 .contact-strip .container { display: grid; gap: 14px; }
 .contact-strip h2 { margin-bottom: .3em; }
 .contact-strip p { margin: 0; color: #b3c3d3; }
-.contact-strip + .site-footer, main + .site-footer { margin-top: 0; }
+main + .site-footer { margin-top: 0; }
 
 @media (min-width: 640px) {
   .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -586,3 +585,4 @@ main .plain-steps a { text-decoration: underline; text-decoration-thickness: 1px
 .report-out .btn-row { margin-top: 12px; }
 main .prose td a, main .prose th a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 @media (min-width: 700px) { .js .report-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field:not(.half), .report-form .btn { grid-column: 1 / -1; } }
+.search-field:focus-within { box-shadow: inset 0 -2px 0 var(--cyan); }

@@ -56,9 +56,6 @@ ADSENSE = """  <!-- Google AdSense -->
           crossorigin="anonymous"></script>
 """
 
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">')
 ORG = {"@type": "Person", "@id": BASE + "#person", "name": "CarbodiumMc", "url": BASE, "image": BASE + "images/logo-512.webp", "email": "carbodiummc@gmail.com",
        "description": "Creator of free Minecraft Bedrock addons, maps and skins.",
        "sameAs": [LINKS["youtube"], LINKS["curseforge"], LINKS["mcpedl"], LINKS["discord"]]}
@@ -138,7 +135,8 @@ def head(title, desc, path, root, jsonld, og_type="website", noindex=False, abs_
   <meta name="twitter:description" content="{E(desc)}">
   <meta name="twitter:image" content="{BASE}{og}">
 
-  {FONTS}
+  <link rel="preload" href="{r}fonts/exo2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{r}fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{r}style.css">
   <script>document.documentElement.classList.add("js")</script>
 
@@ -161,7 +159,7 @@ def navbar(root, active, abs_root=False):
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="{r or "./"}" aria-label="CarbodiumMc home">
-        <img src="{r}images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <img src="{r}images/logo-114.webp" width="38" height="38" alt="CarbodiumMc logo">
         <span class="brand-name">Carbodium<span>Mc</span></span>
       </a>
       <div class="nav-actions">
@@ -189,7 +187,7 @@ def footer(root, abs_root=False):
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="{r or "./"}">
-            <img src="{r}images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <img src="{r}images/logo-114.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
             <span class="brand-name">Carbodium<span>Mc</span></span>
           </a>
           <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
@@ -202,8 +200,7 @@ def footer(root, abs_root=False):
         </div>
         <div class="footer-col">
           <h2>Popular addons</h2>
-          <!-- Filled automatically from the PROJECTS list in script.js -->
-          <ul data-footer-links>
+          <ul>
 {fallback}
           </ul>
         </div>
@@ -256,9 +253,18 @@ def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 
-def media(src_card, src_full, alt, w, h):
-    return (f'<div class="media"><img class="blur" src="{src_card}" alt="" aria-hidden="true">'
-            f'<img class="fg" src="{src_full}" width="{w}" height="{h}" alt="{E(alt)}" fetchpriority="high"></div>')
+def media(p, alt):
+    """Main picture of a project page. Phones get an 800px version, and the blurred background a tiny one."""
+    slug = p["slug"]; cover = f"images/projects/{slug}-cover.webp"; mid = f"images/projects/{slug}-cover-800.webp"
+    w, h = img_size(cover)
+    srcset = ""
+    if w > 900:
+        if not os.path.exists(os.path.join(OUT, mid)):
+            with Image.open(os.path.join(OUT, cover)) as im:
+                im.convert("RGB").resize((800, round(h * 800 / w)), Image.LANCZOS).save(os.path.join(OUT, mid), quality=80, method=6)
+        srcset = f' srcset="../{mid} 800w, ../{cover} {w}w" sizes="(min-width: 960px) 560px, 92vw"'
+    return (f'<div class="media"><img class="blur" src="../images/thumbs/{slug}.webp" width="128" height="128" alt="" aria-hidden="true">'
+            f'<img class="fg" src="../{cover}"{srcset} width="{w}" height="{h}" alt="{E(alt)}" fetchpriority="high"></div>')
 
 def mc_label(p):
     return p["mc"] if p["mc"] == "Bedrock" else f'Bedrock {p["mc"]}'
@@ -687,8 +693,6 @@ for p in PROJECTS:
     st = ST.get(s, {})
     folder, label, kind = TYPES[t]
     path = page_of(p)
-    cover = f"images/projects/{s}-cover.webp"
-    cw, ch = img_size(cover)
     strip = lambda x: re.sub("<[^>]+>", "", x)
     fixes = list(d.get("fixes", []))
     if t == "addon":
@@ -776,7 +780,7 @@ for p in PROJECTS:
       <div class="container project-hero-grid">
         <div style="position:relative">
           {tag}
-          {media(f"../images/projects/{s}-card.webp", f"../{cover}", f'{p["name"]} – Minecraft Bedrock {kind}', cw, ch)}
+          {media(p, f'{p["name"]} – Minecraft Bedrock {kind}')}
         </div>
         <div>
           <span class="label">{E(p["category"] if kind.split()[0] in p["category"].lower() else p["category"] + " " + kind)}</span>
@@ -1348,7 +1352,7 @@ terms = head("Terms, Disclaimer and Copyright | CarbodiumMc",
         <ul>
           <li><strong>Minecraft.</strong> Screenshots and some artwork show Minecraft's own content. The ore textures in Ryzen Glowing Ores are based on the look of the originals.</li>
           <li><strong>Known characters.</strong> <a href="skins/creepypasta-dimensions.html">Creepypasta Dimensions</a> is a fan-made pack. The characters belong to their creators.</li>
-          <li><strong>Fonts.</strong> Exo 2 and Russo One, provided by Google Fonts under the SIL Open Font License.</li>
+          <li><strong>Fonts.</strong> Exo 2 and Russo One, used under the SIL Open Font License.</li>
           <li><strong>A video.</strong> The tutorial for 4D and 5D skins was made by another YouTube channel and is only linked.</li>
         </ul>
         <h2 id="licences">May I reuse a project?</h2>
@@ -1543,7 +1547,6 @@ privacy = head("Privacy Policy | CarbodiumMc",
         <p>To load a file from another server, your browser sends it your IP address, your browser type and usually the address of this site.</p>
 {table("Services", ["Service", "When", "Why"], [
   [EXT("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub Pages"), "Every page", "Hosts this website. GitHub may keep technical logs for security."],
-  [EXT("https://policies.google.com/privacy", "Google Fonts"), "Every page", "Provides the two fonts"],
   [EXT("https://policies.google.com/technologies/partner-sites", "Google AdSense"), "Every page except the error page", "Shows ads. It may set cookies or use similar technology."],
   [EXT("https://policies.google.com/privacy", "YouTube pictures"), "Project pages with a video, when you scroll to it", "Shows the preview picture of the video"],
   [EXT("https://policies.google.com/privacy", "YouTube player"), "Only after you press play", "Plays the video, from youtube-nocookie.com"]], show_caption=False)}
