@@ -324,7 +324,6 @@ DOCS = {
     ("table", f"Settings ({C('/rvm:settings')})", ["Setting", "Options"], [
       ["Maximum vein size", "16, 32, 64 or 128 blocks"], ["Require sneaking", "On by default. Turn it off to vein mine without crouching."],
       ["Require correct tool", "Checks that your pickaxe can mine the ore"], ["Animations, particles, sounds", "On or off"]])],
-  "images": [("ryzen-vein-miner-1", "art", "How to trigger it, step by step."), ("ryzen-vein-miner-2", "art", "The settings menu.")],
   "mc_note": "The file itself says 1.26.0, but its scripts need a version that arrived with 1.26.30.",
   "min": "1.26.30", "api": "@minecraft/server 2.8.0, @minecraft/server-ui 2.1.0",
   "multi": "Settings are saved per player, and two players mining one vein don't get duplicate drops.",
