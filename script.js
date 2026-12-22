@@ -799,7 +799,7 @@ const SITE_LINKS = {
     { name: "FAQ", url: "faq.html", meta: "Help", description: "Achievements, Realms, consoles, updating addons and more." },
     { name: "Contact and support", url: "contact.html", meta: "Page", description: "Prepare a bug report, ask a question or report a mistake." },
     { name: "Privacy policy", url: "privacy.html", meta: "Page", description: "Which services load, cookies, ads and your choices." },
-    { name: "Terms and disclaimer", url: "terms.html", meta: "Page", description: "Licences, reuse, copyright and what isn't guaranteed." },
+    { name: "Terms and disclaimer", url: "terms.html", meta: "Page", description: "Reuse, credit, copyright and what isn't guaranteed." },
     { name: "All development articles", url: "development/", meta: "Page", description: "How Bedrock packs and scripts work, for addon makers." },
     { name: "All tutorials", url: "tutorials/", meta: "Page", description: "Help with installing, fixing and organizing addons, maps and skins." },
     {"name": "How to install Minecraft Bedrock addons on Android", "url": "tutorials/install-addons-android.html", "meta": "Tutorial", "description": "From the download to a working addon, with a quick test at the end.", "keys": "mcaddon mcpack phone tablet download files by google open with mcpe"},

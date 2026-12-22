@@ -504,5 +504,8 @@ CATALOG = {
       ["skyblock-survival", "A tiny island", "Building across to six more islands"]])},
   "skin": {"h1": "Minecraft Bedrock skin packs", "title": "Minecraft Bedrock Skin Packs by CarbodiumMc",
     "meta": "Free Minecraft Bedrock skin packs with 100 skins each: Creepypasta horror characters, and modern fashion with matching duos.",
-    "intro": "Two packs with 100 skins each. Import the .mcpack file, then choose a skin under Classic Skins in the Dressing Room."},
+    "intro": "Two packs with 100 skins each. Import the .mcpack file, then choose a skin under Classic Skins in the Dressing Room.",
+    "table": ("Which pack suits you?", ["Pack", "Good for", "Good to know"], [
+      ["creepypasta-dimensions", "Horror roleplay and scary videos: Herobrine, Slenderman, folklore creatures and corrupted mobs", "Some skins use custom models and need extra import steps"],
+      ["modern-fits-skinpack", "Everyday outfits in 10 styles, from streetwear to formal, and five matching pairs for two players", "All skins import the normal way"]])},
 }

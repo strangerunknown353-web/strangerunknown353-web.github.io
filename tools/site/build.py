@@ -12,7 +12,7 @@ style.css is a normal file and is edited directly.
 """
 import json, os, sys, html, re
 sys.path.insert(0, os.path.dirname(__file__))
-from projects import (ABS, BASE, LINKS, UPDATED, PROJECTS, THUMB_CROPS, FEATURED,
+from projects import (ABS, BASE, LINKS, PROJECTS, THUMB_CROPS, FEATURED,
                       GUIDES, DEV_NOTES, DEV_LINKS)
 from docs import DOCS, GROUPS, GROUP_OF, CATALOG, BOTH_PACKS
 from tutorials import TUTORIALS, CATS as TUT_CATS
@@ -73,7 +73,32 @@ def img_size(rel):
 def plural(n):
     return f"{n} project" if n == 1 else f"{n} projects"
 
-def head(title, desc, path, root, jsonld, og_type="website", noindex=False, abs_root=False, og=None):
+def social_card(slug, kind, title):
+    """A 1200x630 preview picture for an article, drawn from its title."""
+    from PIL import ImageDraw, ImageFont
+    rel = f"images/social/{slug}.png"
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+    im = Image.new("RGB", (1200, 630), "#040b16"); d = ImageDraw.Draw(im)
+    size = 76
+    while True:
+        f = ImageFont.truetype(os.path.join(here, "RussoOne.ttf"), size); lines = [""]
+        for w in title.split():
+            t = (lines[-1] + " " + w).strip()
+            if d.textlength(t, font=f) <= 1040: lines[-1] = t
+            else: lines.append(w)
+        if len(lines) <= 4 and max(d.textlength(l, font=f) for l in lines) <= 1040: break
+        size -= 4
+    small = ImageFont.truetype(os.path.join(here, "Exo2-SemiBold.ttf"), 34)
+    d.text((80, 84), kind, font=small, fill="#22e4ff")
+    for i, l in enumerate(lines): d.text((80, 156 + i * size * 1.22), l, font=f, fill="#ffffff")
+    d.line((80, 520, 1120, 520), fill="#1f3a5a", width=2)
+    with Image.open(os.path.join(OUT, "images/logo-256.webp")) as lg: lg = lg.convert("RGBA").resize((60, 60), Image.LANCZOS)
+    im.paste(lg, (80, 542), lg); d.text((158, 552), "CarbodiumMc", font=small, fill="#dbe7f3")
+    os.makedirs(os.path.join(OUT, "images/social"), exist_ok=True)
+    im.quantize(64).save(os.path.join(OUT, rel), optimize=True)
+    return rel
+
+def head(title, desc, path, root, jsonld, og_type="website", noindex=False, abs_root=False, og=None, og_alt="CarbodiumMc, Minecraft Bedrock addons, maps and skins"):
     canon = BASE + path
     r = ABS if abs_root else root
     og = og or "images/og-banner.jpg"
@@ -107,6 +132,7 @@ def head(title, desc, path, root, jsonld, og_type="website", noindex=False, abs_
   <meta property="og:image" content="{BASE}{og}">
   <meta property="og:image:width" content="{ow}">
   <meta property="og:image:height" content="{oh}">
+  <meta property="og:image:alt" content="{E(og_alt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{E(title)}">
   <meta name="twitter:description" content="{E(desc)}">
@@ -120,7 +146,7 @@ def head(title, desc, path, root, jsonld, og_type="website", noindex=False, abs_
 {ld}</head>
 '''
 
-NAV = [("index.html", "Home", "home"), ("addons/", "Addons", "addon"), ("maps/", "Maps", "map"),
+NAV = [("", "Home", "home"), ("addons/", "Addons", "addon"), ("maps/", "Maps", "map"),
        ("skins/", "Skins", "skin"), ("tutorials/", "Tutorials", "guides"),
        ("development/", "Development", "dev"), ("about.html", "About", "about"), ("contact.html", "Contact", "contact")]
 
@@ -129,12 +155,12 @@ def navbar(root, active, abs_root=False):
     items = []
     for href, label, key in NAV:
         cur = ' aria-current="page"' if key == active else ""
-        items.append(f'          <li><a href="{r}{href}"{cur}>{label}</a></li>')
+        items.append(f'          <li><a href="{(r + href) or "./"}"{cur}>{label}</a></li>')
     return f'''<body data-root="{r}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="{r}index.html" aria-label="CarbodiumMc home">
+      <a class="brand" href="{r or "./"}" aria-label="CarbodiumMc home">
         <img src="{r}images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
         <span class="brand-name">Carbodium<span>Mc</span></span>
       </a>
@@ -162,7 +188,7 @@ def footer(root, abs_root=False):
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="{r}index.html">
+          <a class="brand" href="{r or "./"}">
             <img src="{r}images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
             <span class="brand-name">Carbodium<span>Mc</span></span>
           </a>
@@ -280,7 +306,7 @@ def card(p, root=""):
 home_ld = [
   {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "#website", "name": "CarbodiumMc", "url": BASE,
    "description": "Free Minecraft Bedrock addons, maps and skin packs by CarbodiumMc.", "publisher": {"@id": BASE + "#person"},
-   "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + "index.html?q={search_term_string}"},
+   "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + "?q={search_term_string}"},
                        "query-input": "required name=search_term_string"}},
   dict({"@context": "https://schema.org"}, **ORG),
   {"@context": "https://schema.org", "@type": "ItemList", "name": "CarbodiumMc Minecraft Bedrock projects",
@@ -364,7 +390,7 @@ home = head("Minecraft Bedrock Addons, Maps & Skin Packs | CarbodiumMc",
             <a class="btn btn-secondary" href="maps/">Browse maps</a>
             <a class="btn btn-secondary" href="tutorials/">Read tutorials</a>
           </div>
-          <form class="hero-search" role="search" action="index.html" data-search-form>
+          <form class="hero-search" role="search" action="./" data-search-form>
             {I["search"]}
             <input type="search" name="q" placeholder="Search projects and guides" aria-label="Search projects and guides" autocomplete="off">
           </form>
@@ -677,12 +703,20 @@ for p in PROJECTS:
           "author": {"@type": "Person", "name": "CarbodiumMc", "url": BASE},
           "featureList": [f for f, _ in p["features"]], "softwareRequirements": f'Minecraft {mc_label(p)}',
           "downloadUrl": [p["cf"], p["pe"]]}
-    if re.fullmatch(r"\d+(\.\d+)*", p["version"]):
+    if t != "addon":           # maps and skin packs are content, not software
+        sw = {"@context": "https://schema.org", "@type": "CreativeWork", "name": p["name"], "genre": f"Minecraft Bedrock {kind}", "url": BASE + path,
+              "description": p["meta"], "image": BASE + f"images/projects/{s}-og.jpg", "isAccessibleForFree": True,
+              "author": {"@type": "Person", "name": "CarbodiumMc", "url": BASE}, "sameAs": [p["cf"], p["pe"]]}
+    elif re.fullmatch(r"\d+(\.\d+)*", p["version"]):
         sw["softwareVersion"] = p["version"]
     sw["dateModified"] = d["history"][0][0]; sw["datePublished"] = d["history"][-1][0]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
               "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in p["faq"]]}
     ld = [sw, crumbs_ld([("Home", ""), (label, folder + "/"), (p["name"], path)]), faq_ld]
+    if p.get("video") and p.get("video_date"):      # Google requires the real upload date, so there's no data without it
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": f'{p["name"]} for Minecraft Bedrock', "description": p["short"],
+                   "thumbnailUrl": f'https://i.ytimg.com/vi/{p["video"]}/hqdefault.jpg', "uploadDate": p["video_date"],
+                   "embedUrl": f'https://www.youtube.com/embed/{p["video"]}'})
 
     feats = "\n".join(f'          <li><strong>{E(a)}</strong><span>{E(b)}</span></li>' for a, b in p["features"])
     made = "".join(f'<a href="../development/{a}.html">{x}</a>' + (" and " if n == 0 and len(dev.FOR_PROJECT[s]) == 2 else "") for n, (a, x) in enumerate(dev.FOR_PROJECT.get(s, [])))
@@ -728,7 +762,7 @@ for p in PROJECTS:
     related = "\n".join(card(BY[x], "../") for x in d["related"])
     has_num = p["version"][0].isdigit() and t != "skin"
 
-    page = head(p["title"], p["meta"], path, "../", ld, og_type="article", og=f"images/projects/{s}-og.jpg") + navbar("../", t) + f'''
+    page = head(p["title"], p["meta"], path, "../", ld, og_type="article", og=f"images/projects/{s}-og.jpg", og_alt=f'{p["name"]}, a Minecraft Bedrock {kind}') + navbar("../", t) + f'''
   <main id="main" class="project">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
@@ -961,7 +995,9 @@ def article_page(t, S):
                  + f'</dd></div><div><dt>Applies to</dt><dd>{E(t["applies"])}</dd></div></dl>\n')
     faq = f'      <section aria-labelledby="faq">\n        <h2 id="faq">Questions</h2>\n{details([(E(q), a) for q, a in t["faq"]])}\n      </section>' if t["faq"] else ""
     src = ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in t["sources"])
-    page = head(t["title"], t["meta"], path, "../", ld, og_type="article") + navbar("../", S["nav"]) + f'''
+    og = social_card(S["dir"] + "-" + t["slug"], S["name"], t["h1"])
+    ld[0]["image"] = BASE + og
+    page = head(t["title"], t["meta"], path, "../", ld, og_type="article", og=og, og_alt=t["h1"]) + navbar("../", S["nav"]) + f'''
   <main id="main" class="tutorial">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
@@ -1119,7 +1155,7 @@ def page_top(crumb, h1, intro, label=""):
   <main id="main">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="./">Home</a></li>
         <li aria-current="page">{crumb}</li>
       </ol>
     </nav>
@@ -1136,6 +1172,12 @@ about = head("About CarbodiumMc | Minecraft Bedrock Creator",
              "about.html", "", [dict({"@context": "https://schema.org"}, **ORG), crumbs_ld([("Home", ""), ("About", "about.html")]),
              {"@context": "https://schema.org", "@type": "AboutPage", "url": BASE + "about.html", "name": "About CarbodiumMc", "mainEntity": {"@id": BASE + "#person"}}]) + navbar("", "about") + f'''
   <main id="main">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="./">Home</a></li>
+        <li aria-current="page">About</li>
+      </ol>
+    </nav>
     <section class="section">
       <div class="container about-grid">
         <img class="about-logo" src="images/logo-512.webp" width="512" height="512" alt="CarbodiumMc logo">
@@ -1277,13 +1319,8 @@ contact = head("Contact and Support | CarbodiumMc",
 ''' + footer("")
 write("contact.html", contact)
 
-def proj_links(slugs):
-    return ", ".join(f'<a href="{page_of(BY[s])}">{E(BY[s]["name"])}</a>' for s in slugs)
-MIT = ["smart-builder", "smart-miner", "smart-storage-remastered", "custom-swords", "health-bar"]
-ARR = ["java-craft", "ryzen-dynamic-lights", "ryzen-glowing-ores", "ryzen-map-plus", "ryzen-vein-miner"]
-REST = [p["slug"] for p in PROJECTS if p["slug"] not in MIT + ARR]
 terms = head("Terms, Disclaimer and Copyright | CarbodiumMc",
-             "The rules for using this site and its downloads, what isn't guaranteed, which licence each project states, and how to report a copyright concern.",
+             "The rules for using this site and its downloads, what isn't guaranteed, when you may reuse a project, and how to report a copyright concern.",
              "terms.html", "", [crumbs_ld([("Home", ""), ("Terms and disclaimer", "terms.html")])]) + navbar("", "") + page_top("Terms and disclaimer", "Terms, disclaimer and copyright",
              'In plain language. Last updated: <time datetime="2026-12-22">December 22, 2026</time>') + f'''
     <section class="section prose" style="border-top:0;padding-top:16px">
@@ -1315,12 +1352,12 @@ terms = head("Terms, Disclaimer and Copyright | CarbodiumMc",
           <li><strong>A video.</strong> The tutorial for 4D and 5D skins was made by another YouTube channel and is only linked.</li>
         </ul>
         <h2 id="licences">May I reuse a project?</h2>
-        <p>Some files state a licence. This is what the newest ones say:</p>
-{table("Licence stated in the file", ["Licence", "Projects", "What it means"], [
-  ["MIT", proj_links(MIT), "You may use, change and share the code if you keep the licence notice"],
-  ["All rights reserved", proj_links(ARR), "Ask me before you share or change it"],
-  ["Not stated", proj_links(REST), "Ask me first"]], show_caption=False)}
-        <p>You never need permission to play with a project, to use it on your server or Realm, or to show it in a video. A link to the project page is appreciated. Please don't upload the files again on another site. Link to the page instead, so that people get updates.</p>
+        <ul>
+          <li><strong>Yes, without asking:</strong> play with it, use it on your server or Realm, and show it in videos or streams. Please give credit to CarbodiumMc and link to the project page.</li>
+          <li><strong>Ask me first:</strong> uploading the files to another site, putting them in a modpack, or publishing a changed version.</li>
+          <li><strong>Please don't:</strong> present a project as your own work, or sell it.</li>
+        </ul>
+        <p>Some files released so far contain their own licence note. Where a file states a licence, that licence applies to that file.</p>
         <h2 id="copyright">Report a copyright concern</h2>
         <p>If something here or in one of my projects uses your work without permission, write to {MAIL}. Please include:</p>
         <ul>
@@ -1342,9 +1379,9 @@ write("terms.html", terms)
 GENERAL_FAQ = [
   ("Are your addons free?", "Yes. Every addon, map and skin pack is free on CurseForge and MCPEDL."),
   ("Which Minecraft versions are supported?", "It differs per project. Each project page lists the Minecraft Bedrock version it needs, taken from its own description. The CurseForge and MCPEDL pages show the newest files."),
-  ("Do addons turn off achievements?", "Yes. Only add-ons from the Minecraft Marketplace allow achievements. Free addons from other sites, including mine, turn them off in that world. That's Mojang's rule. Skin packs don't affect achievements."),
-  ("Can I use more than one addon at a time?", "Usually, yes. Problems only happen when two addons change the same thing, for example two minimaps or two vein miners. If something acts strangely, try turning one off."),
-  ("Do they work on Realms and servers?", "It depends on the project, so check its page for multiplayer notes. To use an addon on a Realm, add the packs to the world before uploading it, or through the Realm's world settings. On servers, the server owner installs the packs."),
+  ("Do addons turn off achievements?", "Yes. Only add-ons from the Minecraft Marketplace allow achievements. Free addons from other sites, including mine, turn them off in that world. That's Mojang's rule. Skin packs don't affect achievements. <a href='tutorials/activate-packs.html#permanent'>What switching on a pack changes</a>."),
+  ("Can I use more than one addon at a time?", "Usually, yes. Problems only happen when two addons change the same thing, for example two minimaps or two vein miners. If something acts strangely, try turning one off. <a href='tutorials/fix-pack-conflicts.html'>Which of my addons clash, and how to fix it</a>."),
+  ("Do they work on Realms and servers?", "It depends on the project, so check its page for multiplayer notes. To use an addon on a Realm, add the packs to the world before uploading it, or through the Realm's world settings. On servers, the server owner installs the packs. <a href='tutorials/multiplayer-addon-problems.html'>More about playing together</a>."),
   ("Can I play them on Xbox, PlayStation or Switch?", "Consoles can't import addon files directly. The usual way is to create the world with the addon on a phone or PC and share it through Realms."),
   ("How do I update an addon to a new version?", "Copy your world first, then import the new file. If Minecraft reports a duplicate, remove the old version under Settings → Storage and import again. <a href='tutorials/manage-storage.html#update'>See the full steps</a>."),
   ("Where do the download numbers and ratings come from?", "From each project's MCPEDL page, which syncs downloads with CurseForge. The site checks them automatically every few hours."),
@@ -1356,10 +1393,16 @@ faq_items = "\n".join(f"""        <details>
           <summary>{E(q)}</summary>
           <div><p>{a}</p></div>
         </details>""" for q, a in GENERAL_FAQ)
-faqp = head("FAQ – Minecraft Bedrock Addons, Achievements, Realms & Updates | CarbodiumMc",
+faqp = head("FAQ: Achievements, Realms and Addon Updates | CarbodiumMc",
             "Answers about CarbodiumMc's Minecraft Bedrock addons: supported versions, achievements, Realms and servers, consoles, updating addons and reporting bugs.",
             "faq.html", "", [faq_ld, crumbs_ld([("Home", ""), ("FAQ", "faq.html")])]) + navbar("", "guides") + f"""
   <main id="main">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="./">Home</a></li>
+        <li aria-current="page">FAQ</li>
+      </ol>
+    </nav>
     <section class="page-hero">
       <div class="container">
         <span class="label">Help</span>
@@ -1388,10 +1431,16 @@ howto = {"@context": "https://schema.org", "@type": "HowTo", "name": "How to ins
             ("Activate the packs", "For addons, create or edit a world and activate the behavior and resource packs."),
             ("Enable experiments if needed", "Turn on Beta APIs under Experiments only if the project page says so."),
             ("Play", "Load the world and play.")]]}
-install = head("How to Install .mcaddon Files in Minecraft Bedrock – Android, iOS & Windows | CarbodiumMc",
-               "Step-by-step guide to installing Minecraft Bedrock addons (.mcaddon, .mcpack), maps (.mcworld) and skin packs on Android, iOS and Windows 10/11, with troubleshooting.",
-               "install.html", "", [howto, crumbs_ld([("Home", ""), ("Install Guide", "install.html")])]) + navbar("", "guides") + f'''
+install = head("Install Bedrock Addons on Android, iOS and Windows",
+               "The short version for every device: how to open .mcaddon, .mcpack and .mcworld files on Android, iPhone, iPad and Windows, and what to do if it fails.",
+               "install.html", "", [howto, crumbs_ld([("Home", ""), ("Install guide", "install.html")])]) + navbar("", "guides") + f'''
   <main id="main">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="./">Home</a></li>
+        <li aria-current="page">Install guide</li>
+      </ol>
+    </nav>
     <section class="page-hero">
       <div class="container reveal">
         <span class="label">Install guide</span>
@@ -1536,7 +1585,7 @@ nf = head("Page Not Found | CarbodiumMc", "This page doesn't exist. Browse free 
         <h1>Page not found</h1>
         <p class="lead muted">The page you're looking for doesn't exist or has moved.</p>
         <div class="btn-row" style="margin-top:20px">
-          <a class="btn btn-primary" href="{ABS}index.html">Back to home</a>
+          <a class="btn btn-primary" href="{ABS}">Back to home</a>
           <a class="btn btn-secondary" href="{ABS}addons/">Browse addons</a>
         </div>
       </div>
@@ -1548,9 +1597,28 @@ write("404.html", nf)
 # ================================================================ sitemap / robots / ads.txt
 pages = [("", "1.0", "weekly")] + [(TYPES[t][0] + "/", "0.9", "weekly") for t in CATALOG] + [("tutorials/", "0.8", "weekly")] + [(f'tutorials/{t["slug"]}.html', "0.7", "monthly") for t in TUTORIALS] + [("development/", "0.8", "weekly")] + [(f'development/{t["slug"]}.html', "0.7", "monthly") for t in dev.ARTICLES] + [(page_of(p), "0.9", "monthly") for p in PROJECTS] + \
         [("install.html", "0.7", "monthly"), ("faq.html", "0.6", "monthly"), ("about.html", "0.6", "monthly"), ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly"), ("terms.html", "0.3", "yearly")]
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-for pth, pr, cf in pages:
-    sm += f"  <url>\n    <loc>{BASE}{pth}</loc>\n    <lastmod>{UPDATED}</lastmod>\n    <changefreq>{cf}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n"
+import datetime, hashlib
+def page_text(html_text):
+    """What visitors read on a page, without numbers that change by themselves."""
+    t = re.sub(r"(?s)^.*?<main", "<main", html_text); t = re.sub(r"(?s)</main>.*$", "", t)
+    t = re.sub(r'(?s)<(\w+)[^>]*data-(?:stat|total-downloads|chart-gain|checked)[^>]*>.*?</\1>', "", t)
+    t = re.sub(r'(?s)<ol class="rows".*?</ol>', "", t)
+    t = re.sub(r'(?s)<div class="card-facts">.*?</div>|<div class="card-foot">.*?</div>', "", t)
+    imgs = " ".join(re.findall(r'<img[^>]*src="([^"]*)"', t))
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)) + imgs
+
+# lastmod.json remembers when the text of each page last changed. The sitemap date moves only then.
+LM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lastmod.json")
+old = json.load(open(LM)) if os.path.exists(LM) else {}
+new, today = {}, datetime.date.today().isoformat()
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+pics = {page_of(p): [f'images/projects/{p["slug"]}-cover.webp'] + [f"images/gallery/{k}.webp" for k, _, _ in DOCS[p["slug"]].get("images", [])] for p in PROJECTS}
+for pth, _, _ in pages:
+    f = pth + "index.html" if pth.endswith("/") or not pth else pth
+    h = hashlib.sha256(page_text(open(os.path.join(OUT, f), encoding="utf-8").read()).encode()).hexdigest()[:16]
+    new[pth or "/"] = old[pth or "/"] if old.get(pth or "/", {}).get("hash") == h else {"hash": h, "date": today}
+    sm += f'  <url>\n    <loc>{BASE}{pth}</loc>\n    <lastmod>{new[pth or "/"]["date"]}</lastmod>\n' + "".join(f"    <image:image><image:loc>{BASE}{i}</image:loc></image:image>\n" for i in pics.get(pth, [])) + "  </url>\n"
+json.dump(new, open(LM, "w"), indent=1)
 write("sitemap.xml", sm + "</urlset>\n")
 write("site.webmanifest", json.dumps({
     "name": "CarbodiumMc – Minecraft Bedrock Addons", "short_name": "CarbodiumMc", "start_url": "./index.html", "scope": "./",

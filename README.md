@@ -52,7 +52,12 @@ npx mct validate all -i <folder> -o report   # packs, from @minecraft/creator-to
 ```
 
 ## Release a new version
-Update `version` (and `mc`) in `projects.py`, then `min`, `files` and a new line at the top of `history` in `docs.py`. Change `UPDATED` in `projects.py` and build.
+Update `version` (and `mc`) in `projects.py`, then `min`, `files` and a new line at the top of `history` in `docs.py`. Then build.
+
+## Sitemap dates and preview pictures
+The build compares each page's text with `tools/site/lastmod.json` and changes its date in the sitemap only when the text really changed. Commit that file. Preview pictures for articles (`images/social/`) are drawn from their titles.
+
+To publish data about a project's video, add `"video_date": "YYYY-MM-DD"` (the real upload date on YouTube) next to `"video"` in `projects.py`.
 
 ## Search
 The search panel (header button, home page box, `/` or Ctrl+K) searches everything in `PROJECTS` plus the pages
