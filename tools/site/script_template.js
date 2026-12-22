@@ -430,6 +430,49 @@ const SITE_LINKS = {
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
   }
 
+  /* ---------- Bug report helper on the contact page (prepares text, sends nothing) ---------- */
+  var report = document.querySelector("[data-report]");
+  if (report) {
+    var out = document.querySelector("[data-report-out]"), outText = out.querySelector("textarea");
+    var wanted = new URLSearchParams(window.location.search).get("project");
+    if (wanted && PROJECTS.some(function (p) { return p.slug === wanted; })) report.elements.project.value = wanted;
+    var checkField = function (el) {
+      var bad = el.required && !el.value.trim(), msg = document.getElementById("e-" + el.name);
+      if (bad) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+      if (msg) msg.hidden = !bad;
+      return !bad;
+    };
+    report.addEventListener("input", function (e) {
+      if (e.target.getAttribute("aria-invalid")) checkField(e.target);
+      out.hidden = true;                                   // the text below would be out of date
+    });
+    report.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = report.elements;
+      var bad = [f.project, f.mc, f.what].filter(function (el) { return !checkField(el); });
+      if (bad.length) { bad[0].focus(); return; }
+      var opt = f.project.options[f.project.selectedIndex];
+      outText.value = [
+        "Bug report: " + opt.text,
+        "Newest version on the website: " + opt.getAttribute("data-version"),
+        "Minecraft version: " + f.mc.value.trim(),
+        "Device: " + (f.device.value.trim() || "not given"),
+        "Other addons: " + (f.other.value.trim() || "none"),
+        "",
+        "What happened:",
+        f.what.value.trim()
+      ].join("\n");
+      out.querySelector("[data-report-page]").href = opt.getAttribute("data-page");
+      out.hidden = false;
+      document.getElementById("out-title").focus();
+    });
+    out.querySelector("[data-report-copy]").addEventListener("click", function () {
+      var manual = function () { outText.focus(); outText.select(); toast("Press copy on your keyboard or phone"); };
+      if (!navigator.clipboard) { manual(); return; }
+      navigator.clipboard.writeText(outText.value).then(function () { toast("Report copied"); }, manual);
+    });
+  }
+
   /* ---------- Copy buttons on code examples ---------- */
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     if (!navigator.clipboard) { btn.hidden = true; return; }
@@ -480,8 +523,9 @@ const SITE_LINKS = {
     { name: "Install Guide", url: "install.html", meta: "Guide", description: "How to install .mcaddon, .mcpack and .mcworld files on Android, iOS and Windows." },
     { name: "About CarbodiumMc", url: "about.html", meta: "Page", description: "About the creator, plus YouTube, CurseForge, MCPEDL and Discord links." },
     { name: "FAQ", url: "faq.html", meta: "Help", description: "Achievements, Realms, consoles, updating addons and more." },
-    { name: "Contact", url: "contact.html", meta: "Page", description: "Support, bug reports and social links." },
-    { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." },
+    { name: "Contact and support", url: "contact.html", meta: "Page", description: "Prepare a bug report, ask a question or report a mistake." },
+    { name: "Privacy policy", url: "privacy.html", meta: "Page", description: "Which services load, cookies, ads and your choices." },
+    { name: "Terms and disclaimer", url: "terms.html", meta: "Page", description: "Licences, reuse, copyright and what isn't guaranteed." },
     { name: "All development articles", url: "development/", meta: "Page", description: "How Bedrock packs and scripts work, for addon makers." },
     { name: "All tutorials", url: "tutorials/", meta: "Page", description: "Help with installing, fixing and organizing addons, maps and skins." },
 /*TUTORIALS*/

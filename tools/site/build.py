@@ -198,7 +198,8 @@ def footer(root, abs_root=False):
             <li><a href="{r}faq.html">FAQ</a></li>
             <li><a href="{r}about.html">About</a></li>
             <li><a href="{r}contact.html">Contact</a></li>
-            <li><a href="{r}privacy.html">Privacy Policy</a></li>
+            <li><a href="{r}privacy.html">Privacy policy</a></li>
+            <li><a href="{r}terms.html">Terms and disclaimer</a></li>
           </ul>
         </div>
       </div>
@@ -699,7 +700,7 @@ for p in PROJECTS:
     if fixes:
         help_body += ('        <h3>Troubleshooting</h3>\n' if d.get("limits") else "") + details(fixes)
     help_title = "Known limits and fixes" if d.get("limits") else "Troubleshooting"
-    help_body += f'\n        <p class="note">{FIX_HELP if t == "addon" else ""}Found something else? <a href="{LINKS["discord"]}" target="_blank" rel="noopener">Report it on Discord</a> with your device and Minecraft version.</p>'
+    help_body += f'\n        <p class="note">{FIX_HELP if t == "addon" else ""}Found something else? <a href="../contact.html?project={s}#report">Prepare a bug report</a>.</p>'
     parts.append(("help", help_title, sec("help", help_title, help_body)))
     parts.append(("faq", "FAQ", sec("faq", "FAQ", details([(E(q), a) for q, a in p["faq"]]))))
     parts.append(("changelog", "Changelog", sec("changelog", "Changelog", changelog(d))))
@@ -758,7 +759,7 @@ for p in PROJECTS:
             <button type="button" class="share-btn" data-share>{I["share"]} Share</button>
             <a class="share-btn" href="https://wa.me/?text={E(p["name"])}%20%E2%80%93%20{BASE}{path}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
             <a class="share-btn" href="https://twitter.com/intent/tweet?text={E(p["name"])}%20for%20Minecraft%20Bedrock&amp;url={BASE}{path}" target="_blank" rel="noopener" aria-label="Share on X">X</a>
-            <a class="share-btn bug" href="{LINKS["discord"]}" target="_blank" rel="noopener">Report a bug</a>
+            <a class="share-btn bug" href="../contact.html?project={s}#report">Report a bug</a>
           </div>
         </div>
       </div>
@@ -1094,90 +1095,238 @@ for S in (TUTORIAL_SECTION, DEV_SECTION):
         article_page(t, S)
     article_index(S)
 
-# ================================================================ ABOUT / CONTACT
-socials = [("ic-yt", "yt", "YouTube", "Showcase videos and updates", LINKS["youtube"]),
-           ("ic-cf", "cf", "CurseForge", "All projects and downloads", LINKS["curseforge"]),
-           ("ic-mcpedl", "mcpedl", "MCPEDL", "Projects on MCPEDL", LINKS["mcpedl"]),
-           ("ic-discord", "discord", "Discord", "Support, bug reports and previews", LINKS["discord"])]
+# ================================================================ ABOUT / CONTACT / TERMS
+socials = [("ic-discord", "discord", "Discord", "Questions, bug reports and ideas", LINKS["discord"]),
+           ("ic-mcpedl", "mcpedl", "MCPEDL", "Projects, ratings and comments", LINKS["mcpedl"]),
+           ("ic-cf", "cf", "CurseForge", "Projects and downloads", LINKS["curseforge"]),
+           ("ic-yt", "yt", "YouTube", "Showcase videos", LINKS["youtube"])]
 def social_cards(h="h3"):
-    return "\n".join(f'''          <a class="social-card reveal" href="{u}" target="_blank" rel="noopener">
+    return "\n".join(f'''          <a class="social-card" href="{u}" target="_blank" rel="noopener">
             <span class="icon {c}">{I[ic]}</span>
             <div><{h}>{n}</{h}><p>{d}</p></div>
           </a>''' for c, ic, n, d, u in socials)
 
-about = head("About CarbodiumMc – Minecraft Bedrock Addon, Map & Skin Creator",
-             "CarbodiumMc creates free Minecraft Bedrock addons, maps and skins, including Smart Builder, Smart Miner and Smart Storage. Find CarbodiumMc on YouTube, CurseForge, MCPEDL and Discord.",
-             "about.html", "", [dict({"@context": "https://schema.org"}, **ORG),
+DISCORD = f'<a href="{LINKS["discord"]}" target="_blank" rel="noopener">Discord</a>'
+
+def page_top(crumb, h1, intro, label=""):
+    return f'''
+  <main id="main">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">{crumb}</li>
+      </ol>
+    </nav>
+    <section class="page-hero">
+      <div class="container">
+        <h1>{h1}</h1>
+        <p>{intro}</p>
+      </div>
+    </section>
+'''
+
+about = head("About CarbodiumMc | Minecraft Bedrock Creator",
+             "Who runs CarbodiumMc, what you'll find on this site, how project information is checked, and what happens when you report a mistake or a bug.",
+             "about.html", "", [dict({"@context": "https://schema.org"}, **ORG), crumbs_ld([("Home", ""), ("About", "about.html")]),
              {"@context": "https://schema.org", "@type": "AboutPage", "url": BASE + "about.html", "name": "About CarbodiumMc", "mainEntity": {"@id": BASE + "#person"}}]) + navbar("", "about") + f'''
   <main id="main">
     <section class="section">
       <div class="container about-grid">
-        <img class="about-logo reveal" src="images/logo-512.webp" width="512" height="512" alt="CarbodiumMc logo">
-        <div class="reveal">
-          <span class="label">About</span>
-          <h1>CarbodiumMc</h1>
-          <p class="tagline">Create<span class="dot">•</span>Develop<span class="dot">•</span>Innovate</p>
-          <p class="lead">I build free addons, maps and skins for Minecraft Bedrock Edition. My work focuses on automation, smart tools and quality-of-life systems that make survival deeper without slowing the game down.</p>
-          <p>Several of the addons are built on Minecraft's official Script API. Everything is published for free on CurseForge and MCPEDL, with showcase videos on YouTube. Outside Minecraft I work across gaming, software and digital development.</p>
+        <img class="about-logo" src="images/logo-512.webp" width="512" height="512" alt="CarbodiumMc logo">
+        <div>
+          <h1>About CarbodiumMc</h1>
+          <p class="lead">CarbodiumMc is the name I publish under. I make free addons, maps and skin packs for Minecraft Bedrock Edition, the version that runs on phones, tablets, consoles and Windows. Many players still call it MCPE.</p>
+          <p>Most of my projects are about automation and saving time in Survival: building faster, mining smarter, finding things again. I also work on gaming, software and digital projects outside Minecraft.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="addons/">Browse addons</a>
-            <a class="btn btn-secondary" href="{LINKS["subscribe"]}" target="_blank" rel="noopener">{I["yt"]} Subscribe</a>
+            <a class="btn btn-secondary" href="contact.html">Contact me</a>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="section prose" aria-labelledby="here-title">
+      <div class="container narrow">
+        <h2 id="here-title">What you'll find here</h2>
+        <ul>
+          <li><a href="addons/">{count["addon"]} addons</a> for building, mining, storage, combat, lighting and navigation. All of them use Minecraft's official Script API.</li>
+          <li><a href="maps/">{count["map"]} survival maps</a> and <a href="skins/">{count["skin"]} skin packs</a> with 100 skins each.</li>
+          <li><a href="tutorials/">{len(TUTORIALS)} tutorials</a> for players, mostly about installing addons and fixing them.</li>
+          <li><a href="development/">{len(dev.ARTICLES)} development articles</a> for people who make addons themselves.</li>
+        </ul>
+        <p>The oldest project on this site went up on MCPEDL in July 2026. The files themselves are on CurseForge and MCPEDL, not here.</p>
+        <h2 id="why-title">Why this site exists</h2>
+        <p>A download page tells you what an addon can do. It rarely tells you which Minecraft version it needs, what it can't do, or why it isn't working. That's what I want this site to answer, before you download and after.</p>
+        <h2 id="info-title">How project information is checked</h2>
+        <ul>
+          <li><strong>Versions</strong> come from the newest file: its manifest, and the script version it asks for. Where that differs from the text on MCPEDL, the project page says so.</li>
+          <li><strong>Recipes, commands and settings</strong> are taken from the files, not from memory.</li>
+          <li><strong>Tested devices</strong> aren't listed yet. A minimum version tells you what a file was made for. It doesn't mean that it was tried on every phone.</li>
+          <li><strong>Pictures</strong> are labelled “Screenshot” only if they were taken in the game. Everything else is marked “Artwork”.</li>
+          <li><strong>Downloads and ratings</strong> are read from MCPEDL every few hours. Low ratings are shown like any others.</li>
+          <li><strong>Tutorials</strong> end with a note on how they were checked and which sources they use.</li>
+        </ul>
+        <h2 id="fix-title">When something is wrong</h2>
+        <p>Every project page lists its known limits. If you find a bug that isn't there, <a href="contact.html#report">send a report</a>. Confirmed problems are added to the project page, and fixes come out as a new file on CurseForge and MCPEDL with an entry in the changelog.</p>
+        <p>Mistakes on this website count too. If a version, a recipe or a step is wrong, tell me and I'll correct the page.</p>
+        <h2 id="who-title">Who runs this site</h2>
+        <p>This is a personal, independent website, run by me as CarbodiumMc. It isn't an official Minecraft site and isn't approved by or associated with Mojang or Microsoft.</p>
+        <p>All downloads are free. The site may show ads from Google. They don't influence what I write, and they're kept away from the download buttons. More in the <a href="privacy.html">privacy policy</a> and the <a href="terms.html">terms</a>.</p>
       </div>
     </section>
 {ad(1, "about page")}
     <section class="section" aria-labelledby="find-title">
       <div class="container">
-        <div class="section-head reveal"><h2 id="find-title">Find me online</h2></div>
+        <h2 id="find-title">Find me online</h2>
         <div class="social-grid">
 {social_cards()}
         </div>
       </div>
     </section>
-{ad(2, "about page, bottom")}
   </main>
 ''' + footer("")
 write("about.html", about)
 
-contact = head("Contact CarbodiumMc – Minecraft Bedrock Addon Support",
-               "Get support for CarbodiumMc's Minecraft Bedrock addons, maps and skins. Join the Discord, or find CarbodiumMc on YouTube, CurseForge and MCPEDL.",
-               "contact.html", "", [{"@context": "https://schema.org", "@type": "ContactPage", "url": BASE + "contact.html", "name": "Contact CarbodiumMc"}]) + navbar("", "contact") + f'''
-  <main id="main">
-    <section class="page-hero">
-      <div class="container reveal">
-        <span class="label">Contact</span>
-        <h1>Get in touch</h1>
-        <p>Discord is the fastest way to reach me for support, bug reports and feature requests.</p>
+_opts = "\n".join(f'                <optgroup label="{lab}">\n' + "\n".join(f'                  <option value="{p["slug"]}" data-version="{E(p["version"])}" data-page="{p["pe"]}">{E(p["name"])}</option>' for p in PROJECTS if p["type"] == t) + "\n                </optgroup>"
+                  for t, lab in (("addon", "Addons"), ("map", "Maps"), ("skin", "Skin packs")))
+contact = head("Contact and Support | CarbodiumMc",
+               "Contact CarbodiumMc about a bug, a download, compatibility, an idea or a copyright concern. Includes a form that prepares a complete bug report.",
+               "contact.html", "", [{"@context": "https://schema.org", "@type": "ContactPage", "url": BASE + "contact.html", "name": "Contact CarbodiumMc"},
+               crumbs_ld([("Home", ""), ("Contact", "contact.html")])]) + navbar("", "contact") + page_top("Contact", "Contact and support",
+               f"Discord is the best place to reach me. If you don't use Discord, leave a comment on the project's MCPEDL page.") + f'''
+    <section class="section prose" style="border-top:0;padding-top:20px" aria-labelledby="topic-title">
+      <div class="container narrow">
+        <h2 id="topic-title" style="margin-top:0">What is it about?</h2>
+{table("Contact topics", ["Topic", "Try this first", "Then"], [
+  ["Something doesn't work", '<a href="tutorials/">Tutorials</a>, and the known limits on the project page', '<a href="#report">Prepare a bug report</a>'],
+  ["A download fails", '<a href="tutorials/fix-import-failed.html">Fix a failed import</a>', f'{DISCORD}, with the name of the file and the site you used'],
+  ["Will it run on my version?", 'The version filter on the <a href="addons/">addons page</a>', DISCORD],
+  ["An idea or a question", '<a href="faq.html">FAQ</a>', f'{DISCORD}, or a comment on MCPEDL'],
+  ["A mistake on this website", "Copy the link of the page", DISCORD],
+  ["Copyright or content", '<a href="terms.html#copyright">What to include</a>', f"{DISCORD}, as a private message if you prefer"]], show_caption=False)}
+        <p class="note">I read messages myself and can't promise a reply within a certain time. Discord and MCPEDL need an account, and Discord has its own minimum age.</p>
       </div>
     </section>
-    <section class="section" style="border-top:0;padding-top:28px">
-      <div class="container">
-        <div class="social-grid">
-{social_cards("h2")}
+
+    <!-- BUG REPORT: runs only in the browser. It prepares text to copy and sends nothing. -->
+    <section class="section" id="report" aria-labelledby="report-title">
+      <div class="container narrow">
+        <h2 id="report-title">Prepare a bug report</h2>
+        <p>Fill this in and you get a complete report to paste into Discord or an MCPEDL comment. <strong>Nothing is sent or saved by this page.</strong></p>
+        <form class="report-form" data-report novalidate>
+          <div class="field">
+            <label for="r-project">Project <span class="req">(required)</span></label>
+            <select id="r-project" name="project" required aria-describedby="e-project">
+                <option value="">Choose a project</option>
+{_opts}
+            </select>
+            <p class="error" id="e-project" hidden>Choose the project.</p>
+          </div>
+          <div class="field half">
+            <label for="r-mc">Minecraft version <span class="req">(required)</span></label>
+            <input id="r-mc" name="mc" required autocomplete="off" placeholder="For example 1.26.30" aria-describedby="e-mc">
+            <p class="error" id="e-mc" hidden>Enter the version shown on Minecraft's main menu.</p>
+          </div>
+          <div class="field half">
+            <label for="r-device">Device</label>
+            <input id="r-device" name="device" autocomplete="off" placeholder="For example Redmi Note 12, Android 14">
+          </div>
+          <div class="field">
+            <label for="r-what">What happened, and what did you expect? <span class="req">(required)</span></label>
+            <textarea id="r-what" name="what" rows="4" required aria-describedby="e-what"></textarea>
+            <p class="error" id="e-what" hidden>Describe the problem in a sentence or two.</p>
+          </div>
+          <div class="field">
+            <label for="r-other">Other addons in the same world</label>
+            <input id="r-other" name="other" autocomplete="off">
+          </div>
+          <button type="submit" class="btn btn-primary">Create the report</button>
+        </form>
+        <div class="report-out" data-report-out hidden>
+          <h3 id="out-title" tabindex="-1">Your report</h3>
+          <textarea rows="9" readonly aria-labelledby="out-title"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" data-report-copy>Copy the report</button>
+            <a class="btn btn-secondary" href="{LINKS["discord"]}" target="_blank" rel="noopener">Open Discord</a>
+            <a class="btn btn-secondary" data-report-page href="{LINKS["mcpedl"]}" target="_blank" rel="noopener">Open the MCPEDL page</a>
+          </div>
+          <p class="note">Copy the text first, then paste it there. A screenshot or a short video helps a lot.</p>
         </div>
+        <noscript><p class="callout">This form needs JavaScript. Without it, send me the project name, your Minecraft version, your device and what happened.</p></noscript>
       </div>
     </section>
 {ad(1, "contact page")}
-    <section class="section" aria-labelledby="tips-title">
-      <div class="container narrow reveal">
-        <div class="panel">
-          <h2 id="tips-title">Reporting a bug</h2>
-          <p>Please include:</p>
-          <ul>
-            <li>The project name and version</li>
-            <li>Your Minecraft version and device (Android, iOS or Windows)</li>
-            <li>What happened, and what you expected to happen</li>
-            <li>A screenshot or short video, if possible</li>
-          </ul>
-          <p style="margin:0">Before reporting, check the <a href="install.html">install guide</a> and the FAQ on the project's page.</p>
+    <section class="section" aria-labelledby="where-title">
+      <div class="container">
+        <h2 id="where-title">Where to find me</h2>
+        <div class="social-grid">
+{social_cards()}
         </div>
       </div>
     </section>
-{ad(2, "contact page, bottom")}
   </main>
 ''' + footer("")
 write("contact.html", contact)
+
+def proj_links(slugs):
+    return ", ".join(f'<a href="{page_of(BY[s])}">{E(BY[s]["name"])}</a>' for s in slugs)
+MIT = ["smart-builder", "smart-miner", "smart-storage-remastered", "custom-swords", "health-bar"]
+ARR = ["java-craft", "ryzen-dynamic-lights", "ryzen-glowing-ores", "ryzen-map-plus", "ryzen-vein-miner"]
+REST = [p["slug"] for p in PROJECTS if p["slug"] not in MIT + ARR]
+terms = head("Terms, Disclaimer and Copyright | CarbodiumMc",
+             "The rules for using this site and its downloads, what isn't guaranteed, which licence each project states, and how to report a copyright concern.",
+             "terms.html", "", [crumbs_ld([("Home", ""), ("Terms and disclaimer", "terms.html")])]) + navbar("", "") + page_top("Terms and disclaimer", "Terms, disclaimer and copyright",
+             'In plain language. Last updated: <time datetime="2026-12-22">December 22, 2026</time>') + f'''
+    <section class="section prose" style="border-top:0;padding-top:16px">
+      <div class="container narrow">
+        <h2 id="use" style="margin-top:0">Using this website</h2>
+        <p>You can read, link to and share any page. Short quotes with a link are fine too. Please don't copy whole articles or pages to another site, and don't present this site or its projects as your own.</p>
+        <h2 id="downloads">Downloads</h2>
+        <ul>
+          <li>The files are on CurseForge and MCPEDL. Their own terms apply when you use those sites.</li>
+          <li>Only use the links on the project pages. I can't say what's inside a copy from somewhere else.</li>
+          <li><strong>Make a copy of your world before you add, update or remove an addon.</strong> Addons change worlds, and some changes can't be undone. <a href="tutorials/manage-storage.html">How to back up a world</a></li>
+          <li>You use the files at your own risk. I'm careful, but I can't promise that they're free of errors, and I can't restore a lost world.</li>
+        </ul>
+        <h2 id="compatibility">Compatibility and availability</h2>
+        <p>Each page lists the oldest Minecraft version a file was made for. Minecraft changes often, and an update can break an addon at any time. I may update, replace or retire projects, and I can't promise support for a certain device or version.</p>
+        <h2 id="links">Links to other sites</h2>
+        <p>This site links to services and tools run by others, such as CurseForge, MCPEDL, YouTube, Discord and Microsoft's documentation. I choose the links, but I don't control those sites.</p>
+        <h2 id="feedback">Your feedback</h2>
+        <p>If you send me an idea or a bug report, I may use it to improve a project or a page, without payment. I won't publish your name or your message with it unless you agree.</p>
+        <h2 id="minecraft">Minecraft and trademarks</h2>
+        <p>This is not an official Minecraft product and it isn't approved by or associated with Mojang or Microsoft. Minecraft and its logo, blocks, mobs and textures belong to them. Other product names and logos belong to their owners and are only used to name the service.</p>
+
+        <h2 id="ownership">Who owns what</h2>
+        <p>I own the texts and the design of this site, and my own code, maps and artwork. Some parts belong to others:</p>
+        <ul>
+          <li><strong>Minecraft.</strong> Screenshots and some artwork show Minecraft's own content. The ore textures in Ryzen Glowing Ores are based on the look of the originals.</li>
+          <li><strong>Known characters.</strong> <a href="skins/creepypasta-dimensions.html">Creepypasta Dimensions</a> is a fan-made pack. The characters belong to their creators.</li>
+          <li><strong>Fonts.</strong> Exo 2 and Russo One, provided by Google Fonts under the SIL Open Font License.</li>
+          <li><strong>A video.</strong> The tutorial for 4D and 5D skins was made by another YouTube channel and is only linked.</li>
+        </ul>
+        <h2 id="licences">May I reuse a project?</h2>
+        <p>Some files state a licence. This is what the newest ones say:</p>
+{table("Licence stated in the file", ["Licence", "Projects", "What it means"], [
+  ["MIT", proj_links(MIT), "You may use, change and share the code if you keep the licence notice"],
+  ["All rights reserved", proj_links(ARR), "Ask me before you share or change it"],
+  ["Not stated", proj_links(REST), "Ask me first"]], show_caption=False)}
+        <p>You never need permission to play with a project, to use it on your server or Realm, or to show it in a video. A link to the project page is appreciated. Please don't upload the files again on another site. Link to the page instead, so that people get updates.</p>
+        <h2 id="copyright">Report a copyright concern</h2>
+        <p>If something here or in one of my projects uses your work without permission, tell me on {DISCORD}. A private message is fine. Please include:</p>
+        <ul>
+          <li>what your work is, and a link to the original</li>
+          <li>where it's used: the page, or the project and file</li>
+          <li>what you'd like to happen, such as credit or removal</li>
+        </ul>
+        <p>I'll look into it and add credit or remove the content if you're right. For files on CurseForge or MCPEDL, you can also use the report function there.</p>
+        <h2 id="changes">Changes</h2>
+        <p>If these terms change, the date at the top changes too. Questions? Use the <a href="contact.html">contact page</a>.</p>
+      </div>
+    </section>
+{ad(1, "terms page")}
+  </main>
+''' + footer("")
+write("terms.html", terms)
 
 # ================================================================ FAQ
 GENERAL_FAQ = [
@@ -1317,53 +1466,49 @@ install = head("How to Install .mcaddon Files in Minecraft Bedrock – Android, 
 write("install.html", install)
 
 # ================================================================ PRIVACY
-privacy = head("Privacy Policy | CarbodiumMc – Minecraft Bedrock Addons",
-               "Privacy policy for the CarbodiumMc website: how Google AdSense cookies, analytics and third-party links are used, and how to opt out.",
-               "privacy.html", "", []) + navbar("", "") + f'''
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <span class="label">Legal</span>
-        <h1>Privacy Policy</h1>
-        <p>Last updated: November 29, 2026</p>
-      </div>
-    </section>
-    <section class="section prose" style="border-top:0;padding-top:24px">
+# Checked against the real site: which hosts pages contact, cookies and browser storage. Update this text when that changes.
+EXT = lambda u, n: f'<a href="{u}" target="_blank" rel="noopener">{n}</a>'
+privacy = head("Privacy Policy | CarbodiumMc",
+               "What happens to your data on the CarbodiumMc website: which services load, what Google AdSense does, what isn't collected, and your choices.",
+               "privacy.html", "", [crumbs_ld([("Home", ""), ("Privacy policy", "privacy.html")])]) + navbar("", "") + page_top("Privacy policy", "Privacy policy",
+               'Last updated: <time datetime="2026-12-22">December 22, 2026</time>') + f'''
+    <section class="section prose" style="border-top:0;padding-top:16px">
       <div class="container narrow">
-        <div class="panel">
-          <p>This privacy policy explains how <strong>CarbodiumMc</strong> ("I", "me", "this website") at <a href="{BASE}">{BASE}</a> handles information about visitors. By using this website you agree to this policy.</p>
-          <h2>Information I collect</h2>
-          <p>This is a static website. It has no accounts, sign-up forms or comment sections, and I do not ask for or store personal information such as your name or email address. If you contact me through Discord, YouTube, CurseForge or MCPEDL, those services' own privacy policies apply.</p>
-          <h2>Log files and hosting</h2>
-          <p>This site is hosted on <strong>GitHub Pages</strong>. GitHub may log technical data such as your IP address, browser type and the date and time of your visit, for security and to keep the service running. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>
-          <h2>Cookies</h2>
-          <p>This website itself does not set cookies, but third-party services used on it, such as Google AdSense, YouTube embeds and Google Fonts, may set cookies or use similar technologies.</p>
-          <h2>Google AdSense and advertising</h2>
-          <p>This website may show ads served by <strong>Google AdSense</strong>. Google and its partners are third-party vendors that use cookies to serve ads based on your previous visits to this website and other websites.</p>
-          <ul>
-            <li>Google's use of advertising cookies lets it and its partners serve ads to you based on your visits to this site and/or other sites on the Internet.</li>
-            <li>You can opt out of personalized advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
-            <li>You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a> or <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">www.youronlinechoices.eu</a>.</li>
-            <li>Learn more in <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google uses cookies in advertising</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</li>
-          </ul>
-          <p>If you visit from the European Economic Area, the UK or Switzerland, you will be asked for consent before personalized ads are shown, and you can change your choice at any time.</p>
-          <h2>Analytics</h2>
-          <p>I may use <strong>Google Analytics</strong> or a similar service to understand how visitors use this site, such as which pages are popular and which devices are used. These services may use cookies to collect anonymous usage data like pages visited, time on page, approximate location, browser and device type. This data is aggregated and is not used to identify you personally. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</p>
-          <h2>YouTube embeds</h2>
-          <p>Some pages include embedded YouTube videos in privacy-enhanced mode (youtube-nocookie.com). YouTube may still collect data when you play a video. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
-          <h2>Third-party links</h2>
-          <p>This site links to other websites, including CurseForge, MCPEDL, YouTube and Discord. I'm not responsible for their content or privacy practices.</p>
-          <h2>Managing cookies</h2>
-          <p>You can block or delete cookies in your browser settings. Blocking cookies may affect ads and embedded content, but the rest of this site keeps working.</p>
-          <h2>Your rights (GDPR &amp; CCPA)</h2>
-          <p>Depending on where you live, you may have the right to access, correct or delete personal data held about you, or to object to its processing. Because I don't collect personal data directly, most requests should go to the relevant third party (for example Google). I do not sell personal information.</p>
-          <h2>Children's privacy</h2>
-          <p>This website does not knowingly collect personal information from children under 13 (or the minimum age in your country). If you believe a child has provided personal information through this site, contact me and it will be removed.</p>
-          <h2>Changes to this policy</h2>
-          <p>I may update this policy from time to time. Changes are posted on this page with a new "Last updated" date.</p>
-          <h2>Contact</h2>
-          <p style="margin:0">Questions about this policy? Contact me on <a href="{LINKS["discord"]}" target="_blank" rel="noopener">Discord</a> or through the <a href="contact.html">contact page</a>.</p>
-        </div>
+        <h2 id="short" style="margin-top:0">The short version</h2>
+        <ul>
+          <li>This website has no accounts, no comments and no analytics. It sets no cookies of its own and stores nothing in your browser.</li>
+          <li>It loads files from a few other services, and those can see your IP address. The most important one is Google AdSense, which may use cookies.</li>
+          <li>The site is run by CarbodiumMc. You can reach me through the <a href="contact.html">contact page</a>.</li>
+        </ul>
+        <h2 id="services">Services that load with a page</h2>
+        <p>To load a file from another server, your browser sends it your IP address, your browser type and usually the address of this site.</p>
+{table("Services", ["Service", "When", "Why"], [
+  [EXT("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", "GitHub Pages"), "Every page", "Hosts this website. GitHub may keep technical logs for security."],
+  [EXT("https://policies.google.com/privacy", "Google Fonts"), "Every page", "Provides the two fonts"],
+  [EXT("https://policies.google.com/technologies/partner-sites", "Google AdSense"), "Every page except the error page", "Shows ads. It may set cookies or use similar technology."],
+  [EXT("https://policies.google.com/privacy", "YouTube pictures"), "Project pages with a video, when you scroll to it", "Shows the preview picture of the video"],
+  [EXT("https://policies.google.com/privacy", "YouTube player"), "Only after you press play", "Plays the video, from youtube-nocookie.com"]], show_caption=False)}
+        <p>Download numbers and ratings are loaded from this website itself, so MCPEDL doesn't learn about your visit.</p>
+        <h2 id="ads">Google AdSense and cookies</h2>
+        <ul>
+          <li>Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this website or other websites.</li>
+          <li>Google's advertising cookies let Google and its partners show you ads based on your visits to this and other sites.</li>
+          <li>You can turn off personalized ads in {EXT("https://adssettings.google.com/", "Google's ad settings")}. For other vendors, use {EXT("https://www.aboutads.info/choices/", "aboutads.info")} or, in Europe, {EXT("https://www.youronlinechoices.eu/", "youronlinechoices.eu")}.</li>
+          <li>In the European Economic Area, the UK and Switzerland, Google requires your consent before ads can be personalized.</li>
+        </ul>
+        <p>You can block or delete cookies in your browser at any time. Everything on this site except ads and videos works without them.</p>
+        <h2 id="tools">Search, filters and the bug report form</h2>
+        <p>They run entirely in your browser. What you type isn't sent to me or anyone else, and it's gone when you close the page. The bug report form only prepares a text. You decide whether and where to post it.</p>
+        <h2 id="contacting">If you contact me</h2>
+        <p>Messages go through Discord, MCPEDL, CurseForge or YouTube, so their privacy policies apply. I see your name on that service and what you write. I use it to answer you and to fix problems, and I don't copy it into a separate list. If you want me to delete a message I can delete, just ask. Comments are public, so don't include private details.</p>
+        <h2 id="links">Links and downloads</h2>
+        <p>Downloads open CurseForge or MCPEDL. The share buttons open WhatsApp or X only when you press them. Once you're on another site, its rules apply.</p>
+        <h2 id="rights">Your rights</h2>
+        <p>Depending on where you live, you can ask to see, correct or delete personal data, object to its use, or complain to a data protection authority. I hold very little: at most, messages that you sent me. For data held by Google or GitHub, please contact them. I don't sell personal data. Google's use of data for ads may count as “selling” or “sharing” under some US state laws, and you can opt out with the links above.</p>
+        <h2 id="children">Children</h2>
+        <p>Many Minecraft players are young. This site doesn't ask anyone for personal information. If you're under 13, or under the minimum age in your country, please ask a parent before you use Discord or other services linked here. If a child has sent me personal information, tell me and I'll delete it.</p>
+        <h2 id="changes">Changes</h2>
+        <p>If the site starts using something new, I'll update this page and the date at the top. Questions? Use the <a href="contact.html">contact page</a>.</p>
       </div>
     </section>
 {ad(1, "privacy page")}
@@ -1392,7 +1537,7 @@ write("404.html", nf)
 
 # ================================================================ sitemap / robots / ads.txt
 pages = [("", "1.0", "weekly")] + [(TYPES[t][0] + "/", "0.9", "weekly") for t in CATALOG] + [("tutorials/", "0.8", "weekly")] + [(f'tutorials/{t["slug"]}.html', "0.7", "monthly") for t in TUTORIALS] + [("development/", "0.8", "weekly")] + [(f'development/{t["slug"]}.html', "0.7", "monthly") for t in dev.ARTICLES] + [(page_of(p), "0.9", "monthly") for p in PROJECTS] + \
-        [("install.html", "0.7", "monthly"), ("faq.html", "0.6", "monthly"), ("about.html", "0.6", "monthly"), ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly")]
+        [("install.html", "0.7", "monthly"), ("faq.html", "0.6", "monthly"), ("about.html", "0.6", "monthly"), ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly"), ("terms.html", "0.3", "yearly")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for pth, pr, cf in pages:
     sm += f"  <url>\n    <loc>{BASE}{pth}</loc>\n    <lastmod>{UPDATED}</lastmod>\n    <changefreq>{cf}</changefreq>\n    <priority>{pr}</priority>\n  </url>\n"
