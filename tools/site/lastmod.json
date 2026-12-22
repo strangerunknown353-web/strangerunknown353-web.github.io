@@ -100,87 +100,87 @@
   "date": "2026-12-22"
  },
  "addons/smart-builder.html": {
-  "hash": "b0a66c6a8fc36577",
+  "hash": "4c89835c5e9cbb7b",
   "date": "2026-12-22"
  },
  "addons/java-craft.html": {
-  "hash": "b5a403bcb46268b1",
+  "hash": "3784782b85fb9425",
   "date": "2026-12-22"
  },
  "addons/smart-miner.html": {
-  "hash": "f99fe9aa0cc2bcd5",
+  "hash": "65eab9d8c0166c0b",
   "date": "2026-12-22"
  },
  "addons/smart-storage-remastered.html": {
-  "hash": "cb49353b2aadfa9e",
+  "hash": "929b92a3effbebeb",
   "date": "2026-12-22"
  },
  "addons/smart-rail-builder.html": {
-  "hash": "d4dc1f43fbbe2612",
+  "hash": "e0c3e2139015358f",
   "date": "2026-12-22"
  },
  "addons/ryzen-dynamic-lights.html": {
-  "hash": "65aedca8e01e8103",
+  "hash": "bb05a09ff673edf4",
   "date": "2026-12-22"
  },
  "addons/ryzen-glowing-ores.html": {
-  "hash": "61540fe84e0ab032",
+  "hash": "f9da6448f0d14307",
   "date": "2026-12-22"
  },
  "addons/ryzen-map-plus.html": {
-  "hash": "fb618152a9f21c9b",
+  "hash": "46c8f7facfd41007",
   "date": "2026-12-22"
  },
  "addons/ryzen-backpacks.html": {
-  "hash": "cf1a821f9342acc9",
+  "hash": "23c373ba72285abe",
   "date": "2026-12-22"
  },
  "addons/ryzen-hud-plus.html": {
-  "hash": "fa10771d92df8ed3",
+  "hash": "7c17d633c9dfa71a",
   "date": "2026-12-22"
  },
  "addons/custom-swords.html": {
-  "hash": "c642f0b35e07e8ab",
+  "hash": "6fbaa88dcd1be25e",
   "date": "2026-12-22"
  },
  "addons/wayfinder-hud-plus.html": {
-  "hash": "57013cf2aa859113",
+  "hash": "ef51143922d5a8e2",
   "date": "2026-12-22"
  },
  "addons/ryzen-vein-miner.html": {
-  "hash": "2c4a387583bc46cf",
+  "hash": "a1f61016fe9f6f96",
   "date": "2026-12-22"
  },
  "addons/ryzen-miner-helmets.html": {
-  "hash": "59f980cbbd7b8be8",
+  "hash": "2768a5be27aa8bd6",
   "date": "2026-12-22"
  },
  "addons/ryzen-tree-capitator.html": {
-  "hash": "e926d731a80bea35",
+  "hash": "4ff5e859562541d1",
   "date": "2026-12-22"
  },
  "addons/health-bar.html": {
-  "hash": "3cb5ee3b68c42969",
+  "hash": "1ca7236ae919bdb4",
   "date": "2026-12-22"
  },
  "maps/one-chunk-all-dimensions.html": {
-  "hash": "4bd9e0e19ec748dd",
+  "hash": "66258c9af07db949",
   "date": "2026-12-22"
  },
  "maps/oneblock-beyond.html": {
-  "hash": "11c0b152214e9d12",
+  "hash": "42ebbfe6f906ad02",
   "date": "2026-12-22"
  },
  "maps/skyblock-survival.html": {
-  "hash": "1678b1c895e0510a",
+  "hash": "4271443f81eb3f34",
   "date": "2026-12-22"
  },
  "skins/creepypasta-dimensions.html": {
-  "hash": "51dd92df3d9a0bfd",
+  "hash": "1c863396c38dce80",
   "date": "2026-12-22"
  },
  "skins/modern-fits-skinpack.html": {
-  "hash": "e6ce7968a30ed111",
+  "hash": "cdafc42804d332a1",
   "date": "2026-12-22"
  },
  "install.html": {
@@ -200,11 +200,11 @@
   "date": "2026-12-22"
  },
  "privacy.html": {
-  "hash": "795bea4dc93092f0",
+  "hash": "6e2800f4aaf96b1e",
   "date": "2026-12-22"
  },
  "terms.html": {
-  "hash": "f38be49ba44bfc1f",
+  "hash": "b9450ff9ac3b0470",
   "date": "2026-12-22"
  }
 }

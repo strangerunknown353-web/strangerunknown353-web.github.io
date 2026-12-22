@@ -29,9 +29,8 @@
   <meta name="twitter:description" content="What happens to your data on the CarbodiumMc website: which services load, what Google AdSense does, what isn&#x27;t collected, and your choices.">
   <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="preload" href="fonts/exo2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js")</script>
 
@@ -65,7 +64,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="./" aria-label="CarbodiumMc home">
-        <img src="images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <img src="images/logo-114.webp" width="38" height="38" alt="CarbodiumMc logo">
         <span class="brand-name">Carbodium<span>Mc</span></span>
       </a>
       <div class="nav-actions">
@@ -119,7 +118,6 @@
           <thead><tr><th scope="col">Service</th><th scope="col">When</th><th scope="col">Why</th></tr></thead>
           <tbody>
             <tr><th scope="row"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Pages</a></th><td>Every page</td><td>Hosts this website. GitHub may keep technical logs for security.</td></tr>
-            <tr><th scope="row"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Fonts</a></th><td>Every page</td><td>Provides the two fonts</td></tr>
             <tr><th scope="row"><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google AdSense</a></th><td>Every page except the error page</td><td>Shows ads. It may set cookies or use similar technology.</td></tr>
             <tr><th scope="row"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube pictures</a></th><td>Project pages with a video, when you scroll to it</td><td>Shows the preview picture of the video</td></tr>
             <tr><th scope="row"><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube player</a></th><td>Only after you press play</td><td>Plays the video, from youtube-nocookie.com</td></tr>
@@ -159,7 +157,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="./">
-            <img src="images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <img src="images/logo-114.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
             <span class="brand-name">Carbodium<span>Mc</span></span>
           </a>
           <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
@@ -172,8 +170,7 @@
         </div>
         <div class="footer-col">
           <h2>Popular addons</h2>
-          <!-- Filled automatically from the PROJECTS list in script.js -->
-          <ul data-footer-links>
+          <ul>
             <li><a href="addons/smart-builder.html">Smart Builder</a></li>
             <li><a href="addons/java-craft.html">Java Craft</a></li>
             <li><a href="addons/smart-miner.html">Smart Miner</a></li>

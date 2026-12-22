@@ -435,6 +435,20 @@ const SITE_LINKS = {
                .sort(function (a, b) { return SORTS[sort](a[0], b[0]) || a[1] - b[1]; })
                .map(function (x) { return x[0]; });
     if (limit !== Infinity) list = list.slice(0, limit);
+    // Same cards in the same order: only refresh the numbers, so that pictures don't reload
+    var old = grid.querySelectorAll(".card");
+    var same = old.length === list.length && list.every(function (p, n) { return old[n].getAttribute("href").split("/").pop() === p.slug + ".html"; });
+    if (same && list.length) {
+      var fresh = document.createElement("div");
+      fresh.innerHTML = list.map(card).join("");
+      fresh.querySelectorAll(".card").forEach(function (c, n) {
+        [".card-facts", ".card-foot"].forEach(function (part) {
+          var a = old[n].querySelector(part), b = c.querySelector(part);
+          if (a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML;
+        });
+      });
+      return;
+    }
     grid.innerHTML = list.length ? list.map(card).join("") : comingSoon(type);
   }
   function renderAll() {
@@ -646,13 +660,6 @@ const SITE_LINKS = {
   });
   document.querySelectorAll("[data-count-total]").forEach(function (el) { el.textContent = PROJECTS.length; });
 
-  /* ---------- Footer links (first 6 addons) ---------- */
-  document.querySelectorAll("[data-footer-links]").forEach(function (ul) {
-    ul.innerHTML = PROJECTS.filter(function (p) { return p.type === "addon"; }).slice(0, 6).map(function (p) {
-      return '<li><a href="' + pageUrl(p) + '">' + esc(p.name) + "</a></li>";
-    }).join("");
-  });
-
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
@@ -831,10 +838,11 @@ const SITE_LINKS = {
     '<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">' +
       '<div class="search-field">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
-        '<input type="search" placeholder="Search addons, maps, skins…" aria-label="Search the site" autocomplete="off" spellcheck="false">' +
+        '<input type="search" placeholder="Search addons, maps, skins…" aria-label="Search the site" autocomplete="off" spellcheck="false" aria-describedby="search-count">' +
         '<button type="button" class="search-close" aria-label="Close search">Esc</button>' +
       "</div>" +
-      '<div class="search-results" role="listbox"></div>' +
+      '<p class="vh" id="search-count" role="status"></p>' +
+      '<div class="search-results" id="search-results"></div>' +
       '<div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>' +
     "</div>";
   document.body.appendChild(overlay);
@@ -881,13 +889,14 @@ const SITE_LINKS = {
   function render() {
     var q = sInput.value.trim();
     current = search(q);
+    overlay.querySelector("#search-count").textContent = q ? current.length + (current.length === 1 ? " result" : " results") : "";
     active = 0;
     if (!current.length) {
       sResults.innerHTML = '<p class="search-empty">No results for “' + esc(q) + '”. Try “miner”, “textures” or “map”.</p>';
       return;
     }
     sResults.innerHTML = (q ? "" : '<p class="search-label">Popular</p>') + current.map(function (it, n) {
-      return '<a class="search-item' + (n === 0 ? " active" : "") + '" role="option" href="' + it.url + '">' +
+      return '<a class="search-item' + (n === 0 ? " active" : "") + '" href="' + it.url + '">' +
         (it.img ? '<img src="' + esc(it.img) + '" alt="" width="64" height="36" loading="lazy">'
                 : '<span class="search-icon" aria-hidden="true">→</span>') +
         '<span class="search-text"><b>' + mark(it.name, q) + "</b><small>" + esc(it.meta) + " — " + mark(it.description, q) + "</small></span>" +
@@ -930,6 +939,13 @@ const SITE_LINKS = {
     }
   });
   overlay.addEventListener("click", function (e) { if (e.target === overlay) closeSearch(); });
+  // Keep the Tab key inside the open search panel
+  overlay.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = overlay.querySelectorAll("input, button, a[href]"), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   overlay.querySelector(".search-close").addEventListener("click", closeSearch);
   document.addEventListener("keydown", function (e) {
     var typing = /input|textarea|select/i.test((e.target.tagName || "")) || e.target.isContentEditable;
@@ -946,7 +962,10 @@ const SITE_LINKS = {
   document.querySelectorAll("[data-search-form]").forEach(function (form) {
     var inp = form.querySelector("input");
     form.addEventListener("submit", function (e) { e.preventDefault(); openSearch(inp.value); });
-    inp.addEventListener("focus", function () { inp.blur(); openSearch(inp.value); });
+    // Only a click or typing opens the panel. Tabbing onto the box must not.
+    var hand = function () { var t = inp.value; inp.value = ""; openSearch(t); };
+    inp.addEventListener("click", hand);
+    inp.addEventListener("input", hand);
   });
   // Support links like index.html?q=miner (used by Google's sitelinks search box)
   var qParam = new URLSearchParams(window.location.search).get("q");
