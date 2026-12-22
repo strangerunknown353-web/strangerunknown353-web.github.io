@@ -172,7 +172,7 @@ TUTORIALS = [
       [C("version"), "On import, a higher number replaces the old pack. The same or a lower number is ignored."],
       [C("min_engine_version"), "The oldest Minecraft version the pack was made for."],
       [C("dependencies"), "Other packs it needs, often its own resource pack."]]),
-    ("p", "The minimum versions on my addon pages come from this file, not from guesswork.")]),
+    ("p", "The minimum versions on my addon pages come from this file and from the script version it asks for.")]),
   ("rename", "When can you rename a .zip?", [
     ("p", "Open the zip and look at the first level:"),
     ("table", "Which ending to use", ["You see", "Rename to"], [

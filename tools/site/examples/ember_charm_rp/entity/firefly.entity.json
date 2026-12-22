@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "demo:firefly",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/firefly/firefly" },
+      "geometry": { "default": "geometry.demo.firefly" },
+      "render_controllers": ["controller.render.demo.firefly"],
+      "spawn_egg": { "base_color": "#22301c", "overlay_color": "#ffe66b" }
+    }
+  }
+}

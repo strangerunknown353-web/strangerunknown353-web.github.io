@@ -430,6 +430,15 @@ const SITE_LINKS = {
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
   }
 
+  /* ---------- Copy buttons on code examples ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    if (!navigator.clipboard) { btn.hidden = true; return; }
+    btn.addEventListener("click", function () {
+      var code = btn.closest(".code").querySelector("code").textContent;
+      navigator.clipboard.writeText(code).then(function () { toast("Code copied"); }, function () { toast("Copying isn't allowed here"); });
+    });
+  });
+
   /* ---------- Share button on project pages ---------- */
   document.querySelectorAll("[data-share]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -473,6 +482,7 @@ const SITE_LINKS = {
     { name: "FAQ", url: "faq.html", meta: "Help", description: "Achievements, Realms, consoles, updating addons and more." },
     { name: "Contact", url: "contact.html", meta: "Page", description: "Support, bug reports and social links." },
     { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." },
+    { name: "All development articles", url: "development/", meta: "Page", description: "How Bedrock packs and scripts work, for addon makers." },
     { name: "All tutorials", url: "tutorials/", meta: "Page", description: "Help with installing, fixing and organizing addons, maps and skins." },
 /*TUTORIALS*/
   ];

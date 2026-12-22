@@ -1,0 +1,19 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Charm BP",
+    "description": "Example behavior pack",
+    "uuid": "343b6848-3508-4c74-a517-817449c68f3f",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    { "type": "data", "uuid": "11b1dc50-58c4-4e7e-b94c-9d0565456a80", "version": [1, 0, 0] },
+    { "type": "script", "language": "javascript", "entry": "scripts/main.js", "uuid": "a9afa1c4-7eda-4199-bdd1-98c9074ffb3e", "version": [1, 0, 0] }
+  ],
+  "dependencies": [
+    { "uuid": "d9155d1f-7aaa-420f-a414-7960139671a0", "version": [1, 0, 0] },
+    { "module_name": "@minecraft/server", "version": "2.1.0" },
+    { "module_name": "@minecraft/server-ui", "version": "2.0.0" }
+  ]
+}

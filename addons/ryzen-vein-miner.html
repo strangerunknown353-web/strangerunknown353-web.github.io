@@ -67,7 +67,7 @@
     "Paced breaking",
     "Configurable"
   ],
-  "softwareRequirements": "Minecraft Bedrock 1.26.0+",
+  "softwareRequirements": "Minecraft Bedrock 1.26.30+",
   "downloadUrl": [
     "https://www.curseforge.com/minecraft-bedrock/addons/ryzenveinminer",
     "https://mcpedl.com/ryzenveinminer/"
@@ -157,7 +157,7 @@
           <li><a href="../maps/">Maps</a></li>
           <li><a href="../skins/">Skins</a></li>
           <li><a href="../tutorials/">Tutorials</a></li>
-          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../development/">Development</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
           <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
@@ -189,7 +189,7 @@
             <div><dt>Downloads</dt><dd data-stat="ryzen-vein-miner:downloads">2,914</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="ryzen-vein-miner:rating"><span class="stars" role="img" aria-label="Rated 4.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:80%">★★★★★</span></span> <b>4.0</b> / 5</dd></div>
             <div><dt>Version</dt><dd>1.0.0</dd></div>
-            <div><dt>Minecraft</dt><dd>Bedrock 1.26.0+</dd></div>
+            <div><dt>Minecraft</dt><dd>Bedrock 1.26.30+</dd></div>
           </dl>
           <p class="meta-line">Updated <span data-stat="ryzen-vein-miner:updated">Nov 30, 2026</span> · Experiments: not needed · File type: .mcaddon · Free</p>
           <div class="downloads" id="download">
@@ -246,6 +246,7 @@
           <li><strong>Paced breaking</strong><span>Large veins break over several ticks instead of all at once.</span></li>
           <li><strong>Configurable</strong><span>Set the maximum vein size, sneak requirement, tool tier check and effects with /rvm:settings.</span></li>
         </ul>
+        <p class="note">Make addons yourself? Read <a href="../development/script-api.html">how its command works without cheats</a> and <a href="../development/api-versions.html">how its minimum version is worked out</a>.</p>
       </div>
     </section>
 
@@ -318,13 +319,13 @@
       <div class="container narrow">
         <h2 id="compatibility-title">Compatibility</h2>
         <dl class="facts">
-          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.26.0</dd></div>
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.26.30. The file itself says 1.26.0, but its scripts need a version that arrived with 1.26.30.</dd></div>
           <div><dt>Packs</dt><dd>Behavior pack and resource pack</dd></div>
           <div><dt>Experiments</dt><dd>Not needed.</dd></div>
           <div><dt>Script modules</dt><dd><code>@minecraft/server 2.8.0</code> and <code>@minecraft/server-ui 2.1.0</code></dd></div>
           <div><dt>Multiplayer</dt><dd>Settings are saved per player, and two players mining one vein don't get duplicate drops.</dd></div>
         </dl>
-        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+        <p class="note">The minimum version comes from the newest file and the script version it uses. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
       </div>
     </section>
 
@@ -462,7 +463,7 @@
             <li><a href="../maps/">Maps</a></li>
             <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../tutorials/">Tutorials</a></li>
-            <li><a href="../index.html#development">Development</a></li>
+            <li><a href="../development/">Development</a></li>
           </ul>
         </div>
         <div class="footer-col">

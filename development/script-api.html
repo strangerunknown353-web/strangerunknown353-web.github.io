@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the Minecraft Bedrock Script API Works</title>
+  <meta name="description" content="Before events, after events and early execution in the Bedrock Script API, why some calls fail, and a slash command that works without cheats.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/development/script-api.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="How the Minecraft Bedrock Script API Works">
+  <meta property="og:description" content="Before events, after events and early execution in the Bedrock Script API, why some calls fail, and a slash command that works without cheats.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/development/script-api.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How the Minecraft Bedrock Script API Works">
+  <meta name="twitter:description" content="Before events, after events and early execution in the Bedrock Script API, why some calls fail, and a slash command that works without cheats.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How the Minecraft Bedrock Script API works",
+  "description": "Before events, after events and early execution in the Bedrock Script API, why some calls fail, and a slash command that works without cheats.",
+  "url": "https://strangerunknown353-web.github.io/development/script-api.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/development/script-api.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Development",
+      "item": "https://strangerunknown353-web.github.io/development/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How the Minecraft Bedrock Script API works",
+      "item": "https://strangerunknown353-web.github.io/development/script-api.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "JavaScript or TypeScript?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Minecraft runs JavaScript. TypeScript is turned into JavaScript first. You can also write JavaScript and still use the type definitions to find mistakes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my scripts need Beta APIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the manifest asks for a “-beta” version. Those versions can break with every Minecraft update, so use stable ones when you publish."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/">Tutorials</a></li>
+          <li><a href="../development/" aria-current="page">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Development</a></li>
+        <li aria-current="page">How the Minecraft Bedrock Script API works</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>How the Minecraft Bedrock Script API works</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Script API · Intermediate</p>
+        <p class="lead">Bedrock scripts are JavaScript files that react to events. The API itself is easy to read. What confuses people is timing: the same line works in one place and fails in another. This article is about that.</p>
+      </header>
+      <dl class="needs"><div><dt>You need</dt><dd>Basic JavaScript: functions, objects, import; A behavior pack with a script module</dd></div><div><dt>Applies to</dt><dd>@minecraft/server 2.1.0 (Minecraft 1.21.100), no experiments</dd></div></dl>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this article</h2>
+        <ul>
+          <li><a href="#start">The first script</a></li>
+          <li><a href="#timing">Three moments</a></li>
+          <li><a href="#before">Stopping something</a></li>
+          <li><a href="#command">A slash command without cheats</a></li>
+          <li><a href="#limits">What scripts can&#x27;t do</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="start">
+        <h2 id="start">The first script</h2>
+        <figure class="code"><figcaption><span>scripts/main.js</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code><span class="t-k">import</span> { world } <span class="t-k">from</span> <span class="t-s">&quot;@minecraft/server&quot;</span>;
+<span class="t-k">import</span> <span class="t-s">&quot;./warm_up.js&quot;</span>;
+<span class="t-k">import</span> <span class="t-s">&quot;./command.js&quot;</span>;
+<span class="t-k">import</span> <span class="t-s">&quot;./count.js&quot;</span>;
+<span class="t-k">import</span> <span class="t-s">&quot;./protect.js&quot;</span>;
+
+world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) =&gt; {
+  <span class="t-k">if</span> (initialSpawn) player.sendMessage(<span class="t-s">&quot;Ember Charm is running.&quot;</span>);
+});</code></pre></figure>
+        <p>The manifest names one entry file. It imports the others, and each of them signs up for the events it needs. Nothing runs in a loop unless you ask for it.</p>
+      </section>
+      <section aria-labelledby="timing">
+        <h2 id="timing">Three moments</h2>
+        <table class="data cols-3">
+          <caption>When code runs and what it may do</caption>
+          <thead><tr><th scope="col">Moment</th><th scope="col">Use it for</th><th scope="col">You can't</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Loading, and <code>startup</code></th><td>Registering components and commands, subscribing to events</td><td>Touch players, blocks or the world. It isn't loaded yet.</td></tr>
+            <tr><th scope="row"><code>world.beforeEvents</code></th><td>Stopping something before it happens</td><td>Change the world directly</td></tr>
+            <tr><th scope="row"><code>world.afterEvents</code></th><td>Reacting to something that happened</td><td>Stop it</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="before">
+        <h2 id="before">Stopping something</h2>
+        <figure class="code"><figcaption><span>scripts/protect.js</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code><span class="t-k">import</span> { world, system } <span class="t-k">from</span> <span class="t-s">&quot;@minecraft/server&quot;</span>;
+
+world.beforeEvents.playerBreakBlock.subscribe((event) =&gt; {
+  <span class="t-k">if</span> (event.block.typeId !== <span class="t-s">&quot;minecraft:diamond_block&quot;</span>) <span class="t-k">return</span>;
+  event.cancel = <span class="t-k">true</span>;
+  <span class="t-k">const</span> player = event.player;
+  system.run(() =&gt; player.sendMessage(<span class="t-s">&quot;This block is protected.&quot;</span>));
+});</code></pre></figure>
+        <p><code>event.cancel = true</code> works at once. Anything that changes the game has to wait until the event is over, and <code>system.run</code> does that. If you see an error about privileges, a missing <code>system.run</code> is the usual reason.</p>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="command">
+        <h2 id="command">A slash command without cheats</h2>
+        <figure class="code"><figcaption><span>scripts/command.js</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code><span class="t-k">import</span> { system, CommandPermissionLevel, CustomCommandStatus, Player } <span class="t-k">from</span> <span class="t-s">&quot;@minecraft/server&quot;</span>;
+<span class="t-k">import</span> { openSettings } <span class="t-k">from</span> <span class="t-s">&quot;./settings.js&quot;</span>;
+
+system.beforeEvents.startup.subscribe((init) =&gt; {
+  init.customCommandRegistry.registerCommand(
+    {
+      name: <span class="t-s">&quot;demo:settings&quot;</span>,
+      description: <span class="t-s">&quot;Open the Ember Charm settings&quot;</span>,
+      permissionLevel: CommandPermissionLevel.Any,
+      cheatsRequired: <span class="t-k">false</span>,
+    },
+    (origin) =&gt; {
+      <span class="t-k">const</span> player = origin.sourceEntity;
+      <span class="t-k">if</span> (!(player <span class="t-k">instanceof</span> Player)) {
+        <span class="t-k">return</span> { status: CustomCommandStatus.Failure, message: <span class="t-s">&quot;Only players can use this.&quot;</span> };
+      }
+      system.run(() =&gt; openSettings(player));
+      <span class="t-k">return</span> { status: CustomCommandStatus.Success };
+    }
+  );
+});</code></pre></figure>
+        <ul class="plain">
+          <li>The name needs your namespace, such as <code>demo:</code>.</li>
+          <li><code>CommandPermissionLevel.Any</code> and <code>cheatsRequired: false</code> let everyone use it in a normal survival world.</li>
+          <li>The function runs like a before event, so opening a menu goes into <code>system.run</code>.</li>
+        </ul>
+        <p><a href="../addons/ryzen-vein-miner.html">Ryzen Vein Miner</a> opens its settings exactly this way, with <code>/rvm:settings</code>.</p>
+        <div class="callout"><strong>Tip.</strong> Reading chat messages looks like a shortcut, but <code>chatSend</code> isn't in any stable version of the API up to 2.12.0. A custom command is.</div>
+      </section>
+      <section aria-labelledby="limits">
+        <h2 id="limits">What scripts can&#x27;t do</h2>
+        <ul class="plain">
+          <li>Read FPS, ping or memory use. <a href="../addons/ryzen-hud-plus.html">Ryzen HUD+</a> leaves them out for that reason.</li>
+          <li>Attach a light to a player. <a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a> places and removes invisible light blocks instead.</li>
+          <li>Draw a live map picture. The radar in <a href="../addons/ryzen-map-plus.html">Ryzen Map+</a> is drawn by the resource pack, and the script only sends it positions.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>JavaScript or TypeScript?</summary>
+            <div><p>Minecraft runs JavaScript. TypeScript is turned into JavaScript first. You can also write JavaScript and still use the type definitions to find mistakes.</p></div>
+          </details>
+          <details>
+            <summary>Do my scripts need Beta APIs?</summary>
+            <div><p>Only if the manifest asks for a “-beta” version. Those versions can break with every Minecraft update, so use stable ones when you publish.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> The example files were checked with Minecraft Creator Tools 0.23.1, which reported no errors, and the scripts with TypeScript against @minecraft/server 2.1.0. They weren't run inside the game, so test them in a new world first. The statement about chatSend comes from comparing 31 stable releases of the type definitions.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/v2-overview" target="_blank" rel="noopener">Microsoft: Scripting API version 2</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/custom-commands" target="_blank" rel="noopener">Microsoft: custom commands</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/" target="_blank" rel="noopener">Microsoft: Script API reference</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related articles</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="api-versions.html" data-find="which script api version needs which minecraft version? two lookup tables, and a quick way to test your code against a version. script api compatibility min_engine_version semver 2.0.0 isvalid worldinitialize npm typescript test minecraft versions table" data-cat="Script API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><span><b>Which Script API version needs which Minecraft version?</b><span>Two lookup tables, and a quick way to test your code against a version.</span></span></a>
+          <a class="tut-card" href="script-patterns.html" data-find="script patterns for menus, saved data and clean-up four problems nearly every addon runs into, with code from real solutions. script api forms ui userbusy dynamic property itemstack copy inventory setitem uninstall light blocks settings" data-cat="Script API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><span><b>Script patterns for menus, saved data and clean-up</b><span>Four problems nearly every addon runs into, with code from real solutions.</span></span></a>
+          <a class="tut-card" href="debugging.html" data-find="how to debug a minecraft bedrock addon the content log, a validator, and the errors they do and don&#x27;t find. testing and performance content log error json invalid manifest validator mct common errors script not loading" data-cat="Testing and performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to debug a Minecraft Bedrock addon</b><span>The content log, a validator, and the errors they do and don&#x27;t find.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All articles</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../development/">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

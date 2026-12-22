@@ -18,6 +18,8 @@ python tools/site/build.py
 | `tools/site/projects.py` | Projects, featured picks, homepage guides and development notes |
 | `tools/site/docs.py` | Project page details (how to use, pictures, limits, fixes, changelog, files, related) and the addons, maps and skins pages |
 | `tools/site/tutorials.py` | Tutorials: text, topics, search words, related links, sources |
+| `tools/site/dev.py` | Development articles, tool links, and which project links to which article |
+| `tools/site/examples/` | The example addon shown in the development articles |
 | `tools/site/build.py` | Page layouts and text on About, Contact, FAQ, Install and Privacy |
 | `tools/site/script_template.js` | Browser code: menu, search, filters, stats, ad unit ID (`ADS.slot`) |
 | `style.css` | All styling (colors at the top in `:root`) |
@@ -40,6 +42,14 @@ Then add it to `images` in `docs.py`. Use `"shot"` only for real in-game screens
 
 ## Add a tutorial
 Add an entry to `TUTORIALS` in `tools/site/tutorials.py`; the top of the file explains the fields. Say in `checked` how you checked it. Set `updated` only when the content really changes. The tutorials page, search, sitemap and related links follow from the build. To show it on the homepage, add its slug to `GUIDES` in `projects.py`.
+
+## Add a development article
+Add an entry to `ARTICLES` in `tools/site/dev.py`. It has the fields of a tutorial plus `level`, `needs` and `applies`. Show code with `("file", "ember_charm_bp/...")` so the page always contains the file that was checked. After changing an example, check it again:
+
+```
+npx tsc                                  # scripts, with the type definitions for the versions in the manifest
+npx mct validate all -i <folder> -o report   # packs, from @minecraft/creator-tools
+```
 
 ## Release a new version
 Update `version` (and `mc`) in `projects.py`, then `min`, `files` and a new line at the top of `history` in `docs.py`. Change `UPDATED` in `projects.py` and build.

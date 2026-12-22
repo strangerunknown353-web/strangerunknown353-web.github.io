@@ -545,3 +545,26 @@ main .tut-card { text-decoration: none; }
 @media (min-width: 640px) { .tut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
 @media (min-width: 960px) { .tut-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 700px) { .js .finder .find-text.wide { grid-column: 1 / -1; } }
+
+/* =========================================================================
+   DEVELOPMENT ARTICLES
+   ========================================================================= */
+.code { margin: 0 0 1.3em; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; background: #06101d; }
+.code figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; padding: 4px 8px 4px 14px; border-bottom: 1px solid var(--line); color: #a3b4c5; font-size: .88rem; overflow-wrap: anywhere; }
+.tutorial .code pre { margin: 0; border: 0; border-radius: 0; background: none; font-size: .95rem; }
+.copy { flex: none; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); color: var(--text); font: 600 .85rem var(--body); cursor: pointer; display: none; }
+.js .copy:not([hidden]) { display: inline-block; }
+.copy:hover { border-color: var(--cyan); }
+.t-c { color: #8b9db1; } .t-s { color: #a5e075; } .t-n { color: #ffb86b; } .t-k { color: #ff8fb3; } .t-p { color: #7fdcff; }
+.needs { margin: 0 0 1em; font-size: .95rem; }
+.needs div { padding: 7px 0; border-top: 1px solid var(--line); }
+.needs dt { color: #a3b4c5; font-size: .87rem; }
+.needs dd { margin: 0; }
+.notes-title { margin-top: 34px; }
+@media (min-width: 700px) { .needs div { display: grid; grid-template-columns: 120px minmax(0, 1fr); } }
+main .plain-steps a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+@media (max-width: 599px) {
+  .tutorial .data { table-layout: fixed; }
+  .tutorial .data.cols-2 tbody th, .tutorial .data.cols-2 thead th:first-child { width: 47%; }
+  .tutorial .data th code, .tutorial .data td code { white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+}

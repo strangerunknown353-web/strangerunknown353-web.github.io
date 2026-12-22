@@ -69,7 +69,7 @@
     "Wireless access",
     "Automated transport"
   ],
-  "softwareRequirements": "Minecraft Bedrock 1.21.0+",
+  "softwareRequirements": "Minecraft Bedrock 1.21.40+",
   "downloadUrl": [
     "https://www.curseforge.com/minecraft-bedrock/addons/smart-storage-remastered",
     "https://mcpedl.com/smart-storage-remastered/"
@@ -151,7 +151,7 @@
           <li><a href="../maps/">Maps</a></li>
           <li><a href="../skins/">Skins</a></li>
           <li><a href="../tutorials/">Tutorials</a></li>
-          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../development/">Development</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
           <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
@@ -183,7 +183,7 @@
             <div><dt>Downloads</dt><dd data-stat="smart-storage-remastered:downloads">1,087</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="smart-storage-remastered:rating"><span class="stars" role="img" aria-label="Rated 3.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:60%">★★★★★</span></span> <b>3.0</b> / 5</dd></div>
             <div><dt>Version</dt><dd>1.16.2</dd></div>
-            <div><dt>Minecraft</dt><dd>Bedrock 1.21.0+</dd></div>
+            <div><dt>Minecraft</dt><dd>Bedrock 1.21.40+</dd></div>
           </dl>
           <p class="meta-line">Updated <span data-stat="smart-storage-remastered:updated">Nov 2, 2026</span> · File type: .mcaddon · Free</p>
           <div class="downloads" id="download">
@@ -241,6 +241,7 @@
           <li><strong>Wireless access</strong><span>The Wireless Storage Terminal reaches your network without visiting the controller.</span></li>
           <li><strong>Automated transport</strong><span>Importers, exporters, a storage vacuum, pipes, interfaces and a hopper bridge, with filters and priorities.</span></li>
         </ul>
+        <p class="note">Make addons yourself? Read <a href="../development/entities.html">where a chest keeps 1,024 slots</a>.</p>
       </div>
     </section>
 
@@ -308,13 +309,13 @@
       <div class="container narrow">
         <h2 id="compatibility-title">Compatibility</h2>
         <dl class="facts">
-          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.21.0</dd></div>
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.21.40. The file itself says 1.21.0, but opening the chests uses a script feature that arrived with 1.21.40.</dd></div>
           <div><dt>Packs</dt><dd>Behavior pack and resource pack</dd></div>
           <div><dt>Experiments</dt><dd>The file only asks for stable script modules, so Beta APIs shouldn't be needed.</dd></div>
           <div><dt>Script modules</dt><dd><code>@minecraft/server 1.11.0</code> and <code>@minecraft/server-ui 1.2.0</code></dd></div>
           <div><dt>Multiplayer</dt><dd>Containers can be public, private, shared with trusted players or controlled by the network.</dd></div>
         </dl>
-        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+        <p class="note">The minimum version comes from the newest file and the script version it uses. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
       </div>
     </section>
 
@@ -400,7 +401,7 @@
       <div class="container">
         <h2 id="related-title">Related projects</h2>
         <div class="card-grid" data-project-grid data-slugs="ryzen-backpacks,smart-miner,smart-builder">
-          <a class="card" href="../addons/ryzen-backpacks.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-backpacks-256.webp"><img src="../images/projects/ryzen-backpacks-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Backpacks, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Backpacks</h3><p>Simple portable storage with 12 craftable backpack tiers, from 9 to 54 slots.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.0+</span><span class="dl">13.7k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.5 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:70%">★★★★★</span></span> 3.5</span></div><div class="card-foot"><span>Storage, v2</span><span>Updated Nov 30, 2026</span></div></div></a>
+          <a class="card" href="../addons/ryzen-backpacks.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-backpacks-256.webp"><img src="../images/projects/ryzen-backpacks-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Backpacks, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Backpacks</h3><p>Simple portable storage with 12 craftable backpack tiers, from 9 to 54 slots.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">13.7k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.5 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:70%">★★★★★</span></span> 3.5</span></div><div class="card-foot"><span>Storage, v2</span><span>Updated Nov 30, 2026</span></div></div></a>
           <a class="card" href="../addons/smart-miner.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-miner-256.webp"><img src="../images/projects/smart-miner-card.webp" width="640" height="360" loading="lazy" alt="Smart Miner, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Miner</h3><p>A complete mining overhaul: multi-block tools, ore scanner, machines, drones, new ores and progression.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.60+</span><span class="dl">714 downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> 5.0</span></div><div class="card-foot"><span>Mining and gathering, v1.4.0</span><span>Updated Nov 15, 2026</span></div></div></a>
           <a class="card" href="../addons/smart-builder.html"><div class="media"><span class="tag">Updated</span><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-builder-256.webp"><img src="../images/projects/smart-builder-card.webp" width="640" height="360" loading="lazy" alt="Smart Builder, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Builder</h3><p>Advanced construction and world editing: shapes, patterns, structures, blueprints and undo/redo.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.90+</span><span class="dl">10.8k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 4.2 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:84%">★★★★★</span></span> 4.2</span></div><div class="card-foot"><span>Building, v3.1.0</span><span>Updated Dec 18, 2026</span></div></div></a>
         </div>
@@ -448,7 +449,7 @@
             <li><a href="../maps/">Maps</a></li>
             <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../tutorials/">Tutorials</a></li>
-            <li><a href="../index.html#development">Development</a></li>
+            <li><a href="../development/">Development</a></li>
           </ul>
         </div>
         <div class="footer-col">
