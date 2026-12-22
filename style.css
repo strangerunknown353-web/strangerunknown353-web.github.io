@@ -586,3 +586,6 @@ main .plain-steps a { text-decoration: underline; text-decoration-thickness: 1px
 main .prose td a, main .prose th a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 @media (min-width: 700px) { .js .report-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field:not(.half), .report-form .btn { grid-column: 1 / -1; } }
 .search-field:focus-within { box-shadow: inset 0 -2px 0 var(--cyan); }
+.names { margin: 0; padding-left: 2.2em; columns: 160px auto; column-gap: 28px; }
+.names li { break-inside: avoid; margin-bottom: 3px; }
+.data td a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

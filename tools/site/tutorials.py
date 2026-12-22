@@ -20,7 +20,8 @@ T = lambda slug, name: f'<a href="{slug}.html">{name}</a>'           # link to a
 CATS = [("Installing", "Get addons, maps and skins into the game and switched on."),
         ("Fixing problems", "Failed imports, missing textures and packs that clash."),
         ("Multiplayer", "Playing with addons together."),
-        ("Storage and backups", "Clean up old packs and keep your worlds safe.")]
+        ("Storage and backups", "Clean up old packs and keep your worlds safe."),
+        ("Map guides", "Walkthroughs for my maps, with details from the map files.")]
 
 MS = "https://learn.microsoft.com/en-us/minecraft/creator/"
 S_START = ("Microsoft: installing add-ons on each device", MS + "documents/gettingstarted")
@@ -393,4 +394,86 @@ TUTORIALS = [
  "related": ["fix-import-failed", "activate-packs", "install-maps-android"],
  "checked": "Checked in December 2026. Windows folders come from Microsoft's documentation. The notes about Android come from player reports, because there's no official page about it that I could confirm. " + DEVICES,
  "sources": [S_WIN, S_MANIFEST]},
+{
+ "slug": "oneblock-beyond-phases", "cat": "Map guides", "date": "2026-12-22",
+ "h1": "ONEBLOCK: BEYOND: all 35 phases, guardians and upgrades",
+ "title": "OneBlock Beyond Guide: All 35 Phases and Guardians",
+ "meta": "Every phase of ONEBLOCK: BEYOND with the number of blocks to break, the main blocks you get, all 17 guardians with their loot, and when upgrades unlock.",
+ "card": "How long each phase takes, what it gives you, and which guardians to prepare for.",
+ "keys": "oneblock one block phase list guardian boss upgrades prestige chapters loot map",
+ "intro": ["In " + P("maps/oneblock-beyond", "ONEBLOCK: BEYOND") + " you break one block again and again, and it changes as you go. This guide lists what's coming, so you know when to save up, when to arm yourself and when it's worth waiting for a material."],
+ "body": [
+  ("phases", "All 35 phases", [
+    ("p", "The number is how often you have to break the block before the next phase starts. The last column shows the blocks you'll see most. Every phase also has rarer ones, chests and mobs."),
+    ("table", 'Beginning', ["Phase", "Blocks to break", "Most common blocks"], [['1. Beginning', '60', 'Grass block, dirt, oak log'], ['2. Forest', '100', 'Oak log, birch log, dirt, grass block, stone'], ['3. Snow', '130', 'Snow, spruce log, stone'], ['4. Desert', '150', 'Sand, sandstone'], ['5. Jungle', '170', 'Jungle log, jungle leaves, grass block, dirt']]),
+    ("table", 'Resource Expansion', ["Phase", "Blocks to break", "Most common blocks"], [['6. Lush Caves', '200', 'Moss block, stone, clay'], ['7. Dripstone', '220', 'Dripstone block, stone'], ['8. Deep Dark', '240', 'Deepslate, sculk, cobbled deepslate'], ['9. Ocean', '250', 'Prismarine, sand, gravel'], ['10. Mushroom', '260', 'Mycelium, red mushroom block, brown mushroom block']]),
+    ("table", 'Advanced Mining', ["Phase", "Blocks to break", "Most common blocks"], [['11. Copper', '280', 'Stone, copper ore'], ['12. Iron', '300', 'Stone, iron ore'], ['13. Gold', '320', 'Stone, gold ore'], ['14. Redstone', '340', 'Stone, redstone ore, tuff'], ['15. Diamond', '360', 'Deepslate, stone, tuff']]),
+    ("table", 'Dangerous Lands', ["Phase", "Blocks to break", "Most common blocks"], [['16. Badlands', '380', 'Red sand, terracotta, orange terracotta'], ['17. Frozen Peaks', '400', 'Packed ice, snow, stone'], ['18. Swamp', '420', 'Mud, mangrove log, grass block, clay'], ['19. Ancient Ruins', '440', 'Stone bricks, sandstone, cobblestone, mud bricks'], ['20. Woodland', '460', 'Dark oak log, dark oak planks, cobblestone']]),
+    ("table", 'The Nether', ["Phase", "Blocks to break", "Most common blocks"], [['21. Nether Wastes', '480', 'Netherrack'], ['22. Crimson Forest', '500', 'Crimson nylium, crimson stem, netherrack'], ['23. Warped Forest', '520', 'Warped nylium, warped stem, netherrack'], ['24. Soul Sand Valley', '540', 'Soul sand, soul soil'], ['25. Basalt Deltas', '560', 'Basalt, blackstone']]),
+    ("table", 'Endgame', ["Phase", "Blocks to break", "Most common blocks"], [['26. Stronghold', '600', 'Stone bricks, mossy stone bricks, cracked stone bricks, cobblestone'], ['27. The End', '650', 'End stone, obsidian'], ['28. End City', '700', 'Purpur block, purpur pillar'], ['29. Dragon Realm', '750', 'Obsidian, end stone, blackstone'], ['30. Ultimate End', '800', 'End stone, purpur block, end stone bricks, amethyst block']]),
+    ("table", 'Bonus Worlds', ["Phase", "Blocks to break", "Most common blocks"], [['31. Cherry Blossom', '650', 'Cherry log, cherry leaves, grass block'], ['32. Crystal Caves', '700', 'Amethyst block, calcite, smooth basalt'], ['33. Volcanic Lands', '750', 'Basalt, magma block, blackstone'], ['34. Magical Forest', '800', 'Moss block, flowering azalea leaves, pale oak log, birch log'], ['35. Ultimate Paradise', '1,000', 'Grass block, cherry log, moss block, sand']]),
+    ("p", "Together that's 15,480 blocks. Ultimate Paradise doesn't end: each time you clear it, you gain a prestige level and it starts again.")]),
+  ("guardians", "The guardians", [
+    ("p", "17 phases have a guardian, a named mob with extra health. These are the ones to prepare for, and what they drop:"),
+    ("table", "Guardians and their loot", ["Guardian", "Phase", "Drops"], [['Mesa Marauder', 'Badlands', '8 gold ingots, 2 diamonds'], ['Frostbite Archer', 'Frozen Peaks', '8 emeralds, 8 blue ice, 2 diamonds'], ['Bog Hag', 'Swamp', "12 bottles o' enchanting, 8 slimeballs, 2 diamonds"], ['Ruin Sentinel', 'Ancient Ruins', '10 emeralds, 3 diamonds'], ['Mansion Evoker', 'Woodland', '12 emeralds, 3 diamonds'], ['Inferno Sentinel', 'Nether Wastes', '6 blaze rods, 1 block of gold, 3 diamonds'], ['Crimson Brute', 'Crimson Forest', '2 blocks of gold, 1 netherite scrap'], ['Void Stalker', 'Warped Forest', '8 ender pearls, 1 netherite scrap'], ['Soul Reaper', 'Soul Sand Valley', '1 wither skeleton skull, 2 ghast tears, 3 diamonds'], ['Molten King', 'Basalt Deltas', '2 netherite scraps, 8 magma cream'], ['Stronghold Keeper', 'Stronghold', '4 eyes of ender, 4 diamonds'], ['End Sentinel', 'The End', '8 ender pearls, 4 diamonds, 1 end crystal'], ['Spire Keeper', 'End City', '4 shulker shells, 4 diamonds'], ['Dragonfire Herald', 'Dragon Realm', "4 dragon's breath, 2 end crystals, 5 diamonds"], ['Void Champion', 'Ultimate End', '1 netherite ingot, 6 diamonds, 1 totem of undying'], ['Caldera Titan', 'Volcanic Lands', '3 netherite scraps, 8 magma cream, 4 diamonds'], ['Paradise Sovereign', 'Ultimate Paradise', '2 netherite ingots, 1 enchanted golden apple, 1 totem of undying']]),
+    ("warn", "The first guardian waits in phase 16, the Badlands. Have iron armor, a shield and a fenced fighting area ready by then.")]),
+  ("upgrades", "Island upgrades", [
+    ("p", "The guidebook menu also offers upgrades that build something on or next to your island. Each one becomes available at a certain phase:"),
+    ("table", "When upgrades unlock", ["Upgrade", "From phase"], [['Island Expansion I', '2'], ['Flower Garden', '2'], ['Farm Plot', '2'], ['Tree Grove', '3'], ['Fishing Pond', '4'], ['Animal Pen', '5'], ['Storage Vault', '6'], ['Lantern Posts', '8'], ['Island Expansion II', '11'], ['Villager Trading Post', '19'], ['Nether Gate', '21'], ['End Gate', '27'], ['Crystal Garden', '32']]),
+    ("tip", "Farm Plot and Island Expansion are the best early choices. One feeds you, and the other gives you room to fight and build.")]),
+  ("mystery", "Treasure and Mystery Blocks", [
+    ("p", "From time to time the block turns into something special. A Treasure Block is simply good loot. A Mystery Block is a gamble:"),
+    ("table", "What a Mystery Block can do", ["Event", "Effect"], [["Treasure Rain", "Loot falls from the sky"], ["XP Fountain", "Experience orbs"], ["Fortune Surge", "The next 15 blocks drop bonus loot"], ["Healing Bloom", "Heals you"], ["Ambush", "Mobs attack the island"]]),
+    ("tip", "Open Mystery Blocks with a sword in your hotbar and full health, just in case.")]),
+  ("plan", "A simple plan", [
+    ("steps", ["<strong>Phases 1 to 5:</strong> collect wood, saplings and dirt. Build a wide platform, so that drops don't fall into the void.", "<strong>Phases 6 to 10:</strong> set up a farm and a mob-proof storage area. The Deep Dark comes in phase 8.", "<strong>Phases 11 to 15:</strong> keep every ore. You need full iron or diamond armor for what follows.", "<strong>Phases 16 to 20:</strong> five guardians in a row. Bring a bow and food.", "<strong>From phase 21:</strong> carry fire resistance. The Nether Gate and End Gate upgrades open the real dimensions."])]),
+ ],
+ "faq": [("Does progress count for everyone?", "Yes. The phase belongs to the island, and everyone who breaks the block moves it forward."), ("Where do I see how far I am?", "In the bar on your screen. If it's hidden, type /oneblock:hud. /oneblock:info shows the current phase.")],
+ "related": ["skyblock-walkthrough", "install-maps-android", "manage-storage"],
+ "checked": "All numbers, blocks, guardians and upgrades were read from the files of version 1.0.0, published on November 30, 2026. The tips are advice, not rules.",
+ "sources": [("ONEBLOCK: BEYOND on MCPEDL", "https://mcpedl.com/oneblock-beyond/")]},
+{
+ "slug": "skyblock-walkthrough", "cat": "Map guides", "date": "2026-12-22",
+ "h1": "Skyblock Survival walkthrough: all 7 islands",
+ "title": "Skyblock Survival Walkthrough: All 7 Islands",
+ "meta": "A route through Skyblock Survival: what's in the starter chest, where each island is, how to repair the portal and how to reach the End. With coordinates.",
+ "card": "Where to build next, what each island gives you, and how to reach the dragon.",
+ "keys": "skyblock islands coordinates portal ender dragon music discs starter chest challenges map",
+ "intro": [P("maps/skyblock-survival", "Skyblock Survival") + " comes with a Guide & Challenge Log in the first chest. Many players lose the book or skip it. This walkthrough follows the same order, with the directions and coordinates from the map itself."],
+ "body": [
+  ("start", "1. Starter Island (0, 65, 0)", [
+    ("p", "You have one oak tree, a small pond, a cobblestone generator and a chest with 3 bread, 2 apples, 4 dirt, 3 bone meal, a bucket, an oak sapling, seeds, sugar cane and mushrooms."),
+    ("steps", ["Plant the sapling before you cut the only tree, and use the bone meal on it.", "Mine the cobblestone in the generator, south of where you start. It grows back.", "Craft a furnace and a stone pickaxe.", "Place the dirt as farmland next to the pond.", "Light the island before the first night."]),
+    ("warn", "Never dig out the boulder over the lava. It keeps the lava where it belongs.")]),
+  ("forest", "2. Forest Island (31, 64, -5)", [
+    ("p", "<strong>Way:</strong> build about 10 blocks east from the signpost and one block down. Lanterns mark every crossing."),
+    ("list", ["Birch and spruce saplings, carrots, potatoes and beetroot seeds are in the old cabin.", "Spawn eggs for two cows, two sheep and two chickens are in the barrel by the pen. Breed them with wheat and seeds.", "Dig under the stump. Something is hidden there."])]),
+  ("desert", "3. Desert Island (36, 62, 36)", [
+    ("p", "<strong>Way:</strong> about 21 blocks south from the Forest Island and two blocks down."),
+    ("list", ["The Lava Well refills by itself. Dripstone drips lava into a cauldron, and you take it with a bucket.", "Smelt sand into glass for bottles. You'll need them for potions.", "Look for an X in the sand."])]),
+  ("snow", "4. Snow Island (10, 71, 76)", [
+    ("p", "<strong>Way:</strong> about 23 blocks south-west from the Desert Island and nine blocks up."),
+    ("list", ["The igloo has a hidden basement with a cure cell. Put the zombie villager egg in it, throw the splash potion of weakness and use the golden apple.", "A cured villager trades with you, which is worth a lot on a map with so few resources.", "Look under the ice too."])]),
+  ("jungle", "5. Jungle Island (-40, 79, 96)", [
+    ("p", "<strong>Way:</strong> about 28 blocks west from the Snow Island and eight blocks up."),
+    ("p", "Here you find cocoa, bamboo, melons, a temple and the ruined portal. The portal lacks three obsidian blocks:"),
+    ("steps", ["Bring a bucket of lava from the Desert Island and a bucket of water.", "Pour lava into the gap in the frame, then let water flow over it. It turns into obsidian.", "Do this three times.", "Light the portal with flint and steel."]),
+    ("tip", "Build a small mold of dirt around the gap first, so that the lava can't run away.")]),
+  ("nether", "6. Nether Island", [
+    ("steps", ["Go east to the Blaze Outpost and collect at least 10 blaze rods.", "Grow nether wart and brew a potion. Fire resistance is the most useful one here.", "Build north to the Basalt Spire. On top is the gate to the End Island.", "Light the gate with flint and steel."]),
+    ("p", "One block in the Nether is eight in the Overworld. A portal on any of your islands leads back to the Nether Island, which makes a good shortcut.")]),
+  ("end", "7. End Island (-40, 89, -384)", [
+    ("steps", ["Craft eyes of ender from blaze powder and ender pearls. Ten of the twelve frames are empty.", "Fill the portal and jump in.", "Defeat the Ender Dragon and bring the egg home."]),
+    ("p", "The Champion's Vault on this island is for the winner. You need a diamond pickaxe to get in. What's inside is a surprise.")]),
+  ("collect", "Things to collect", [
+    ("p", "The starter island has a trophy board and a jukebox. Bring something from each island for the frames:"),
+    ("table", "Tokens for the trophy board", ["Island", "Token"], [["Forest", "Birch sapling"], ["Desert", "Cactus"], ["Snow", "Snowball"], ["Jungle", "Cocoa beans"], ["Nether", "Nether wart"], ["End", "Chorus fruit"]]),
+    ("p", "There's also a music disc hidden on every island after the first: Far, 13, Mall, Cat, Pigstep and Otherside.")]),
+ ],
+ "faq": [("I fell into the void. Are my items gone?", "Yes. Falling means losing what you carry. Leave valuables in a chest before you build a bridge."),
+         ("Can I play it with friends?", "Yes. You share the island and its chests, and each player can tick a page in the challenge book."),
+         ("I've run out of dirt or saplings.", "Leaves drop saplings, and wandering traders sell saplings and sand.")],
+ "related": ["oneblock-beyond-phases", "install-maps-android", "manage-storage"],
+ "checked": "Coordinates, distances, chest contents and the order of the islands were read from the signs, chests and the challenge book in the map file published on November 10, 2026.",
+ "sources": [("Skyblock Survival on MCPEDL", "https://mcpedl.com/skyblock-survival-787/")]},
 ]

@@ -14,8 +14,8 @@ This folder and `AUDIT_REPORT.md` live only on the working branch: everything on
 | 5 | [About, contact, trust](prompt-5.md) | Done, 22 Dec 2026 |
 | 6 | [SEO](prompt-6.md) | Done, 22 Dec 2026 |
 | 7 | [Performance and accessibility](prompt-7.md) | Done, 22 Dec 2026 |
-| 8 | [Final QA and AdSense readiness](prompt-8.md) | **Next** |
-| 9 | [Long-term growth](prompt-9.md) | |
+| 8 | [Final QA and AdSense readiness](prompt-8.md) | Done, 22 Dec 2026 |
+| 9 | [Long-term growth](prompt-9.md) | **Next** |
 
 ## Still open from earlier stages
 - Waiting for the owner: gameplay screenshots, tested devices and versions, the exact AdSense message, contact email, reuse terms.
