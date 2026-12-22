@@ -8,8 +8,8 @@ This folder and `AUDIT_REPORT.md` live only on the working branch: everything on
 |---|---|---|
 | 0 | [Audit](prompt-0.md) | Done, 22 Dec 2026 (`AUDIT_REPORT.md`) |
 | 1 | [Homepage, navigation, design](prompt-1.md) | Done, 22 Dec 2026 |
-| 2 | [Project catalogue and documentation](prompt-2.md) | **Next** |
-| 3 | [Tutorials](prompt-3.md) | |
+| 2 | [Project catalogue and documentation](prompt-2.md) | Done, 22 Dec 2026 |
+| 3 | [Tutorials](prompt-3.md) | **Next** |
 | 4 | [Development centre](prompt-4.md) | |
 | 5 | [About, contact, trust](prompt-5.md) | |
 | 6 | [SEO](prompt-6.md) | |
