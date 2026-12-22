@@ -373,7 +373,7 @@ DOCS = {
 "health-bar": {
   "who": "It's for players who want to know how close a mob, a boss or another player is to defeat.",
   "usage": [
-    ("p", f"Bars appear on their own. Run {C('/healthbar:hb')} to open the settings. The chat command {C('!hb')} does the same, but only where Minecraft lets addons read chat, so use the slash command if nothing happens."),
+    ("p", f"Bars appear on their own. Type {C('!hb')} in chat, or run {C('/healthbar:hb')}, to open the settings."),
     ("table", "Chat commands", ["Command", "What it does"], [
       [C("!hb on") + ", " + C("!hb off"), "Shows or hides health bars"], [C("!hb preview"), "Shows sample labels in front of you for 10 seconds"], [C("!hb reset"), "Resets your own profile"], [C("!hb help"), "Lists the commands"]]),
     ("ul", "Useful settings", ["Choose which groups get a bar: hostile, passive, neutral, bosses, players, pets and villagers.", "Turn on damage numbers, or a warning when a dangerous mob is near.",
@@ -382,7 +382,7 @@ DOCS = {
   "min": "1.26.30", "api": "@minecraft/server 2.8.0, @minecraft/server-ui 2.1.0",
   "multi": "Players can have personal profiles. Operators decide whether others may change settings.",
   "limits": ["You can't hide the display above your own character. That's a Bedrock limitation."],
-  "fixes": [("Nothing happens when I type !hb", f"Run {C('/healthbar:hb')} instead. Reading chat isn't part of Minecraft's stable scripting API, so chat commands don't work in every world."),
+  "fixes": [("Nothing happens when I type !hb", f"Run {C('/healthbar:hb')} instead. It does the same and doesn't depend on chat."),
             ("Too many bars at once", "Lower the visibility range or set a maximum per group."), ("I can't change the settings", "On some worlds only operators can. Ask the world owner."),
             ("It slows down near mob farms", "Limit the number of displays and shorten the tracking range.")],
   "history": [("2026-11-05", "3", "Boss bars, damage numbers, combat information and personal profiles."), ("2026-09-04", "2", ""), ("2026-08-28", "First release", "")],

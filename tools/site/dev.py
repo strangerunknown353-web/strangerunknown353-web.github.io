@@ -197,7 +197,7 @@ ARTICLES = [
     ("file", "ember_charm_bp/scripts/command.js"),
     ("list", ["The name needs your namespace, such as " + C("demo:") + ".", C("CommandPermissionLevel.Any") + " and " + C("cheatsRequired: false") + " let everyone use it in a normal survival world.", "The function runs like a before event, so opening a menu goes into " + C("system.run") + "."]),
     ("p", P("addons/ryzen-vein-miner", "Ryzen Vein Miner") + " opens its settings exactly this way, with " + C("/rvm:settings") + "."),
-    ("tip", "Reading chat messages looks like a shortcut, but " + C("chatSend") + " isn't in any stable version of the API up to 2.12.0. A custom command is.")]),
+    ("tip", "Reading chat messages looks like a shortcut, but " + C("chatSend") + " isn't listed in any stable version of the API up to 2.12.0. It can still work: " + P("addons/health-bar", "Health Bar") + " answers to " + C("!hb") + " in Minecraft 26.60. Because it isn't promised, that addon also has a slash command.")]),
   ("limits", "What scripts can't do", [
     ("list", ["Read FPS, ping or memory use. " + P("addons/ryzen-hud-plus", "Ryzen HUD+") + " leaves them out for that reason.", "Attach a light to a player. " + P("addons/ryzen-dynamic-lights", "Ryzen Dynamic Lights") + " places and removes invisible light blocks instead.", "Draw a live map picture. The radar in " + P("addons/ryzen-map-plus", "Ryzen Map+") + " is drawn by the resource pack, and the script only sends it positions."])]),
  ],
@@ -228,12 +228,12 @@ ARTICLES = [
     ("p", "I compared the type definitions of 31 stable releases, from 1.2.0 to 2.12.0:"),
     ("table", "First stable version", ["Feature", "Since"], [
       [C("world.beforeEvents"), "1.4.0"], ["Dynamic properties on the world and entities", "1.7.0"], ["Dynamic properties on items", "1.9.0"], [C("system.runJob"), "1.12.0"], ["Custom item and block components", "1.12.0"], [C("beforeEvents.playerInteractWithBlock"), "1.15.0"],
-      [C("system.beforeEvents.startup"), "2.0.0"], [C("afterEvents.worldLoad"), "2.0.0"], ["Custom slash commands", "2.1.0"], [C("dimension.getBiome"), "2.3.0"], ["Text and shapes drawn in the world", "2.8.0"], [C("beforeEvents.chatSend"), "Not stable yet"]])]),
+      [C("system.beforeEvents.startup"), "2.0.0"], [C("afterEvents.worldLoad"), "2.0.0"], ["Custom slash commands", "2.1.0"], [C("dimension.getBiome"), "2.3.0"], ["Text and shapes drawn in the world", "2.8.0"], [C("beforeEvents.chatSend"), "Not listed yet"]])]),
   ("v2", "Moving from 1.x to 2.x", [
     ("table", "Changes that break old code", ["1.x", "2.x"], [
       [C("entity.isValid()"), C("entity.isValid") + ", without brackets"], [C("beforeEvents.worldInitialize"), C("system.beforeEvents.startup")], [C("afterEvents.worldInitialize"), C("afterEvents.worldLoad")], [C("dimension.runCommandAsync"), "Removed. Use " + C("runCommand") + "."],
       [C('form.toggle("Sounds", true)'), C('form.toggle("Sounds", { defaultValue: true })')]]),
-    ("p", "The last one belongs to " + C("@minecraft/server-ui") + ". Mixing the two styles is easy to miss, because only the menu stops working.")]),
+    ("p", "The last one belongs to " + C("@minecraft/server-ui") + ". If a menu misbehaves after an upgrade, look there first. The game can be more forgiving than the type definitions: Ryzen Tree Capitator uses the new style with the old module, and its menu opens in Minecraft 26.60.")]),
   ("test", "Test your code against a version", [
     ("p", "You can find most version mistakes without starting the game. Install the type definitions for exactly the versions in your manifest:"),
     ("code", "text", "In your project folder", "npm init -y\nnpm install typescript @minecraft/server@2.1.0 @minecraft/server-ui@2.0.0"),
@@ -330,7 +330,7 @@ ARTICLES = [
     ("table", "Mistakes and what the validator said", ["Mistake", "Result"], [
       ["A missing comma", "“JSON file is not JSON compliant: Expected ',' or '}' after property value in JSON at position 356 (line 12 column 7)”"], ["The same UUID in the header and a module", "“Duplicate UUID found. All UUIDs must be unique”"],
       ["The icon picture deleted", "A warning: “Link to texture is not found in this pack”"], ["A misspelled component, " + C("max_stack_sizee"), "<strong>Nothing</strong>"], ["The wrong version number in a dependency", "<strong>Nothing</strong>"]]),
-    ("p", "So a clean report is a good start, but not proof that the pack works.")]),
+    ("p", "So a clean report is a good start, but not proof that the pack works. It goes the other way too: a warning doesn't always mean that something is broken. Only a test in the game settles it.")]),
   ("common", "3. Match the symptom", [
     ("table", "Common errors", ["What you see", "Check first"], [
       ["The pack isn't in the list", C("manifest.json") + ": is it valid, and directly in the pack folder?"], ["The pack is there, but nothing from it exists", "The folder names, then the " + C("format_version") + " of the files"],
