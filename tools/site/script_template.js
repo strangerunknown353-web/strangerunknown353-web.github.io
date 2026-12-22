@@ -3,55 +3,14 @@
    ========================================================================= */
 
 /* =========================================================================
-   PROJECTS — THE ONE PLACE TO ADD / EDIT YOUR ADDONS, MAPS AND SKINS
+   PROJECTS
    -------------------------------------------------------------------------
-   Every card on the home page, the "More from CarbodiumMc" cards, the
-   project counts and the footer links are built from this list. To add something new:
-
-     1. Copy one { ... } block below and change the values.
-        type:  "addon" -> shows in "Mods & Addons", page lives in /addons/
-               "map"   -> shows in "Maps",          page lives in /maps/
-               "skin"  -> shows in "Skins",         page lives in /skins/
-        slug:  the page's file name without ".html"
-               (e.g. slug "smart-miner" + type "addon" = addons/smart-miner.html)
-        image: a 640px-wide picture in images/projects/ (webp, jpg or png)
-     2. Make the page: copy an existing page in the same folder
-        (e.g. addons/smart-miner.html), rename it to <slug>.html and edit
-        the title, description, download links and text.
-     3. Add the new page's URL to sitemap.xml.
-
-   Order here = order on the website.
+   Cards, search, filters and counts are built from this list. It is written
+   by tools/site/build.py from projects.py and docs.py, so add or change
+   projects there (see README.md). Order here = order on the website.
    ========================================================================= */
 const PROJECTS = [
 /*PROJECTS*/
-
-  /* ---- EXAMPLE MAP (remove the slash-star and star-slash around it to use it) ----
-  ,{
-    type: "map",
-    slug: "my-adventure-map",            // page file: maps/my-adventure-map.html
-    name: "My Adventure Map",
-    version: "1.0.0",
-    badge: "NEW",
-    category: "Adventure",
-    mc: "Bedrock 26.30",
-    image: "images/projects/my-adventure-map-card.webp",
-    description: "A short one-line description of the map."
-  }
-  ---- */
-
-  /* ---- EXAMPLE SKIN PACK ----
-  ,{
-    type: "skin",
-    slug: "cyber-skin-pack",             // page file: skins/cyber-skin-pack.html
-    name: "Cyber Skin Pack",
-    version: "1.0.0",
-    badge: "NEW",
-    category: "Skin Pack",
-    mc: "Bedrock 26.30",
-    image: "images/projects/cyber-skin-pack-card.webp",
-    description: "A short one-line description of the skins."
-  }
-  ---- */
 ];
 
 /* Folder for each type, and labels used on cards */
@@ -156,6 +115,7 @@ const SITE_LINKS = {
     var img = ROOT + esc(p.image);
     var version = /^\d[\d.]*$/.test(p.version) ? "v" + p.version : p.version;
     var facts = [];
+    if (/\d/.test(p.mc)) facts.push('<span class="mcv">Minecraft ' + esc(p.mc.replace("Bedrock ", "")) + "</span>");
     if (st.downloads != null) facts.push('<span class="dl">' + fmtCount(st.downloads) + " downloads</span>");
     if (st.rating != null) facts.push('<span class="rt">' + stars(st.rating) + " " + st.rating.toFixed(1) + "</span>");
     var tag = p.badge ? '<span class="tag">' + esc(p.badge.charAt(0) + p.badge.slice(1).toLowerCase()) + "</span>" : "";
@@ -191,10 +151,14 @@ const SITE_LINKS = {
     var exclude = grid.getAttribute("data-exclude");
     var limit = parseInt(grid.getAttribute("data-limit"), 10) || Infinity;
     var cat = grid.getAttribute("data-filter") || "";
+    var group = grid.getAttribute("data-group");
+    var slugs = (grid.getAttribute("data-slugs") || "").split(",").filter(Boolean);   // a fixed list, e.g. related projects
     var sort = grid.getAttribute("data-sort") || "featured";
-    var list = PROJECTS.filter(function (p) {
-      return (type === "any" || p.type === type) && p.slug !== exclude && (!cat || p.category === cat);
-    });
+    var list = slugs.length
+      ? slugs.map(function (s) { return PROJECTS.filter(function (p) { return p.slug === s; })[0]; }).filter(Boolean)
+      : PROJECTS.filter(function (p) {
+          return (type === "any" || p.type === type) && p.slug !== exclude && (!cat || p.category === cat) && (!group || p.group === group);
+        });
     list = list.map(function (p, n) { return [p, n]; })
                .sort(function (a, b) { return SORTS[sort](a[0], b[0]) || a[1] - b[1]; })
                .map(function (x) { return x[0]; });
@@ -208,12 +172,13 @@ const SITE_LINKS = {
       // Cards already in the page are only redrawn once fresh stats arrive
       if (!Object.keys(STATS).length && grid.querySelector(".card")) return;
       renderGrid(grid);
+      applyFinder();
       var wrap = grid.closest("[data-reveal-with-stats]");
       if (wrap) wrap.hidden = false;
     });
   }
 
-  // Filter chips + sort menu above the addon grid
+  // Filter chips + sort menu above the addon grid on the home page
   document.querySelectorAll("[data-toolbar]").forEach(function (bar) {
     var grid = document.getElementById(bar.getAttribute("data-toolbar"));
     var type = grid.getAttribute("data-type");
@@ -238,6 +203,52 @@ const SITE_LINKS = {
       renderGrid(grid);
     });
   });
+
+  // Addons page: search box, Minecraft version and type filters
+  var finder = document.querySelector("[data-finder]");
+  function versionKey(v) { return v.split(".").map(function (n) { return ("0000" + n).slice(-4); }).join("."); }
+  function applyFinder() {
+    if (!finder) return;
+    var words = norm(finder.elements.find.value).split(/\s+/).filter(Boolean);
+    var mc = finder.elements.mc.value;
+    var on = finder.querySelector(".chip.on"), group = on ? on.getAttribute("data-group") : "";
+    var shown = 0;
+    document.querySelectorAll("[data-group-block]").forEach(function (block) {
+      var n = 0;
+      block.querySelectorAll(".card").forEach(function (el) {
+        var slug = el.getAttribute("href").split("/").pop().replace(".html", "");
+        var p = PROJECTS.filter(function (x) { return x.slug === slug; })[0];
+        var hay = norm([p.name, p.group, p.description].join(" "));
+        var ok = (!group || p.group === group) && (!mc || !p.min || versionKey(p.min) <= versionKey(mc)) &&
+          words.every(function (w) { return hay.indexOf(w) >= 0; });
+        el.hidden = !ok;
+        if (ok) n++;
+      });
+      block.hidden = !n;
+      shown += n;
+    });
+    document.querySelector("[data-find-count]").textContent = shown + (shown === 1 ? " addon" : " addons");
+    document.querySelector("[data-find-empty]").hidden = shown > 0;
+  }
+  if (finder) {
+    var pick = function (chip) {
+      finder.querySelectorAll(".chip").forEach(function (c) {
+        c.classList.toggle("on", c === chip);
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      applyFinder();
+    };
+    finder.addEventListener("submit", function (e) { e.preventDefault(); });
+    finder.addEventListener("input", applyFinder);
+    finder.addEventListener("change", applyFinder);
+    finder.addEventListener("click", function (e) { var c = e.target.closest(".chip"); if (c) pick(c); });
+    document.querySelector("[data-find-reset]").addEventListener("click", function () {
+      finder.reset();
+      pick(finder.querySelector(".chip"));
+      finder.elements.find.focus();
+    });
+    applyFinder();                                        // the browser may restore typed text after going back
+  }
 
   // "Show all" button under a shortened grid
   function expand(grid) {
@@ -447,6 +458,9 @@ const SITE_LINKS = {
      search button, the box on the home page, "/" or Ctrl+K.
      ======================================================================= */
   var PAGES = [
+    { name: "All addons", url: "addons/", meta: "Page", description: "Every addon by type, with a filter for your Minecraft version." },
+    { name: "All maps", url: "maps/", meta: "Page", description: "One Chunk, OneBlock and Skyblock survival maps compared." },
+    { name: "All skin packs", url: "skins/", meta: "Page", description: "Horror and fashion skin packs." },
     { name: "Install Guide", url: "install.html", meta: "Guide", description: "How to install .mcaddon, .mcpack and .mcworld files on Android, iOS and Windows." },
     { name: "About CarbodiumMc", url: "about.html", meta: "Page", description: "About the creator, plus YouTube, CurseForge, MCPEDL and Discord links." },
     { name: "FAQ", url: "faq.html", meta: "Help", description: "Achievements, Realms, consoles, updating addons and more." },

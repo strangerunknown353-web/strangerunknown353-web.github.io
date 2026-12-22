@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Health Bar Addon for Minecraft Bedrock – Mob &amp; Player Health Display | CarbodiumMc</title>
-  <meta name="description" content="Health Bar shows a color-coded health readout above every mob and player within 64 blocks in Minecraft Bedrock. Real-time updates, no experimental toggles.">
+  <title>Health Bar – Mob Health Display for Minecraft Bedrock</title>
+  <meta name="description" content="Health Bar shows the health of mobs, bosses and players in Minecraft Bedrock. Chat commands, useful settings, damage numbers and performance tips.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="CarbodiumMc">
   <meta name="theme-color" content="#040b16">
@@ -17,15 +17,15 @@
   <!-- Open Graph / social previews -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CarbodiumMc">
-  <meta property="og:title" content="Health Bar Addon for Minecraft Bedrock – Mob &amp; Player Health Display | CarbodiumMc">
-  <meta property="og:description" content="Health Bar shows a color-coded health readout above every mob and player within 64 blocks in Minecraft Bedrock. Real-time updates, no experimental toggles.">
+  <meta property="og:title" content="Health Bar – Mob Health Display for Minecraft Bedrock">
+  <meta property="og:description" content="Health Bar shows the health of mobs, bosses and players in Minecraft Bedrock. Chat commands, useful settings, damage numbers and performance tips.">
   <meta property="og:url" content="https://strangerunknown353-web.github.io/addons/health-bar.html">
   <meta property="og:image" content="https://strangerunknown353-web.github.io/images/projects/health-bar-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="1200">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Health Bar Addon for Minecraft Bedrock – Mob &amp; Player Health Display | CarbodiumMc">
-  <meta name="twitter:description" content="Health Bar shows a color-coded health readout above every mob and player within 64 blocks in Minecraft Bedrock. Real-time updates, no experimental toggles.">
+  <meta name="twitter:title" content="Health Bar – Mob Health Display for Minecraft Bedrock">
+  <meta name="twitter:description" content="Health Bar shows the health of mobs, bosses and players in Minecraft Bedrock. Chat commands, useful settings, damage numbers and performance tips.">
   <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/projects/health-bar-og.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@
   "name": "Health Bar – Minecraft Bedrock Addon",
   "alternateName": "Health Bar",
   "url": "https://strangerunknown353-web.github.io/addons/health-bar.html",
-  "description": "Health Bar shows a color-coded health readout above every mob and player within 64 blocks in Minecraft Bedrock. Real-time updates, no experimental toggles.",
+  "description": "Health Bar shows the health of mobs, bosses and players in Minecraft Bedrock. Chat commands, useful settings, damage numbers and performance tips.",
   "applicationCategory": "GameApplication",
   "applicationSubCategory": "Minecraft Bedrock addon",
   "operatingSystem": "Android, iOS, Windows",
@@ -61,18 +61,21 @@
     "url": "https://strangerunknown353-web.github.io/"
   },
   "featureList": [
-    "Always visible",
-    "64-block radius",
+    "Works without aiming",
     "Color-coded",
-    "Real-time updates",
-    "Mobs and players"
+    "Boss bars",
+    "Damage numbers",
+    "Filters and limits",
+    "Accessibility options"
   ],
-  "softwareRequirements": "Minecraft Bedrock 26.30",
+  "softwareRequirements": "Minecraft Bedrock 1.26.30+",
   "downloadUrl": [
     "https://www.curseforge.com/minecraft-bedrock/addons/health-bar-veyron",
     "https://mcpedl.com/health-bar-veyron/"
   ],
-  "softwareVersion": "3"
+  "softwareVersion": "3",
+  "dateModified": "2026-11-05",
+  "datePublished": "2026-08-28"
 }
   </script>
   <script type="application/ld+json">
@@ -89,8 +92,8 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Mods & Addons",
-      "item": "https://strangerunknown353-web.github.io/#addons"
+      "name": "Addons",
+      "item": "https://strangerunknown353-web.github.io/addons/"
     },
     {
       "@type": "ListItem",
@@ -108,22 +111,6 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Health Bar free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Health Bar is free to download on CurseForge and MCPEDL."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which Minecraft version does it support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Health Bar needs Minecraft Bedrock 26.30. Check the CurseForge or MCPEDL page for the newest file and its requirements."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Do I need the resource pack?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -132,10 +119,10 @@
     },
     {
       "@type": "Question",
-      "name": "The addon isn't working. What should I check?",
+      "name": "How far away does it work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. This addon doesn't need experimental toggles. Still stuck? Ask on Discord."
+        "text": "Up to 64 blocks. You can shorten the range in the settings."
       }
     }
   ]
@@ -159,9 +146,9 @@
       <nav class="site-nav" id="site-menu" aria-label="Main">
         <ul>
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#addons" aria-current="page">Addons</a></li>
-          <li><a href="../index.html#maps">Maps</a></li>
-          <li><a href="../index.html#skins">Skins</a></li>
+          <li><a href="../addons/" aria-current="page">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
           <li><a href="../index.html#guides">Tutorials</a></li>
           <li><a href="../index.html#development">Development</a></li>
           <li><a href="../about.html">About</a></li>
@@ -172,37 +159,37 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="project">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../index.html#addons">Mods &amp; Addons</a></li>
+        <li><a href="../">Home</a></li>
+        <li><a href="../addons/">Addons</a></li>
         <li aria-current="page">Health Bar</li>
       </ol>
     </nav>
 
-    <section class="project-hero">
+    <section class="project-hero" aria-label="Health Bar">
       <div class="container project-hero-grid">
-        <div class="reveal" style="position:relative">
+        <div style="position:relative">
           
           <div class="media"><img class="blur" src="../images/projects/health-bar-card.webp" alt="" aria-hidden="true"><img class="fg" src="../images/projects/health-bar-cover.webp" width="1254" height="1254" alt="Health Bar – Minecraft Bedrock addon" fetchpriority="high"></div>
         </div>
-        <div class="reveal">
-          <span class="label">Interface addon</span>
+        <div>
+          <span class="label">Combat addon</span>
           <h1>Health Bar</h1>
           <p class="lead">A color-coded health display above every mob and player within 64 blocks.</p>
           <dl class="specs">
             <div><dt>Downloads</dt><dd data-stat="health-bar:downloads">9,310</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="health-bar:rating"><span class="stars" role="img" aria-label="Rated 2.6 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:52%">★★★★★</span></span> <b>2.6</b> / 5</dd></div>
             <div><dt>Version</dt><dd>3</dd></div>
-            <div><dt>Minecraft</dt><dd>Bedrock 26.30</dd></div>
+            <div><dt>Minecraft</dt><dd>Bedrock 1.26.30+</dd></div>
           </dl>
-          <p class="meta-line">Updated <span data-stat="health-bar:updated">Nov 30, 2026</span> · Experiments: not required · Free</p>
+          <p class="meta-line">Updated <span data-stat="health-bar:updated">Nov 30, 2026</span> · Experiments: not needed · File type: .mcaddon · Free</p>
           <div class="downloads" id="download">
             <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/health-bar-veyron" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
             <a class="btn btn-secondary" href="https://mcpedl.com/health-bar-veyron/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
           </div>
-          <p class="note">Liked it? <a href="https://mcpedl.com/health-bar-veyron/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL. New to addons? Read the <a href="../install.html">install guide</a>.</p>
+          <p class="note">Liked it? <a href="https://mcpedl.com/health-bar-veyron/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL.</p>
           <div class="share-row">
             <button type="button" class="share-btn" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
             <a class="share-btn" href="https://wa.me/?text=Health Bar%20%E2%80%93%20https://strangerunknown353-web.github.io/addons/health-bar.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
@@ -213,11 +200,184 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="overview-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="overview-title">About Health Bar</h2></div>
+    <nav class="page-toc container" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usage">How to use it</a></li>
+          <li><a href="#gallery">Pictures</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#help">Known limits and fixes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="#files">Download</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container narrow">
+        <h2 id="overview-title">About Health Bar</h2>
         <p>Health Bar shows a compact, color-coded health readout floating above every living entity and player within 64 blocks of you, with no need to aim your crosshair at them.</p>
         <p>It&#x27;s a pure Script API behavior pack that doesn&#x27;t edit your world. An optional cosmetic resource pack is included.</p>
+        <p class="who">It's for players who want to know how close a mob, a boss or another player is to defeat.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">Features</h2>
+        <ul class="feature-list">
+          <li><strong>Works without aiming</strong><span>Shows health for mobs and players within 64 blocks. An aimed mode is available too.</span></li>
+          <li><strong>Color-coded</strong><span>Colors change as health drops, and you can set your own thresholds.</span></li>
+          <li><strong>Boss bars</strong><span>Bosses get their own bar, with optional phases.</span></li>
+          <li><strong>Damage numbers</strong><span>See hits as numbers, with the damage source if you like.</span></li>
+          <li><strong>Filters and limits</strong><span>Choose which mobs get a bar, and how many show at once.</span></li>
+          <li><strong>Accessibility options</strong><span>Reduced motion, text labels and larger displays.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="container narrow">
+        <h2 id="usage-title">How to use it</h2>
+        <p>Bars appear on their own. Type <code>!hb</code> in chat, or run <code>/healthbar:hb</code>, to open the settings.</p>
+        <table class="data cols-2">
+          <caption>Chat commands</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>!hb on</code>, <code>!hb off</code></th><td>Shows or hides health bars</td></tr>
+            <tr><th scope="row"><code>!hb preview</code></th><td>Shows sample labels in front of you for 10 seconds</td></tr>
+            <tr><th scope="row"><code>!hb reset</code></th><td>Resets your own profile</td></tr>
+            <tr><th scope="row"><code>!hb help</code></th><td>Lists the commands</td></tr>
+          </tbody>
+        </table>
+        <h3>Useful settings</h3>
+        <ul class="plain">
+          <li>Choose which groups get a bar: hostile, passive, neutral, bosses, players, pets and villagers.</li>
+          <li>Turn on damage numbers, or a warning when a dangerous mob is near.</li>
+          <li>Limit how many bars show at once.</li>
+          <li>Reduced Motion turns off flashing and moving effects, and text labels help if colors are hard to tell apart.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Pictures</h2>
+        <div class="gallery one">
+          <figure>
+            <a href="../images/gallery/health-bar-1.webp" aria-label="Open full size: An illustration of a mob without and with a health bar."><img src="../images/gallery/health-bar-1.webp" srcset="../images/gallery/health-bar-1-s.webp 700w, ../images/gallery/health-bar-1.webp 1280w" sizes="(min-width: 700px) 560px, 92vw" width="1280" height="720" loading="lazy" alt="Health Bar: an illustration of a mob without and with a health bar"></a>
+            <figcaption><span class="pic-kind">Artwork</span> An illustration of a mob without and with a health bar.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video" aria-labelledby="video-title">
+      <div class="container narrow">
+        <h2 id="video-title">Video</h2>
+        <div class="video-wrap">
+          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
+          <button type="button" class="yt-facade" data-yt="z4eYjxumtI8" data-title="Health Bar Minecraft Bedrock addon video" aria-label="Play video: Health Bar">
+            <img src="https://i.ytimg.com/vi/z4eYjxumtI8/hqdefault.jpg" width="480" height="360" alt="Health Bar video thumbnail" loading="lazy">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
+          </button>
+          <noscript><a href="https://www.youtube.com/watch?v=z4eYjxumtI8">Watch the Health Bar video on YouTube</a></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="container narrow">
+        <h2 id="install-title">How to install</h2>
+        <ol class="steps">
+          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
+          <li><strong>Open the file</strong> with Minecraft. It imports the behavior pack and the resource pack together.</li>
+          <li><strong>Activate it:</strong> create or edit a world and turn on Health Bar under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
+          <li><strong>Play:</strong> load the world.</li>
+        </ol>
+        <p class="note">Need more detail? Read the <a href="../install.html">install guide for Android, iOS and Windows</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compatibility" aria-labelledby="compatibility-title">
+      <div class="container narrow">
+        <h2 id="compatibility-title">Compatibility</h2>
+        <dl class="facts">
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.26.30</dd></div>
+          <div><dt>Packs</dt><dd>Behavior pack, with an optional resource pack</dd></div>
+          <div><dt>Experiments</dt><dd>Not needed.</dd></div>
+          <div><dt>Script modules</dt><dd><code>@minecraft/server 2.8.0</code> and <code>@minecraft/server-ui 2.1.0</code></dd></div>
+          <div><dt>Multiplayer</dt><dd>Players can have personal profiles. Operators decide whether others may change settings.</dd></div>
+        </dl>
+        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (project page, before known limits): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container narrow">
+        <h2 id="help-title">Known limits and fixes</h2>
+        <h3>Known limits</h3>
+        <ul class="plain">
+          <li>You can't hide the display above your own character. That's a Bedrock limitation.</li>
+        </ul>
+        <h3>Troubleshooting</h3>
+        <div class="faq">
+          <details>
+            <summary>Too many bars at once</summary>
+            <div><p>Lower the visibility range or set a maximum per group.</p></div>
+          </details>
+          <details>
+            <summary>I can't change the settings</summary>
+            <div><p>On some worlds only operators can. Ask the world owner.</p></div>
+          </details>
+          <details>
+            <summary>It slows down near mob farms</summary>
+            <div><p>Limit the number of displays and shorten the tracking range.</p></div>
+          </details>
+          <details>
+            <summary>Nothing happens in the world</summary>
+            <div><p>Check that the behavior pack and the resource pack are active on that world, and that Minecraft is at least the version listed under Compatibility.</p></div>
+          </details>
+        </div>
+        <p class="note">Found something else? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Report it on Discord</a> with your device and Minecraft version.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Do I need the resource pack?</summary>
+            <div><p>No. The behavior pack is required; the resource pack is optional and purely cosmetic.</p></div>
+          </details>
+          <details>
+            <summary>How far away does it work?</summary>
+            <div><p>Up to 64 blocks. You can shorten the range in the settings.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="container narrow">
+        <h2 id="changelog-title">Changelog</h2>
+        <ol class="changelog">
+          <li><h3>Version 3</h3> <time datetime="2026-11-05">Nov 5, 2026</time><p>Boss bars, damage numbers, combat information and personal profiles.</p></li>
+          <li><h3>Version 2</h3> <time datetime="2026-09-04">Sep 4, 2026</time><p>No release notes were published for this file.</p></li>
+          <li><h3>First release</h3> <time datetime="2026-08-28">Aug 28, 2026</time><p>No release notes were published for this file.</p></li>
+        </ol>
+        <p class="note">Dates show when each file was published on MCPEDL.</p>
       </div>
     </section>
 
@@ -229,102 +389,35 @@
       </div>
     </section>
 
-    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="1"></div>
-
-    <section class="section" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="features-title">Features</h2></div>
-        <ul class="feature-list reveal">
-          <li><strong>Always visible</strong><span>Health shows for every tracked entity in range, not just the one you&#x27;re aiming at.</span></li>
-          <li><strong>64-block radius</strong><span>Tracks entities around every online player.</span></li>
-          <li><strong>Color-coded</strong><span>A 5-tier scale from green (76–100%) to red (0–10%).</span></li>
-          <li><strong>Real-time updates</strong><span>Updates the instant an entity takes damage or heals.</span></li>
-          <li><strong>Mobs and players</strong><span>Including size-variant mobs like Slimes and Magma Cubes.</span></li>
+    <section class="section" id="files" aria-labelledby="files-title">
+      <div class="container narrow">
+        <h2 id="files-title">Download Health Bar</h2>
+        <p>The buttons open the project's own page on CurseForge or MCPEDL, where you pick the file. This is the newest file:</p>
+        <ul class="files">
+          <li><code>Health_Bar_V3.mcaddon</code><span>Behavior pack and an optional resource pack (151 KB)</span></li>
         </ul>
+        <div class="downloads">
+            <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/health-bar-veyron" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
+            <a class="btn btn-secondary" href="https://mcpedl.com/health-bar-veyron/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
+        </div>
       </div>
     </section>
 
-    <!-- SCREENSHOTS: to add a gallery, put images in images/projects/ and replace this whole comment with:
-    <section class="section" aria-labelledby="gallery-title">
+    <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <div class="section-head"><h2 id="gallery-title">Screenshots</h2></div>
-        <div class="card-grid">
-          <img src="../images/projects/health-bar-1.webp" width="1280" height="720" loading="lazy" alt="Health Bar screenshot 1">
-          <img src="../images/projects/health-bar-2.webp" width="1280" height="720" loading="lazy" alt="Health Bar screenshot 2">
-          <img src="../images/projects/health-bar-3.webp" width="1280" height="720" loading="lazy" alt="Health Bar screenshot 3">
+        <h2 id="related-title">Related projects</h2>
+        <div class="card-grid" data-project-grid data-slugs="custom-swords,java-craft,ryzen-hud-plus">
+          <a class="card" href="../addons/custom-swords.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/custom-swords-256.webp"><img src="../images/projects/custom-swords-card.webp" width="640" height="360" loading="lazy" alt="Custom Swords, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Custom Swords</h3><p>20 swords with castable powers, each with its own recipe, rarity and effects.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.120+</span><span class="dl">6.4k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> 5.0</span></div><div class="card-foot"><span>Combat, v2.0.0</span><span>Updated Dec 15, 2026</span></div></div></a>
+          <a class="card" href="../addons/java-craft.html"><div class="media"><span class="tag">New</span><picture><source media="(max-width: 639px)" srcset="../images/thumbs/java-craft-256.webp"><img src="../images/projects/java-craft-card.webp" width="640" height="360" loading="lazy" alt="Java Craft, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Java Craft</h3><p>Java Edition gameplay for Bedrock: Java combat, shields, HUD, inventory, mob mechanics, advancements and more.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.0+</span><span class="dl">1.1k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> 5.0</span></div><div class="card-foot"><span>Combat, v1.0.1</span><span>Updated Dec 12, 2026</span></div></div></a>
+          <a class="card" href="../addons/ryzen-hud-plus.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-hud-plus-256.webp"><img src="../images/projects/ryzen-hud-plus-card.webp" width="640" height="360" loading="lazy" alt="Ryzen HUD+, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen HUD+</h3><p>A customizable HUD: coordinates, compass, biome, weather, vitals, durability and active effects.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">2.7k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.7 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:74%">★★★★★</span></span> 3.7</span></div><div class="card-foot"><span>HUD and navigation, v1.1.1</span><span>Updated Nov 30, 2026</span></div></div></a>
         </div>
-      </div>
-    </section>
-    -->
-
-    <section class="section" aria-labelledby="video-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="video-title">Video</h2></div>
-        <div class="video-wrap reveal">
-          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
-          <button type="button" class="yt-facade" data-yt="z4eYjxumtI8" data-title="Health Bar Minecraft Bedrock addon video" aria-label="Play video: Health Bar">
-            <img src="https://i.ytimg.com/vi/z4eYjxumtI8/hqdefault.jpg" width="480" height="360" alt="Health Bar video thumbnail" loading="lazy">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
-          </button>
-          <noscript><a href="https://www.youtube.com/watch?v=z4eYjxumtI8">Watch the Health Bar video on YouTube</a></noscript>
-        </div>
+        <p class="see-all"><a href="./">See all addons</a></p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="install-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="install-title">How to install</h2></div>
-        <ol class="steps reveal">
-          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
-          <li><strong>Open the file</strong> with Minecraft. It imports both packs automatically.</li>
-          <li><strong>Activate:</strong> create or edit a world and turn on Health Bar under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
-          <li><strong>Experiments:</strong> No experimental toggles are needed.</li>
-          <li><strong>Play:</strong> load the world.</li>
-        </ol>
-        <p class="note">Step-by-step help for each device: <a href="../install.html">Android, iOS and Windows install guide</a>.</p>
-      </div>
-    </section>
-
-    <!-- AD SLOT 2 (project page, after install steps): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="2"></div>
-
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="faq-title">FAQ</h2></div>
-        <details>
-          <summary>Is Health Bar free?</summary>
-          <div><p>Yes. Health Bar is free to download on CurseForge and MCPEDL.</p></div>
-        </details>
-        <details>
-          <summary>Which Minecraft version does it support?</summary>
-          <div><p>Health Bar needs Minecraft Bedrock 26.30. Check the CurseForge or MCPEDL page for the newest file and its requirements.</p></div>
-        </details>
-        <details>
-          <summary>Do I need the resource pack?</summary>
-          <div><p>No. The behavior pack is required; the resource pack is optional and purely cosmetic.</p></div>
-        </details>
-        <details>
-          <summary>The addon isn&#x27;t working. What should I check?</summary>
-          <div><p>Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. This addon doesn't need experimental toggles. Still stuck? Ask on <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Discord</a>.</p></div>
-        </details>
-      </div>
-    </section>
-
-
-    <!-- AD SLOT 3 (project page, after FAQ): filled automatically by script.js (see ADS at the top of script.js) -->
+    <!-- AD SLOT 3 (project page, after related projects): filled automatically by script.js (see ADS at the top of script.js) -->
     <div class="ad-slot container" data-ad="3"></div>
 
-
-    <section class="section" aria-labelledby="more-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="more-title">More from CarbodiumMc</h2></div>
-        <!-- Filled automatically from the PROJECTS list in script.js -->
-        <div class="card-grid" data-project-grid data-type="addon" data-exclude="health-bar" data-limit="3">
-          <noscript><p><a href="../index.html#addons">See all projects</a></p></noscript>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -358,9 +451,9 @@
         <div class="footer-col">
           <h2>Browse</h2>
           <ul>
-            <li><a href="../index.html#addons">Addons</a></li>
-            <li><a href="../index.html#maps">Maps</a></li>
-            <li><a href="../index.html#skins">Skin packs</a></li>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../index.html#guides">Tutorials</a></li>
             <li><a href="../index.html#development">Development</a></li>
           </ul>

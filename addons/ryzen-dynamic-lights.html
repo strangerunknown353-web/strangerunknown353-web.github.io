@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ryzen Dynamic Lights – Dynamic Lighting Addon for Minecraft Bedrock | CarbodiumMc</title>
-  <meta name="description" content="Ryzen Dynamic Lights adds dynamic lighting to Minecraft Bedrock: hold a torch or lantern in either hand, or wear one of 5 miner helmets, and light follows you.">
+  <title>Ryzen Dynamic Lights – Minecraft Bedrock Lighting Addon</title>
+  <meta name="description" content="Hold a torch in Minecraft Bedrock and the light follows you. Commands, miner helmet recipes, light levels and how to remove the addon cleanly.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="CarbodiumMc">
   <meta name="theme-color" content="#040b16">
@@ -17,15 +17,15 @@
   <!-- Open Graph / social previews -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CarbodiumMc">
-  <meta property="og:title" content="Ryzen Dynamic Lights – Dynamic Lighting Addon for Minecraft Bedrock | CarbodiumMc">
-  <meta property="og:description" content="Ryzen Dynamic Lights adds dynamic lighting to Minecraft Bedrock: hold a torch or lantern in either hand, or wear one of 5 miner helmets, and light follows you.">
+  <meta property="og:title" content="Ryzen Dynamic Lights – Minecraft Bedrock Lighting Addon">
+  <meta property="og:description" content="Hold a torch in Minecraft Bedrock and the light follows you. Commands, miner helmet recipes, light levels and how to remove the addon cleanly.">
   <meta property="og:url" content="https://strangerunknown353-web.github.io/addons/ryzen-dynamic-lights.html">
   <meta property="og:image" content="https://strangerunknown353-web.github.io/images/projects/ryzen-dynamic-lights-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="1200">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ryzen Dynamic Lights – Dynamic Lighting Addon for Minecraft Bedrock | CarbodiumMc">
-  <meta name="twitter:description" content="Ryzen Dynamic Lights adds dynamic lighting to Minecraft Bedrock: hold a torch or lantern in either hand, or wear one of 5 miner helmets, and light follows you.">
+  <meta name="twitter:title" content="Ryzen Dynamic Lights – Minecraft Bedrock Lighting Addon">
+  <meta name="twitter:description" content="Hold a torch in Minecraft Bedrock and the light follows you. Commands, miner helmet recipes, light levels and how to remove the addon cleanly.">
   <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/projects/ryzen-dynamic-lights-og.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@
   "name": "Ryzen Dynamic Lights – Minecraft Bedrock Addon",
   "alternateName": "Ryzen Dynamic Lights",
   "url": "https://strangerunknown353-web.github.io/addons/ryzen-dynamic-lights.html",
-  "description": "Ryzen Dynamic Lights adds dynamic lighting to Minecraft Bedrock: hold a torch or lantern in either hand, or wear one of 5 miner helmets, and light follows you.",
+  "description": "Hold a torch in Minecraft Bedrock and the light follows you. Commands, miner helmet recipes, light levels and how to remove the addon cleanly.",
   "applicationCategory": "GameApplication",
   "applicationSubCategory": "Minecraft Bedrock addon",
   "operatingSystem": "Android, iOS, Windows",
@@ -61,17 +61,21 @@
     "url": "https://strangerunknown353-web.github.io/"
   },
   "featureList": [
-    "Main-hand lighting",
-    "Offhand lighting",
+    "Light in either hand",
     "5 miner helmets",
-    "Wide light-source support"
+    "Wide light-source support",
+    "Dropped items and fire",
+    "Underwater light",
+    "Prepare for Removal"
   ],
   "softwareRequirements": "Minecraft Bedrock 1.26.30+",
   "downloadUrl": [
     "https://www.curseforge.com/minecraft-bedrock/addons/ryzen-dynamic-lights",
     "https://mcpedl.com/ryzen-dynamic-lights/"
   ],
-  "softwareVersion": "2"
+  "softwareVersion": "2.0.1",
+  "dateModified": "2026-10-25",
+  "datePublished": "2026-08-13"
 }
   </script>
   <script type="application/ld+json">
@@ -88,8 +92,8 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Mods & Addons",
-      "item": "https://strangerunknown353-web.github.io/#addons"
+      "name": "Addons",
+      "item": "https://strangerunknown353-web.github.io/addons/"
     },
     {
       "@type": "ListItem",
@@ -107,22 +111,6 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Ryzen Dynamic Lights free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Ryzen Dynamic Lights is free to download on CurseForge and MCPEDL."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which Minecraft version does it support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ryzen Dynamic Lights needs Minecraft Bedrock 1.26.30+. Check the CurseForge or MCPEDL page for the newest file and its requirements."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Can I keep my hands free?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -131,10 +119,18 @@
     },
     {
       "@type": "Question",
-      "name": "The addon isn't working. What should I check?",
+      "name": "Do I need a shader?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. If the addon needs it, turn on Beta APIs under Experiments. Still stuck? Ask on Discord."
+        "text": "No. The addon places Minecraft's own light blocks around you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is it different from Ryzen Miner Helmets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dynamic Lights works with items in your hand and also has five helmets. Ryzen Miner Helmets only adds helmets, including Leather and Chainmail."
       }
     }
   ]
@@ -158,9 +154,9 @@
       <nav class="site-nav" id="site-menu" aria-label="Main">
         <ul>
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#addons" aria-current="page">Addons</a></li>
-          <li><a href="../index.html#maps">Maps</a></li>
-          <li><a href="../index.html#skins">Skins</a></li>
+          <li><a href="../addons/" aria-current="page">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
           <li><a href="../index.html#guides">Tutorials</a></li>
           <li><a href="../index.html#development">Development</a></li>
           <li><a href="../about.html">About</a></li>
@@ -171,37 +167,37 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="project">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../index.html#addons">Mods &amp; Addons</a></li>
+        <li><a href="../">Home</a></li>
+        <li><a href="../addons/">Addons</a></li>
         <li aria-current="page">Ryzen Dynamic Lights</li>
       </ol>
     </nav>
 
-    <section class="project-hero">
+    <section class="project-hero" aria-label="Ryzen Dynamic Lights">
       <div class="container project-hero-grid">
-        <div class="reveal" style="position:relative">
+        <div style="position:relative">
           
           <div class="media"><img class="blur" src="../images/projects/ryzen-dynamic-lights-card.webp" alt="" aria-hidden="true"><img class="fg" src="../images/projects/ryzen-dynamic-lights-cover.webp" width="1254" height="1254" alt="Ryzen Dynamic Lights – Minecraft Bedrock addon" fetchpriority="high"></div>
         </div>
-        <div class="reveal">
-          <span class="label">Lighting addon</span>
+        <div>
+          <span class="label">Lighting and visuals addon</span>
           <h1>Ryzen Dynamic Lights</h1>
           <p class="lead">Hold a torch, lantern or other light source and the light follows you. Includes 5 miner helmets.</p>
           <dl class="specs">
             <div><dt>Downloads</dt><dd data-stat="ryzen-dynamic-lights:downloads">8,914</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="ryzen-dynamic-lights:rating"><span class="stars" role="img" aria-label="Rated 1.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:20%">★★★★★</span></span> <b>1.0</b> / 5</dd></div>
-            <div><dt>Version</dt><dd>2</dd></div>
+            <div><dt>Version</dt><dd>2.0.1</dd></div>
             <div><dt>Minecraft</dt><dd>Bedrock 1.26.30+</dd></div>
           </dl>
-          <p class="meta-line">Updated <span data-stat="ryzen-dynamic-lights:updated">Nov 30, 2026</span> · Experiments: see install steps · Free</p>
+          <p class="meta-line">Updated <span data-stat="ryzen-dynamic-lights:updated">Nov 30, 2026</span> · File type: .mcaddon · Free</p>
           <div class="downloads" id="download">
             <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/ryzen-dynamic-lights" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
             <a class="btn btn-secondary" href="https://mcpedl.com/ryzen-dynamic-lights/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
           </div>
-          <p class="note">Liked it? <a href="https://mcpedl.com/ryzen-dynamic-lights/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL. New to addons? Read the <a href="../install.html">install guide</a>.</p>
+          <p class="note">Liked it? <a href="https://mcpedl.com/ryzen-dynamic-lights/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL.</p>
           <div class="share-row">
             <button type="button" class="share-btn" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
             <a class="share-btn" href="https://wa.me/?text=Ryzen Dynamic Lights%20%E2%80%93%20https://strangerunknown353-web.github.io/addons/ryzen-dynamic-lights.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
@@ -212,11 +208,201 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="overview-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="overview-title">About Ryzen Dynamic Lights</h2></div>
+    <nav class="page-toc container" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usage">How to use it</a></li>
+          <li><a href="#gallery">Pictures</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#help">Known limits and fixes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="#files">Download</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container narrow">
+        <h2 id="overview-title">About Ryzen Dynamic Lights</h2>
         <p>Ryzen Dynamic Lights brings simulated dynamic lighting to Minecraft Bedrock Edition. Hold a torch, lantern, redstone source or another supported light item and the world around you lights up as you move.</p>
         <p>Explore caves, mine deep underground or travel at night without stopping to place a torch every few blocks.</p>
+        <p class="who">It's for players who explore a lot and want both light and a free hand, with commands and settings to fine-tune it.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">Features</h2>
+        <ul class="feature-list">
+          <li><strong>Light in either hand</strong><span>Hold a light source in your main hand or left hand. When both hold one, the brighter source wins.</span></li>
+          <li><strong>5 miner helmets</strong><span>Copper, Iron, Gold, Diamond and Netherite helmets keep both hands free, with light levels from 8 to 15.</span></li>
+          <li><strong>Wide light-source support</strong><span>Torches, lanterns, end rods, sea lanterns, glowstone, froglights, campfires, glow berries, jack o&#x27;lanterns and redstone sources.</span></li>
+          <li><strong>Dropped items and fire</strong><span>Light sources lying on the ground glow, and so do burning mobs and players. Both can be turned off.</span></li>
+          <li><strong>Underwater light</strong><span>Works in still water, and puts the water back when you move on.</span></li>
+          <li><strong>Prepare for Removal</strong><span>Clears the addon&#x27;s lights before you take it out of a world.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="container narrow">
+        <h2 id="usage-title">How to use it</h2>
+        <p>Hold a torch, lantern or other light source and it lights your way. Craft the Settings item to open the menu.</p>
+        <table class="data cols-2">
+          <caption>Commands</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>/ryzen:lefthand</code></th><td>Moves a torch or other light to your left hand. Run it again to put it away.</td></tr>
+            <tr><th scope="row"><code>/ryzen:mylight</code></th><td>Turns your own light off or on without affecting anyone else</td></tr>
+          </tbody>
+        </table>
+        <table class="data cols-3">
+          <caption>Miner Helmets</caption>
+          <thead><tr><th scope="col">Helmet</th><th scope="col">Recipe</th><th scope="col">Light level</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Copper</th><td>Helmet shape in copper ingots, with a torch in the center</td><td>8</td></tr>
+            <tr><th scope="row">Iron</th><td>Iron helmet and torch</td><td>10</td></tr>
+            <tr><th scope="row">Gold</th><td>Golden helmet and torch</td><td>12</td></tr>
+            <tr><th scope="row">Diamond</th><td>Diamond helmet and torch</td><td>14</td></tr>
+            <tr><th scope="row">Netherite</th><td>Netherite helmet and torch</td><td>15, the highest in Minecraft</td></tr>
+          </tbody>
+        </table>
+        <p>Settings item: one lantern in the middle with four redstone around it.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Pictures</h2>
+        <div class="gallery">
+          <figure>
+            <a href="../images/gallery/ryzen-dynamic-lights-1.webp" aria-label="Open full size: Helmet recipes: any vanilla helmet of that tier plus a torch."><img src="../images/gallery/ryzen-dynamic-lights-1.webp" srcset="../images/gallery/ryzen-dynamic-lights-1-s.webp 700w, ../images/gallery/ryzen-dynamic-lights-1.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="875" loading="lazy" alt="Ryzen Dynamic Lights: helmet recipes: any vanilla helmet of that tier plus a torch"></a>
+            <figcaption><span class="pic-kind">Artwork</span> Helmet recipes: any vanilla helmet of that tier plus a torch.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/gallery/ryzen-dynamic-lights-2.webp" aria-label="Open full size: Recipes for the Copper Miner Helmet and the Settings item."><img src="../images/gallery/ryzen-dynamic-lights-2.webp" srcset="../images/gallery/ryzen-dynamic-lights-2-s.webp 700w, ../images/gallery/ryzen-dynamic-lights-2.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="919" loading="lazy" alt="Ryzen Dynamic Lights: recipes for the Copper Miner Helmet and the Settings item"></a>
+            <figcaption><span class="pic-kind">Artwork</span> Recipes for the Copper Miner Helmet and the Settings item.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/gallery/ryzen-dynamic-lights-3.webp" aria-label="Open full size: Supported light sources and their light levels."><img src="../images/gallery/ryzen-dynamic-lights-3.webp" srcset="../images/gallery/ryzen-dynamic-lights-3-s.webp 700w, ../images/gallery/ryzen-dynamic-lights-3.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="788" loading="lazy" alt="Ryzen Dynamic Lights: supported light sources and their light levels"></a>
+            <figcaption><span class="pic-kind">Artwork</span> Supported light sources and their light levels.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video" aria-labelledby="video-title">
+      <div class="container narrow">
+        <h2 id="video-title">Video</h2>
+        <div class="video-wrap">
+          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
+          <button type="button" class="yt-facade" data-yt="tyrB3DHK3P4" data-title="Ryzen Dynamic Lights Minecraft Bedrock addon video" aria-label="Play video: Ryzen Dynamic Lights">
+            <img src="https://i.ytimg.com/vi/tyrB3DHK3P4/hqdefault.jpg" width="480" height="360" alt="Ryzen Dynamic Lights video thumbnail" loading="lazy">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
+          </button>
+          <noscript><a href="https://www.youtube.com/watch?v=tyrB3DHK3P4">Watch the Ryzen Dynamic Lights video on YouTube</a></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="container narrow">
+        <h2 id="install-title">How to install</h2>
+        <ol class="steps">
+          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
+          <li><strong>Open the file</strong> with Minecraft. It imports the behavior pack and the resource pack together.</li>
+          <li><strong>Activate it:</strong> create or edit a world and turn on Ryzen Dynamic Lights under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
+          <li><strong>Play:</strong> load the world.</li>
+        </ol>
+        <p class="note">Need more detail? Read the <a href="../install.html">install guide for Android, iOS and Windows</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compatibility" aria-labelledby="compatibility-title">
+      <div class="container narrow">
+        <h2 id="compatibility-title">Compatibility</h2>
+        <dl class="facts">
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.26.30</dd></div>
+          <div><dt>Packs</dt><dd>Behavior pack and resource pack</dd></div>
+          <div><dt>Experiments</dt><dd>The file only asks for stable script modules, so Beta APIs shouldn't be needed.</dd></div>
+          <div><dt>Script modules</dt><dd><code>@minecraft/server 2.8.0</code> and <code>@minecraft/server-ui 2.0.0</code></dd></div>
+          <div><dt>Multiplayer</dt><dd>Each player's light is tracked separately.</dd></div>
+        </dl>
+        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (project page, before known limits): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container narrow">
+        <h2 id="help-title">Known limits and fixes</h2>
+        <h3>Known limits</h3>
+        <ul class="plain">
+          <li>The light is simulated with light blocks, because Bedrock has no built-in dynamic lighting for addons.</li>
+          <li>Flowing water is never lit. Still water is, and is put back when you move on.</li>
+          <li>Renamed items can't be moved to the left hand by the command.</li>
+          <li>It may clash with addons that change light sources, helmets or light blocks.</li>
+        </ul>
+        <h3>Troubleshooting</h3>
+        <div class="faq">
+          <details>
+            <summary>Switching items feels slow, or the server is busy</summary>
+            <div><p>Change Update Rate under Gameplay Settings. Performance is meant for older devices and busy servers.</p></div>
+          </details>
+          <details>
+            <summary>Light blocks stay behind</summary>
+            <div><p>Update to version 2, which fixed lights left behind while walking. Before you remove the addon, use Prepare for Removal in the menu.</p></div>
+          </details>
+          <details>
+            <summary>Strange behavior after an update</summary>
+            <div><p>Use the behavior pack and resource pack from the same release.</p></div>
+          </details>
+          <details>
+            <summary>Nothing happens in the world</summary>
+            <div><p>Check that the behavior pack and the resource pack are active on that world, and that Minecraft is at least the version listed under Compatibility.</p></div>
+          </details>
+        </div>
+        <p class="note">Found something else? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Report it on Discord</a> with your device and Minecraft version.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Can I keep my hands free?</summary>
+            <div><p>Yes. Wear one of the five Miner Helmets and its headlamp provides the light while you use tools, weapons or blocks.</p></div>
+          </details>
+          <details>
+            <summary>Do I need a shader?</summary>
+            <div><p>No. The addon places Minecraft's own light blocks around you.</p></div>
+          </details>
+          <details>
+            <summary>How is it different from Ryzen Miner Helmets?</summary>
+            <div><p>Dynamic Lights works with items in your hand and also has five helmets. Ryzen Miner Helmets only adds helmets, including Leather and Chainmail.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="container narrow">
+        <h2 id="changelog-title">Changelog</h2>
+        <ol class="changelog">
+          <li><h3>Version 2.0.1</h3> <time datetime="2026-10-25">Oct 25, 2026</time><p>Fixed the left-hand command and added new helmet textures. Version 2 added left-hand torches, glowing dropped items, burning mobs, underwater light and a personal on/off switch, and fixed ghost lights.</p></li>
+          <li><h3>First release</h3> <time datetime="2026-08-13">Aug 13, 2026</time><p>No release notes were published for this file.</p></li>
+        </ol>
+        <p class="note">Dates show when each file was published on MCPEDL.</p>
       </div>
     </section>
 
@@ -228,101 +414,35 @@
       </div>
     </section>
 
-    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="1"></div>
-
-    <section class="section" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="features-title">Features</h2></div>
-        <ul class="feature-list reveal">
-          <li><strong>Main-hand lighting</strong><span>The light updates as you walk, run, jump, change dimensions or switch items.</span></li>
-          <li><strong>Offhand lighting</strong><span>Light sources work in the offhand too. When both hands hold one, the brighter source wins.</span></li>
-          <li><strong>5 miner helmets</strong><span>Copper, Iron, Gold, Diamond and Netherite helmets for hands-free light, visibly worn by the player.</span></li>
-          <li><strong>Wide light-source support</strong><span>Torches, lanterns, end rods, sea lanterns, glowstone, froglights, campfires, glow berries, jack o&#x27;lanterns and redstone sources.</span></li>
+    <section class="section" id="files" aria-labelledby="files-title">
+      <div class="container narrow">
+        <h2 id="files-title">Download Ryzen Dynamic Lights</h2>
+        <p>The buttons open the project's own page on CurseForge or MCPEDL, where you pick the file. This is the newest file:</p>
+        <ul class="files">
+          <li><code>Ryzen_Dynamic_Lights_v2.mcaddon</code><span>Behavior pack and resource pack (71 KB)</span></li>
         </ul>
+        <div class="downloads">
+            <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/ryzen-dynamic-lights" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
+            <a class="btn btn-secondary" href="https://mcpedl.com/ryzen-dynamic-lights/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
+        </div>
       </div>
     </section>
 
-    <!-- SCREENSHOTS: to add a gallery, put images in images/projects/ and replace this whole comment with:
-    <section class="section" aria-labelledby="gallery-title">
+    <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <div class="section-head"><h2 id="gallery-title">Screenshots</h2></div>
-        <div class="card-grid">
-          <img src="../images/projects/ryzen-dynamic-lights-1.webp" width="1280" height="720" loading="lazy" alt="Ryzen Dynamic Lights screenshot 1">
-          <img src="../images/projects/ryzen-dynamic-lights-2.webp" width="1280" height="720" loading="lazy" alt="Ryzen Dynamic Lights screenshot 2">
-          <img src="../images/projects/ryzen-dynamic-lights-3.webp" width="1280" height="720" loading="lazy" alt="Ryzen Dynamic Lights screenshot 3">
+        <h2 id="related-title">Related projects</h2>
+        <div class="card-grid" data-project-grid data-slugs="ryzen-miner-helmets,ryzen-glowing-ores,smart-miner">
+          <a class="card" href="../addons/ryzen-miner-helmets.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-miner-helmets-256.webp"><img src="../images/projects/ryzen-miner-helmets-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Miner Helmets, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Miner Helmets</h3><p>Six miner helmets, Leather to Netherite, that work like vanilla armor and light your way.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.0+</span><span class="dl">1.7k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 4.5 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:90%">★★★★★</span></span> 4.5</span></div><div class="card-foot"><span>Lighting and visuals, v1.0.0</span><span>Updated Nov 30, 2026</span></div></div></a>
+          <a class="card" href="../addons/ryzen-glowing-ores.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-glowing-ores-256.webp"><img src="../images/projects/ryzen-glowing-ores-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Glowing Ores, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Glowing Ores</h3><p>Every exposed ore emits real light, so you can spot veins across a cave. 19 ore types supported.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.100+</span><span class="dl">22.8k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 4.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:80%">★★★★★</span></span> 4.0</span></div><div class="card-foot"><span>Lighting and visuals, v4.1</span><span>Updated Nov 30, 2026</span></div></div></a>
+          <a class="card" href="../addons/smart-miner.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-miner-256.webp"><img src="../images/projects/smart-miner-card.webp" width="640" height="360" loading="lazy" alt="Smart Miner, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Miner</h3><p>A complete mining overhaul: multi-block tools, ore scanner, machines, drones, new ores and progression.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.60+</span><span class="dl">714 downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> 5.0</span></div><div class="card-foot"><span>Mining and gathering, v1.4.0</span><span>Updated Nov 15, 2026</span></div></div></a>
         </div>
-      </div>
-    </section>
-    -->
-
-    <section class="section" aria-labelledby="video-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="video-title">Video</h2></div>
-        <div class="video-wrap reveal">
-          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
-          <button type="button" class="yt-facade" data-yt="tyrB3DHK3P4" data-title="Ryzen Dynamic Lights Minecraft Bedrock addon video" aria-label="Play video: Ryzen Dynamic Lights">
-            <img src="https://i.ytimg.com/vi/tyrB3DHK3P4/hqdefault.jpg" width="480" height="360" alt="Ryzen Dynamic Lights video thumbnail" loading="lazy">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
-          </button>
-          <noscript><a href="https://www.youtube.com/watch?v=tyrB3DHK3P4">Watch the Ryzen Dynamic Lights video on YouTube</a></noscript>
-        </div>
+        <p class="see-all"><a href="./">See all addons</a></p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="install-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="install-title">How to install</h2></div>
-        <ol class="steps reveal">
-          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
-          <li><strong>Open the file</strong> with Minecraft. It imports both packs automatically.</li>
-          <li><strong>Activate:</strong> create or edit a world and turn on Ryzen Dynamic Lights under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
-          <li><strong>Experiments:</strong> if Minecraft asks for it, turn on <em>Beta APIs</em> under <em>Experiments</em> in the world settings.</li>
-          <li><strong>Play:</strong> load the world.</li>
-        </ol>
-        <p class="note">Step-by-step help for each device: <a href="../install.html">Android, iOS and Windows install guide</a>.</p>
-      </div>
-    </section>
-
-    <!-- AD SLOT 2 (project page, after install steps): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="2"></div>
-
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="faq-title">FAQ</h2></div>
-        <details>
-          <summary>Is Ryzen Dynamic Lights free?</summary>
-          <div><p>Yes. Ryzen Dynamic Lights is free to download on CurseForge and MCPEDL.</p></div>
-        </details>
-        <details>
-          <summary>Which Minecraft version does it support?</summary>
-          <div><p>Ryzen Dynamic Lights needs Minecraft Bedrock 1.26.30+. Check the CurseForge or MCPEDL page for the newest file and its requirements.</p></div>
-        </details>
-        <details>
-          <summary>Can I keep my hands free?</summary>
-          <div><p>Yes. Wear one of the five Miner Helmets and its headlamp provides the light while you use tools, weapons or blocks.</p></div>
-        </details>
-        <details>
-          <summary>The addon isn&#x27;t working. What should I check?</summary>
-          <div><p>Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. If the addon needs it, turn on <em>Beta APIs</em> under <em>Experiments</em>. Still stuck? Ask on <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Discord</a>.</p></div>
-        </details>
-      </div>
-    </section>
-
-
-    <!-- AD SLOT 3 (project page, after FAQ): filled automatically by script.js (see ADS at the top of script.js) -->
+    <!-- AD SLOT 3 (project page, after related projects): filled automatically by script.js (see ADS at the top of script.js) -->
     <div class="ad-slot container" data-ad="3"></div>
 
-
-    <section class="section" aria-labelledby="more-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="more-title">More from CarbodiumMc</h2></div>
-        <!-- Filled automatically from the PROJECTS list in script.js -->
-        <div class="card-grid" data-project-grid data-type="addon" data-exclude="ryzen-dynamic-lights" data-limit="3">
-          <noscript><p><a href="../index.html#addons">See all projects</a></p></noscript>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -356,9 +476,9 @@
         <div class="footer-col">
           <h2>Browse</h2>
           <ul>
-            <li><a href="../index.html#addons">Addons</a></li>
-            <li><a href="../index.html#maps">Maps</a></li>
-            <li><a href="../index.html#skins">Skin packs</a></li>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../index.html#guides">Tutorials</a></li>
             <li><a href="../index.html#development">Development</a></li>
           </ul>

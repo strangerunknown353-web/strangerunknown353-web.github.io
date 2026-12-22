@@ -5,7 +5,7 @@ Builds every page of the CarbodiumMc website from projects.py.
     pip install pillow
     python tools/site/build.py
 
-Edit content in projects.py, page layouts here, and browser code in
+Edit content in projects.py and docs.py, page layouts here, and browser code in
 script_template.js. The HTML files, script.js, sitemap.xml and images/thumbs/
 are generated: changes made to them by hand are lost on the next build.
 style.css is a normal file and is edited directly.
@@ -14,11 +14,16 @@ import json, os, sys, html, re
 sys.path.insert(0, os.path.dirname(__file__))
 from projects import (ABS, BASE, LINKS, UPDATED, PROJECTS, THUMB_CROPS, FEATURED,
                       GUIDES, DEV_NOTES, DEV_LINKS)
+from docs import DOCS, GROUPS, GROUP_OF, CATALOG, BOTH_PACKS
 from PIL import Image
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 E = html.escape
-TYPES = {"addon": ("addons", "Mods & Addons", "addon"), "map": ("maps", "Maps", "map"), "skin": ("skins", "Skins", "skin pack")}
+for _p in PROJECTS:
+    _p["group"] = GROUP_OF[_p["slug"]]
+    if _p["type"] == "addon":
+        _p["category"] = _p["group"]
+TYPES = {"addon": ("addons", "Addons", "addon"), "map": ("maps", "Maps", "map"), "skin": ("skins", "Skins", "skin pack")}
 
 I = {
  "yt": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
@@ -113,8 +118,8 @@ def head(title, desc, path, root, jsonld, og_type="website", noindex=False, abs_
 {ld}</head>
 '''
 
-NAV = [("index.html", "Home", "home"), ("index.html#addons", "Addons", "addon"), ("index.html#maps", "Maps", "map"),
-       ("index.html#skins", "Skins", "skin"), ("index.html#guides", "Tutorials", "guides"),
+NAV = [("index.html", "Home", "home"), ("addons/", "Addons", "addon"), ("maps/", "Maps", "map"),
+       ("skins/", "Skins", "skin"), ("index.html#guides", "Tutorials", "guides"),
        ("index.html#development", "Development", "dev"), ("about.html", "About", "about"), ("contact.html", "Contact", "contact")]
 
 def navbar(root, active, abs_root=False):
@@ -177,9 +182,9 @@ def footer(root, abs_root=False):
         <div class="footer-col">
           <h2>Browse</h2>
           <ul>
-            <li><a href="{r}index.html#addons">Addons</a></li>
-            <li><a href="{r}index.html#maps">Maps</a></li>
-            <li><a href="{r}index.html#skins">Skin packs</a></li>
+            <li><a href="{r}addons/">Addons</a></li>
+            <li><a href="{r}maps/">Maps</a></li>
+            <li><a href="{r}skins/">Skin packs</a></li>
             <li><a href="{r}index.html#guides">Tutorials</a></li>
             <li><a href="{r}index.html#development">Development</a></li>
           </ul>
@@ -257,7 +262,7 @@ def card(p, root=""):
     st = ST.get(p["slug"], {}); img = f'{root}images/projects/{p["slug"]}-card.webp'
     kind = {"addon": "addon", "map": "map", "skin": "skin"}[p["type"]]
     short = lambda n: str(n) if n < 1000 else f"{n / 1000:.1f}".replace(".0", "") + "k"
-    facts = []
+    facts = [f'<span class="mcv">Minecraft {E(p["mc"])}</span>'] if p["mc"] != "Bedrock" else []
     if st.get("downloads") is not None: facts.append(f'<span class="dl">{short(st["downloads"])} downloads</span>')
     if st.get("rating") is not None: facts.append(f'<span class="rt">{stars_html(st["rating"])} {st["rating"]:.1f}</span>')
     ver = "v" + p["version"] if p["version"][0].isdigit() and "skin" not in p["version"] else p["version"]
@@ -324,9 +329,9 @@ def feature(p, big):
           </article>'''
 featured_html = "\n".join(feature(BY[s], i == 0) for i, s in enumerate(FEATURED))
 
-CATS = [("#addons", "addon", "Addons", f'{count["addon"]} for building, mining, storage and combat'),
-        ("#maps", "map", "Maps", f'{count["map"]} survival worlds to download'),
-        ("#skins", "skin", "Skin packs", f'{count["skin"]} packs with 100 skins each'),
+CATS = [("addons/", "addon", "Addons", f'{count["addon"]} for building, mining, storage and combat'),
+        ("maps/", "map", "Maps", f'{count["map"]} survival worlds to download'),
+        ("skins/", "skin", "Skin packs", f'{count["skin"]} packs with 100 skins each'),
         ("#guides", "book", "Tutorials", "Installing, updating and fixing addons"),
         ("#development", "code", "Development", "Notes and references for addon makers")]
 cats_html = "\n".join(f'''          <li><a href="{h}">{I[ic]}<b>{n}</b><span>{d}</span></a></li>''' for h, ic, n, d in CATS)
@@ -351,8 +356,8 @@ home = head("Minecraft Bedrock Addons, Maps & Skin Packs | CarbodiumMc",
           <h1>CarbodiumMc makes addons, maps and skins for Minecraft Bedrock</h1>
           <p class="hero-text">Download them free, see what each one needs to run, and get help installing it on Android, iPhone, iPad or Windows.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="#addons">Browse addons</a>
-            <a class="btn btn-secondary" href="#maps">Browse maps</a>
+            <a class="btn btn-primary" href="addons/">Browse addons</a>
+            <a class="btn btn-secondary" href="maps/">Browse maps</a>
             <a class="btn btn-secondary" href="#guides">Read tutorials</a>
           </div>
           <form class="hero-search" role="search" action="index.html" data-search-form>
@@ -412,6 +417,7 @@ home = head("Minecraft Bedrock Addons, Maps & Skin Packs | CarbodiumMc",
     <section class="section" id="addons" aria-labelledby="addons-title">
       <div class="container">
         <h2 id="addons-title">Minecraft addons</h2>
+        <p class="sub">Looking for something specific? <a href="addons/">Browse addons by type</a> and filter them by your Minecraft version.</p>
         <div class="toolbar" data-toolbar="grid-addon">
           <div class="chips" role="group" aria-label="Filter addons by category"></div>
           <label class="sort">Sort by
@@ -514,43 +520,134 @@ home = head("Minecraft Bedrock Addons, Maps & Skin Packs | CarbodiumMc",
 write("index.html", home.replace('href="index.html#', 'href="#'))
 
 # ================================================================ PROJECT PAGES
-def install_steps(p):
-    n = E(p["name"])
+# Each section below is one function that returns "" when docs.py has nothing for it.
+def sec(id, title, body, wide=False, cls=""):
+    return f'''
+    <section class="section{cls}" id="{id}" aria-labelledby="{id}-title">
+      <div class="container{"" if wide else " narrow"}">
+        <h2 id="{id}-title">{title}</h2>
+{body}
+      </div>
+    </section>
+'''
+
+def li(items, cls="", tag="ul"):
+    c = f' class="{cls}"' if cls else ""
+    return f"        <{tag}{c}>\n" + "\n".join(f"          <li>{x}</li>" for x in items) + f"\n        </{tag}>"
+
+def table(caption, cols, rows, show_caption=True):
+    th = "".join(f'<th scope="col">{c}</th>' for c in cols)
+    tr = "\n".join("            <tr>" + f'<th scope="row">{r[0]}</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in rows)
+    cap = f'<caption{"" if show_caption else " class=" + chr(34) + "vh" + chr(34)}>{caption}</caption>'
+    return f'''        <table class="data cols-{len(cols)}">
+          {cap}
+          <thead><tr>{th}</tr></thead>
+          <tbody>
+{tr}
+          </tbody>
+        </table>'''
+
+def usage_block(b):
+    kind = b[0]
+    if kind == "p":
+        return f"        <p>{b[1]}</p>"
+    if kind == "table":
+        return table(b[1], b[2], b[3])
+    return f"        <h3>{b[1]}</h3>\n" + li(b[2], "plain-steps" if kind == "ol" else "plain", kind)
+
+def details(items):
+    return '        <div class="faq">\n' + "\n".join(f'''          <details>
+            <summary>{q}</summary>
+            <div><p>{a}</p></div>
+          </details>''' for q, a in items) + "\n        </div>"
+
+def gallery(p, images):
+    out = []
+    for key, kind, cap in images:
+        rel = f"images/gallery/{key}.webp"
+        w, h = img_size(rel)
+        sw, _ = img_size(f"images/gallery/{key}-s.webp")
+        label = "Screenshot" if kind == "shot" else "Artwork"
+        out.append(f'''          <figure>
+            <a href="../{rel}" aria-label="Open full size: {E(cap)}"><img src="../{rel}" srcset="../images/gallery/{key}-s.webp {sw}w, ../{rel} {w}w" sizes="(min-width: 700px) 560px, 92vw" width="{w}" height="{h}" loading="lazy" alt="{E(p["name"])}: {E(cap[0].lower() + cap[1:].rstrip("."))}"></a>
+            <figcaption><span class="pic-kind">{label}</span> {E(cap)}</figcaption>
+          </figure>''')
+    return f'        <div class="gallery{" one" if len(out) == 1 else ""}">\n' + "\n".join(out) + "\n        </div>"
+
+FILETYPE = {"addon": ".mcaddon", "map": ".mcworld", "skin": ".mcpack"}
+
+def install_steps(p, d):
+    n = E(p["name"]); ft = FILETYPE[p["type"]]
+    get = ("Download", f"the <code>{ft}</code> file from CurseForge or MCPEDL.")
     if p["type"] == "map":
-        return [("Download", "the <code>.mcworld</code> file from CurseForge or MCPEDL."),
-                ("Open the file", "and choose Minecraft when prompted. Wait for the import to finish."),
-                ("Play", f"find {n} in your worlds list and start the adventure.")]
+        return [get, ("Open the file", "and choose Minecraft when prompted. Wait for the import to finish."),
+                ("Play:", f"find {n} in your worlds list and open it.")]
     if p["type"] == "skin":
-        return [("Download", "the <code>.mcpack</code> file from CurseForge or MCPEDL."),
-                ("Open the file", "with Minecraft and wait for the import to complete."),
-                ("Open the Dressing Room,", f"go to Classic Skins and select {n}."),
-                ("Choose a skin", "and you're done.")]
-    exp = ("No experimental toggles are needed." if p["noexp"]
-           else "if Minecraft asks for it, turn on <em>Beta APIs</em> under <em>Experiments</em> in the world settings.")
-    return [("Download", "the <code>.mcaddon</code> file from CurseForge or MCPEDL."),
-            ("Open the file", "with Minecraft. It imports both packs automatically."),
-            ("Activate:", f"create or edit a world and turn on {n} under <em>Behavior Packs</em> and <em>Resource Packs</em>."),
-            ("Experiments:", exp),
-            ("Play:", "load the world.")]
+        return [get, ("Open the file", "with Minecraft and wait for the import to finish."),
+                ("Open the Dressing Room,", f"go to Classic Skins and select {n}."), ("Choose a skin", "and you're done.")]
+    if d.get("packs"):
+        imp, act = "with Minecraft and wait for the import to finish.", f"create or edit a world and turn on {n} under <em>Behavior Packs</em>."
+    else:
+        imp, act = "with Minecraft. It imports the behavior pack and the resource pack together.", f"create or edit a world and turn on {n} under <em>Behavior Packs</em> and <em>Resource Packs</em>."
+    return [get, ("Open the file", imp), ("Activate it:", act), ("Play:", "load the world.")]
+
+def compat(p, d):
+    rows = []
+    if d.get("min"):
+        rows.append(("Minimum version", f'Minecraft Bedrock {d["min"]}' + (f'. {d["mc_note"]}' if d.get("mc_note") else "")))
+    else:
+        rows.append(("Edition", "Minecraft Bedrock Edition. The file doesn't state a minimum version."))
+    if p["type"] == "addon":
+        rows.append(("Packs", d.get("packs", "Behavior pack and resource pack") if p["slug"] != "health-bar" else "Behavior pack, with an optional resource pack"))
+    if d.get("api"):
+        note = ("Not needed." if p["noexp"] else "The file only asks for stable script modules, so Beta APIs shouldn't be needed.")
+        if p["slug"] == "java-craft":
+            note += " One optional feature, skeleton strafing, needs experimental features."
+        rows += [("Experiments", note), ("Script modules", f'<code>{d["api"].replace(", ", "</code> and <code>")}</code>')]
+    if d.get("multi"):
+        rows.append(("Multiplayer", d["multi"]))
+    body = '        <dl class="facts">\n' + "\n".join(f"          <div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + "\n        </dl>"
+    if d.get("min"):
+        body += '\n        <p class="note">The minimum version comes from the newest file itself. It isn\'t a list of tested devices, and versions below it aren\'t supported by that file.</p>'
+    return body
+
+def changelog(d):
+    out = []
+    for date, ver, text in d["history"]:
+        name = ("Version " + ver) if ver[0].isdigit() else ver
+        out.append(f'          <li><h3>{E(name)}</h3> <time datetime="{date}">{fmt_date(date)}</time><p>{E(text) or "No release notes were published for this file."}</p></li>')
+    return ('        <ol class="changelog">\n' + "\n".join(out) + "\n        </ol>\n"
+            '        <p class="note">Dates show when each file was published on MCPEDL.</p>')
+
+def video_html(p, kind):
+    return f'''        <div class="video-wrap">
+          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
+          <button type="button" class="yt-facade" data-yt="{p["video"]}" data-title="{E(p["name"])} Minecraft Bedrock {kind} video" aria-label="Play video: {E(p["name"])}">
+            <img src="https://i.ytimg.com/vi/{p["video"]}/hqdefault.jpg" width="480" height="360" alt="{E(p["name"])} video thumbnail" loading="lazy">
+            <span class="yt-play" aria-hidden="true">{I["yt"]}</span>
+          </button>
+          <noscript><a href="https://www.youtube.com/watch?v={p["video"]}">Watch the {E(p["name"])} video on YouTube</a></noscript>
+        </div>'''
+
+def dl_buttons(p):
+    return f'''<a class="btn btn-primary" href="{p["cf"]}" target="_blank" rel="noopener">{I["dl"]} Download on CurseForge</a>
+            <a class="btn btn-secondary" href="{p["pe"]}" target="_blank" rel="noopener">{I["dl"]} Download on MCPEDL</a>'''
+
+USAGE_TITLE = {"addon": "How to use it", "map": "How it plays", "skin": "What's inside"}
 
 for p in PROJECTS:
-    s, t = p["slug"], p["type"]
+    s, t, d = p["slug"], p["type"], DOCS[p["slug"]]
     st = ST.get(s, {})
     folder, label, kind = TYPES[t]
-    root = "../"
     path = page_of(p)
     cover = f"images/projects/{s}-cover.webp"
     cw, ch = img_size(cover)
-    filetype = {"addon": ".mcaddon", "map": ".mcworld", "skin": ".mcpack"}[t]
-    faqs = [(f'Is {p["name"]} free?', f'Yes. {p["name"]} is free to download on CurseForge and MCPEDL.'),
-            ('Which Minecraft version does it support?', (f'{p["name"]} needs Minecraft {mc_label(p)}.' if p["mc"] != "Bedrock" else f'{p["name"]} is made for Minecraft Bedrock Edition.') + ' Check the CurseForge or MCPEDL page for the newest file and its requirements.')]
-    faqs += p["faq"]
-    if t == "addon":
-        faqs.append(("The addon isn't working. What should I check?",
-                     "Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. " +
-                     ("This addon doesn't need experimental toggles." if p["noexp"] else "If the addon needs it, turn on <em>Beta APIs</em> under <em>Experiments</em>.") +
-                     f' Still stuck? Ask on <a href="{LINKS["discord"]}" target="_blank" rel="noopener">Discord</a>.'))
     strip = lambda x: re.sub("<[^>]+>", "", x)
+    fixes = list(d.get("fixes", []))
+    if t == "addon":
+        packs = "the behavior pack is active" if d.get("packs") else "the behavior pack and the resource pack are active"
+        fixes.append((BOTH_PACKS[0], BOTH_PACKS[1].replace("{packs}", packs)))
+
     sw = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": f'{p["name"]} – Minecraft Bedrock {kind.title()}',
           "alternateName": p["name"], "url": BASE + path, "description": p["meta"],
           "applicationCategory": "GameApplication", "applicationSubCategory": f"Minecraft Bedrock {kind}",
@@ -561,98 +658,84 @@ for p in PROJECTS:
           "downloadUrl": [p["cf"], p["pe"]]}
     if re.fullmatch(r"\d+(\.\d+)*", p["version"]):
         sw["softwareVersion"] = p["version"]
+    sw["dateModified"] = d["history"][0][0]; sw["datePublished"] = d["history"][-1][0]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
-              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faqs]}
-    ld = [sw, crumbs_ld([("Home", ""), (label, f"#{folder}"), (p["name"], path)]), faq_ld]
+              "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in p["faq"]]}
+    ld = [sw, crumbs_ld([("Home", ""), (label, folder + "/"), (p["name"], path)]), faq_ld]
 
-    tag = f'<span class="tag">{p["badge"]}</span>' if p["badge"] else ""
     feats = "\n".join(f'          <li><strong>{E(a)}</strong><span>{E(b)}</span></li>' for a, b in p["features"])
-    faq_html = "\n".join(f'''        <details>
-          <summary>{E(q)}</summary>
-          <div><p>{a}</p></div>
-        </details>''' for q, a in faqs)
-    desc_html = "\n".join(f"        <p>{E(x)}</p>" for x in p["description"])
-    steps = "\n".join(f"          <li><strong>{a}</strong> {b}</li>" for a, b in install_steps(p))
-    if t == "addon":
-        spec3 = ("Experiments", "Not required" if p["noexp"] else "See install steps")
-    else:
-        spec3 = ("File type", filetype)
-
-    more_same = ""
-    if t != "addon" and count[t] > 1:
-        more_same = f'''
-    <section class="section" aria-labelledby="more-{t}-title">
-      <div class="container">
-        <div class="section-head"><h2 id="more-{t}-title">More {TYPES[t][1].lower()}</h2></div>
-        <div class="card-grid" data-project-grid data-type="{t}" data-exclude="{s}" data-limit="3"></div>
-      </div>
-    </section>
-'''
+    parts = [("overview", "Overview", sec("overview", f'About {E(p["name"])}', "\n".join(f"        <p>{E(x)}</p>" for x in p["description"]) + f'\n        <p class="who">{d["who"]}</p>')),
+             ("features", "Features", sec("features", "Features", f'        <ul class="feature-list">\n{feats}\n        </ul>', wide=True)),
+             ("usage", USAGE_TITLE[t], sec("usage", USAGE_TITLE[t], "\n".join(usage_block(b) for b in d["usage"])))]
+    if d.get("images"):
+        title = "Screenshots" if any(k == "shot" for _, k, _ in d["images"]) else "Pictures"
+        parts.append(("gallery", title, sec("gallery", title, gallery(p, d["images"]), wide=True)))
     if p.get("video"):
-        video = f'''
-    <section class="section" aria-labelledby="video-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="video-title">Video</h2></div>
-        <div class="video-wrap reveal">
-          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
-          <button type="button" class="yt-facade" data-yt="{p["video"]}" data-title="{E(p["name"])} Minecraft Bedrock {kind} video" aria-label="Play video: {E(p["name"])}">
-            <img src="https://i.ytimg.com/vi/{p["video"]}/hqdefault.jpg" width="480" height="360" alt="{E(p["name"])} video thumbnail" loading="lazy">
-            <span class="yt-play" aria-hidden="true">{I["yt"]}</span>
-          </button>
-          <noscript><a href="https://www.youtube.com/watch?v={p["video"]}">Watch the {E(p["name"])} video on YouTube</a></noscript>
-        </div>
-      </div>
-    </section>
-'''
-    else:
-        video = f'''
-    <!-- YOUTUBE VIDEO: to add a video, replace this whole comment with the block below
-         (VIDEO_ID = the part after "watch?v=" or "youtu.be/" in your video link):
-    <section class="section" aria-labelledby="video-title">
-      <div class="container narrow">
-        <div class="section-head"><h2 id="video-title">Video</h2></div>
-        <div class="video-wrap">
-          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="{E(p["name"])} video" loading="lazy"
-                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-      </div>
-    </section>
-    -->
-'''
+        parts.append(("video", "Video", sec("video", "Video", video_html(p, kind))))
+    steps = "\n".join(f"          <li><strong>{a}</strong> {b}</li>" for a, b in install_steps(p, d))
+    parts.append(("install", "Install", sec("install", "How to install", f'        <ol class="steps">\n{steps}\n        </ol>\n        <p class="note">Need more detail? Read the <a href="../install.html">install guide for Android, iOS and Windows</a>.</p>')))
+    parts.append(("compatibility", "Compatibility", sec("compatibility", "Compatibility", compat(p, d))))
+    help_body = ""
+    if d.get("limits"):
+        help_body += '        <h3>Known limits</h3>\n' + li(d["limits"], "plain") + "\n"
+    if fixes:
+        help_body += ('        <h3>Troubleshooting</h3>\n' if d.get("limits") else "") + details(fixes)
+    help_title = "Known limits and fixes" if d.get("limits") else "Troubleshooting"
+    help_body += f'\n        <p class="note">Found something else? <a href="{LINKS["discord"]}" target="_blank" rel="noopener">Report it on Discord</a> with your device and Minecraft version.</p>'
+    parts.append(("help", help_title, sec("help", help_title, help_body)))
+    parts.append(("faq", "FAQ", sec("faq", "FAQ", details([(E(q), a) for q, a in p["faq"]]))))
+    parts.append(("changelog", "Changelog", sec("changelog", "Changelog", changelog(d))))
+    files = "\n".join(f'          <li><code>{E(n)}</code><span>{E(w)}{" (" + sz + ")" if sz else ""}</span></li>' for n, sz, w in d["files"])
+    parts.append(("files", "Download", sec("files", f'Download {E(p["name"])}', f'''        <p>The buttons open the project's own page on CurseForge or MCPEDL, where you pick the file. {"These are the newest files:" if len(d["files"]) > 1 else "This is the newest file:"}</p>
+        <ul class="files">
+{files}
+        </ul>
+        <div class="downloads">
+            {dl_buttons(p)}
+        </div>''')))
+    toc = "\n".join(f'          <li><a href="#{i}">{n}</a></li>' for i, n, _ in parts)
+    html_of = {i: h for i, _, h in parts}
+    before = "".join(html_of.get(i, "") for i in ("overview",))
+    middle = "".join(html_of.get(i, "") for i in ("features", "usage", "gallery", "video", "install", "compatibility"))
+    after = "".join(html_of.get(i, "") for i in ("help", "faq", "changelog"))
+    tag = f'<span class="tag">{p["badge"].capitalize()}</span>' if p["badge"] else ""
+    exp = ""
+    if t == "addon":
+        exp = "Experiments: not needed · " if p["noexp"] else ""
+    related = "\n".join(card(BY[x], "../") for x in d["related"])
+    has_num = p["version"][0].isdigit() and t != "skin"
 
-    page = head(p["title"], p["meta"], path, root, ld, og_type="article", og=f"images/projects/{s}-og.jpg") + navbar(root, t) + f'''
-  <main id="main">
+    page = head(p["title"], p["meta"], path, "../", ld, og_type="article", og=f"images/projects/{s}-og.jpg") + navbar("../", t) + f'''
+  <main id="main" class="project">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../index.html#{folder}">{E(label)}</a></li>
+        <li><a href="../">Home</a></li>
+        <li><a href="../{folder}/">{E(label)}</a></li>
         <li aria-current="page">{E(p["name"])}</li>
       </ol>
     </nav>
 
-    <section class="project-hero">
+    <section class="project-hero" aria-label="{E(p["name"])}">
       <div class="container project-hero-grid">
-        <div class="reveal" style="position:relative">
+        <div style="position:relative">
           {tag}
           {media(f"../images/projects/{s}-card.webp", f"../{cover}", f'{p["name"]} – Minecraft Bedrock {kind}', cw, ch)}
         </div>
-        <div class="reveal">
+        <div>
           <span class="label">{E(p["category"] if kind.split()[0] in p["category"].lower() else p["category"] + " " + kind)}</span>
           <h1>{E(p["name"])}</h1>
           <p class="lead">{E(p["short"])}</p>
           <dl class="specs">
             <div><dt>Downloads</dt><dd data-stat="{s}:downloads">{(f'{st.get("downloads"):,}' if st.get("downloads") is not None else "–")}</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="{s}:rating">{(stars_html(st.get("rating")) + f' <b>{st["rating"]:.1f}</b> / 5') if st.get("rating") is not None else "Not rated yet"}</dd></div>
-            <div><dt>Version</dt><dd>{E(p["version"])}</dd></div>
+            <div><dt>{"Version" if has_num else ("Includes" if t == "skin" else "Version")}</dt><dd>{E(p["version"])}</dd></div>
             <div><dt>Minecraft</dt><dd>{E(mc_label(p))}</dd></div>
           </dl>
-          <p class="meta-line">{("Updated <span data-stat=\"" + s + ":updated\">" + fmt_date(st.get("updated")) + "</span> · ") if st.get("updated") else ""}{spec3[0]}: {spec3[1].lower() if t == "addon" else spec3[1]} · Free</p>
+          <p class="meta-line">{("Updated <span data-stat=\"" + s + ":updated\">" + fmt_date(st.get("updated")) + "</span> · ") if st.get("updated") else ""}{exp}File type: {FILETYPE[t]} · Free</p>
           <div class="downloads" id="download">
-            <a class="btn btn-primary" href="{p["cf"]}" target="_blank" rel="noopener">{I["dl"]} Download on CurseForge</a>
-            <a class="btn btn-secondary" href="{p["pe"]}" target="_blank" rel="noopener">{I["dl"]} Download on MCPEDL</a>
+            {dl_buttons(p)}
           </div>
-          <p class="note">Liked it? <a href="{p["pe"]}" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL. New to addons? Read the <a href="../install.html">install guide</a>.</p>
+          <p class="note">Liked it? <a href="{p["pe"]}" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL.</p>
           <div class="share-row">
             <button type="button" class="share-btn" data-share>{I["share"]} Share</button>
             <a class="share-btn" href="https://wa.me/?text={E(p["name"])}%20%E2%80%93%20{BASE}{path}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
@@ -663,13 +746,13 @@ for p in PROJECTS:
       </div>
     </section>
 
-    <section class="section" aria-labelledby="overview-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="overview-title">About {E(p["name"])}</h2></div>
-{desc_html}
-      </div>
-    </section>
-
+    <nav class="page-toc container" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+{toc}
+      </ul>
+    </nav>
+{before}{ad(1, "project page, after overview")}{middle}{ad(2, "project page, before known limits")}{after}
     <section class="section" aria-labelledby="chart-title" data-chart-section hidden>
       <div class="container narrow">
         <div class="section-head"><h2 id="chart-title">Downloads over time</h2><span class="count" data-chart-gain></span></div>
@@ -677,60 +760,105 @@ for p in PROJECTS:
         <p class="note">Total downloads per day, read from MCPEDL (synced with CurseForge).</p>
       </div>
     </section>
-{ad(1, "project page, after overview")}
-    <section class="section" aria-labelledby="features-title">
+{html_of["files"]}
+    <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <div class="section-head reveal"><h2 id="features-title">Features</h2></div>
-        <ul class="feature-list reveal">
-{feats}
-        </ul>
-      </div>
-    </section>
-
-    <!-- SCREENSHOTS: to add a gallery, put images in images/projects/ and replace this whole comment with:
-    <section class="section" aria-labelledby="gallery-title">
-      <div class="container">
-        <div class="section-head"><h2 id="gallery-title">Screenshots</h2></div>
-        <div class="card-grid">
-          <img src="../images/projects/{s}-1.webp" width="1280" height="720" loading="lazy" alt="{E(p["name"])} screenshot 1">
-          <img src="../images/projects/{s}-2.webp" width="1280" height="720" loading="lazy" alt="{E(p["name"])} screenshot 2">
-          <img src="../images/projects/{s}-3.webp" width="1280" height="720" loading="lazy" alt="{E(p["name"])} screenshot 3">
+        <h2 id="related-title">Related projects</h2>
+        <div class="card-grid" data-project-grid data-slugs="{",".join(d["related"])}">
+{related}
         </div>
+        <p class="see-all"><a href="./">See all {TYPES[t][1].lower() if t != "skin" else "skin packs"}</a></p>
       </div>
     </section>
-    -->
-{video}
-    <section class="section" aria-labelledby="install-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="install-title">How to install</h2></div>
-        <ol class="steps reveal">
-{steps}
-        </ol>
-        <p class="note">Step-by-step help for each device: <a href="../install.html">Android, iOS and Windows install guide</a>.</p>
-      </div>
-    </section>
-{ad(2, "project page, after install steps")}
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="faq-title">FAQ</h2></div>
-{faq_html}
-      </div>
-    </section>
-
-{ad(3, "project page, after FAQ")}
-{more_same}
-    <section class="section" aria-labelledby="more-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="more-title">{"Popular addons" if t != "addon" else "More from CarbodiumMc"}</h2></div>
-        <!-- Filled automatically from the PROJECTS list in script.js -->
-        <div class="card-grid" data-project-grid data-type="addon" data-exclude="{s}" data-limit="3">
-          <noscript><p><a href="../index.html#addons">See all projects</a></p></noscript>
-        </div>
-      </div>
-    </section>
+{ad(3, "project page, after related projects")}
   </main>
-''' + footer(root)
+''' + footer("../")
     write(path, page)
+
+# ================================================================ CATEGORY PAGES (/addons/, /maps/, /skins/)
+def vkey(v):
+    return [int(x) for x in v.split(".")]
+
+for t, c in CATALOG.items():
+    folder, label, kind = TYPES[t]
+    items = [p for p in PROJECTS if p["type"] == t]
+    groups = [(g, txt, [p for p in items if p["group"] == g]) for g, txt in GROUPS[t]]
+    groups = [g for g in groups if g[2]]
+    if t == "addon":
+        chips = '<button type="button" class="chip on" aria-pressed="true" data-group="">All</button>' + "".join(
+            f'<button type="button" class="chip" aria-pressed="false" data-group="{E(g)}">{E(g)}</button>' for g, _, _ in groups)
+        vers = sorted({DOCS[p["slug"]]["min"] for p in items}, key=vkey)
+        opts = "".join(f'<option value="{v}">{v}{" or newer" if v == vers[-1] else ""}</option>' for v in reversed(vers))
+        body = f'''
+    <section class="section catalog" aria-label="All addons" data-catalog>
+      <div class="container">
+        <form class="finder" role="search" data-finder>
+          <label class="find-text">Search addons <input type="search" name="find" placeholder="For example: chest, ore, HUD" autocomplete="off"></label>
+          <label class="find-mc">Your Minecraft version <select name="mc"><option value="">Any version</option>{opts}</select></label>
+          <div class="chips" role="group" aria-label="Addon type">{chips}</div>
+          <p class="find-count" role="status" data-find-count>{len(items)} addons</p>
+        </form>
+        <div class="panel find-empty" data-find-empty hidden>
+          <h2>No addons match</h2>
+          <p>Try a shorter word, another type or a newer Minecraft version.</p>
+          <button type="button" class="btn btn-secondary" data-find-reset>Clear filters</button>
+        </div>
+''' + "".join(f'''
+        <div class="group" data-group-block>
+          <h2 id="{g.lower().replace(" ", "-")}">{E(g)}</h2>
+          <p class="sub">{E(txt)}</p>
+          <div class="card-grid" data-project-grid data-type="{t}" data-group="{E(g)}">
+{chr(10).join(card(p, "../") for p in ps)}
+          </div>
+        </div>
+''' for g, txt, ps in groups) + '''
+      </div>
+    </section>
+'''
+        steps_link, steps_text = "install.html", "Every addon here installs the same way: download the .mcaddon file, open it with Minecraft, then turn it on for a world."
+    else:
+        body = f'''
+    <section class="section catalog" aria-labelledby="all-title">
+      <div class="container">
+        <h2 id="all-title">{"All maps" if t == "map" else "All skin packs"}</h2>
+        <div class="card-grid" data-project-grid data-type="{t}">
+{chr(10).join(card(p, "../") for p in items)}
+        </div>
+      </div>
+    </section>
+'''
+        steps_link = "install.html#maps-skins"
+        steps_text = ("Open the .mcworld file with Minecraft and the map appears in your worlds list." if t == "map"
+                      else "Open the .mcpack file with Minecraft, then choose a skin under Classic Skins in the Dressing Room.")
+    if c.get("table"):
+        ttl, cols, rows = c["table"]
+        rows = [[f'<a href="{r[0]}.html">{E(BY[r[0]]["name"])}</a>'] + r[1:] for r in rows]
+        body += sec("compare", ttl, table(ttl, cols, rows, show_caption=False))
+    others = [x for x in TYPES if x != t]
+    body += ad(1, f"{folder} page, after the list") + sec("installing", "Installing", f'''        <p>{steps_text} <a href="../{steps_link}">Read the install guide</a> for steps on Android, iOS and Windows, or <a href="../install.html#trouble-title">fix an import problem</a>.</p>
+        <p>Looking for something else? See the {" and the ".join(f'<a href="../{TYPES[x][0]}/">{"skin packs" if x == "skin" else TYPES[x][1].lower()}</a>' for x in others)}.</p>''')
+    ld = [crumbs_ld([("Home", ""), (label, folder + "/")]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": c["h1"], "url": BASE + folder + "/", "description": c["meta"],
+           "isPartOf": {"@id": BASE + "#website"},
+           "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
+                          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + page_of(p), "name": p["name"]} for i, p in enumerate(items)]}}]
+    write(f"{folder}/index.html", head(c["title"], c["meta"], folder + "/", "../", ld) + navbar("../", t) + f'''
+  <main id="main">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li aria-current="page">{E(label)}</li>
+      </ol>
+    </nav>
+    <section class="page-hero">
+      <div class="container">
+        <h1>{E(c["h1"])}</h1>
+        <p>{E(c["intro"])}</p>
+      </div>
+    </section>
+{body}
+  </main>
+''' + footer("../"))
 
 # ================================================================ ABOUT / CONTACT
 socials = [("ic-yt", "yt", "YouTube", "Showcase videos and updates", LINKS["youtube"]),
@@ -758,7 +886,7 @@ about = head("About CarbodiumMc – Minecraft Bedrock Addon, Map & Skin Creator"
           <p class="lead">I build free addons, maps and skins for Minecraft Bedrock Edition. My work focuses on automation, smart tools and quality-of-life systems that make survival deeper without slowing the game down.</p>
           <p>Several of the addons are built on Minecraft's official Script API. Everything is published for free on CurseForge and MCPEDL, with showcase videos on YouTube. Outside Minecraft I work across gaming, software and digital development.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="index.html#addons">Browse projects</a>
+            <a class="btn btn-primary" href="addons/">Browse addons</a>
             <a class="btn btn-secondary" href="{LINKS["subscribe"]}" target="_blank" rel="noopener">{I["yt"]} Subscribe</a>
           </div>
         </div>
@@ -865,7 +993,7 @@ howto = {"@context": "https://schema.org", "@type": "HowTo", "name": "How to ins
             ("Download the file", "Download the .mcaddon, .mcworld or .mcpack file from CurseForge or MCPEDL."),
             ("Open the file", "Open the file with Minecraft. It imports automatically."),
             ("Activate the packs", "For addons, create or edit a world and activate the behavior and resource packs."),
-            ("Enable experiments if needed", "Turn on Beta APIs under Experiments only if the addon requires it."),
+            ("Enable experiments if needed", "Turn on Beta APIs under Experiments only if the project page says so."),
             ("Play", "Load the world and play.")]]}
 install = head("How to Install .mcaddon Files in Minecraft Bedrock – Android, iOS & Windows | CarbodiumMc",
                "Step-by-step guide to installing Minecraft Bedrock addons (.mcaddon, .mcpack), maps (.mcworld) and skin packs on Android, iOS and Windows 10/11, with troubleshooting.",
@@ -1019,7 +1147,7 @@ nf = head("Page Not Found | CarbodiumMc", "This page doesn't exist. Browse free 
         <p class="lead muted">The page you're looking for doesn't exist or has moved.</p>
         <div class="btn-row" style="margin-top:20px">
           <a class="btn btn-primary" href="{ABS}index.html">Back to home</a>
-          <a class="btn btn-secondary" href="{ABS}index.html#addons">Browse addons</a>
+          <a class="btn btn-secondary" href="{ABS}addons/">Browse addons</a>
         </div>
       </div>
     </section>
@@ -1028,7 +1156,7 @@ nf = head("Page Not Found | CarbodiumMc", "This page doesn't exist. Browse free 
 write("404.html", nf)
 
 # ================================================================ sitemap / robots / ads.txt
-pages = [("", "1.0", "weekly")] + [(page_of(p), "0.9", "monthly") for p in PROJECTS] + \
+pages = [("", "1.0", "weekly")] + [(TYPES[t][0] + "/", "0.9", "weekly") for t in CATALOG] + [(page_of(p), "0.9", "monthly") for p in PROJECTS] + \
         [("install.html", "0.7", "monthly"), ("faq.html", "0.6", "monthly"), ("about.html", "0.6", "monthly"), ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for pth, pr, cf in pages:
@@ -1053,6 +1181,8 @@ for p in PROJECTS:
     mc: {json.dumps(mc_label(p), ensure_ascii=False)},
     badge: {json.dumps(p["badge"])},
     category: {json.dumps(p["category"])},
+    group: {json.dumps(p["group"])},
+    min: {json.dumps(DOCS[p["slug"]].get("min", ""))},
     image: "images/projects/{p["slug"]}-card.webp",
     description: {json.dumps(p["short"], ensure_ascii=False)}
   }}''')

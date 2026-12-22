@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wayfinder HUD+ – Minimap Addon for Minecraft Bedrock &amp; MCPE | CarbodiumMc</title>
-  <meta name="description" content="Wayfinder HUD+ adds a lightweight circular minimap to Minecraft Bedrock: real-time terrain, compass, live coordinates and biome display. Mobile-friendly.">
+  <title>Wayfinder HUD+ – Navigation HUD for Minecraft Bedrock</title>
+  <meta name="description" content="Wayfinder HUD+ adds coordinates, waypoints, home and death tracking to Minecraft Bedrock. All commands, the five presets and what changed in 1.6.0.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="CarbodiumMc">
   <meta name="theme-color" content="#040b16">
@@ -17,15 +17,15 @@
   <!-- Open Graph / social previews -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CarbodiumMc">
-  <meta property="og:title" content="Wayfinder HUD+ – Minimap Addon for Minecraft Bedrock &amp; MCPE | CarbodiumMc">
-  <meta property="og:description" content="Wayfinder HUD+ adds a lightweight circular minimap to Minecraft Bedrock: real-time terrain, compass, live coordinates and biome display. Mobile-friendly.">
+  <meta property="og:title" content="Wayfinder HUD+ – Navigation HUD for Minecraft Bedrock">
+  <meta property="og:description" content="Wayfinder HUD+ adds coordinates, waypoints, home and death tracking to Minecraft Bedrock. All commands, the five presets and what changed in 1.6.0.">
   <meta property="og:url" content="https://strangerunknown353-web.github.io/addons/wayfinder-hud-plus.html">
   <meta property="og:image" content="https://strangerunknown353-web.github.io/images/projects/wayfinder-hud-plus-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Wayfinder HUD+ – Minimap Addon for Minecraft Bedrock &amp; MCPE | CarbodiumMc">
-  <meta name="twitter:description" content="Wayfinder HUD+ adds a lightweight circular minimap to Minecraft Bedrock: real-time terrain, compass, live coordinates and biome display. Mobile-friendly.">
+  <meta name="twitter:title" content="Wayfinder HUD+ – Navigation HUD for Minecraft Bedrock">
+  <meta name="twitter:description" content="Wayfinder HUD+ adds coordinates, waypoints, home and death tracking to Minecraft Bedrock. All commands, the five presets and what changed in 1.6.0.">
   <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/projects/wayfinder-hud-plus-og.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@
   "name": "Wayfinder HUD+ – Minecraft Bedrock Addon",
   "alternateName": "Wayfinder HUD+",
   "url": "https://strangerunknown353-web.github.io/addons/wayfinder-hud-plus.html",
-  "description": "Wayfinder HUD+ adds a lightweight circular minimap to Minecraft Bedrock: real-time terrain, compass, live coordinates and biome display. Mobile-friendly.",
+  "description": "Wayfinder HUD+ adds coordinates, waypoints, home and death tracking to Minecraft Bedrock. All commands, the five presets and what changed in 1.6.0.",
   "applicationCategory": "GameApplication",
   "applicationSubCategory": "Minecraft Bedrock addon",
   "operatingSystem": "Android, iOS, Windows",
@@ -61,18 +61,21 @@
     "url": "https://strangerunknown353-web.github.io/"
   },
   "featureList": [
-    "Circular minimap",
-    "Real-time terrain",
-    "Compass",
-    "Coordinates and biome",
-    "Mobile-friendly"
+    "Five presets",
+    "Waypoints",
+    "Home and deaths",
+    "Nether conversion",
+    "Player radar",
+    "Status and surroundings"
   ],
-  "softwareRequirements": "Minecraft Bedrock 26.10 – 26.30",
+  "softwareRequirements": "Minecraft Bedrock 1.26.30+",
   "downloadUrl": [
     "https://www.curseforge.com/minecraft-bedrock/addons/wayfinder-hud",
     "https://mcpedl.com/wayfinder-hud/"
   ],
-  "softwareVersion": "1.0.0"
+  "softwareVersion": "1.6.0",
+  "dateModified": "2026-08-20",
+  "datePublished": "2026-07-03"
 }
   </script>
   <script type="application/ld+json">
@@ -89,8 +92,8 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Mods & Addons",
-      "item": "https://strangerunknown353-web.github.io/#addons"
+      "name": "Addons",
+      "item": "https://strangerunknown353-web.github.io/addons/"
     },
     {
       "@type": "ListItem",
@@ -108,26 +111,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Wayfinder HUD+ free?",
+      "name": "Is this a minimap?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Wayfinder HUD+ is free to download on CurseForge and MCPEDL."
+        "text": "No. The current version is a text HUD with directions and distances. It doesn't draw the terrain."
       }
     },
     {
       "@type": "Question",
-      "name": "Which Minecraft version does it support?",
+      "name": "How is it different from Ryzen Map+?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Wayfinder HUD+ needs Minecraft Bedrock 26.10 – 26.30. Check the CurseForge or MCPEDL page for the newest file and its requirements."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "The addon isn't working. What should I check?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. If the addon needs it, turn on Beta APIs under Experiments. Still stuck? Ask on Discord."
+        "text": "Ryzen Map+ shows waypoints on a round radar and uses menus. Wayfinder uses text and has more commands, presets, a home point and Nether conversion."
       }
     }
   ]
@@ -151,9 +146,9 @@
       <nav class="site-nav" id="site-menu" aria-label="Main">
         <ul>
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#addons" aria-current="page">Addons</a></li>
-          <li><a href="../index.html#maps">Maps</a></li>
-          <li><a href="../index.html#skins">Skins</a></li>
+          <li><a href="../addons/" aria-current="page">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
           <li><a href="../index.html#guides">Tutorials</a></li>
           <li><a href="../index.html#development">Development</a></li>
           <li><a href="../about.html">About</a></li>
@@ -164,37 +159,37 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="project">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../index.html#addons">Mods &amp; Addons</a></li>
+        <li><a href="../">Home</a></li>
+        <li><a href="../addons/">Addons</a></li>
         <li aria-current="page">Wayfinder HUD+</li>
       </ol>
     </nav>
 
-    <section class="project-hero">
+    <section class="project-hero" aria-label="Wayfinder HUD+">
       <div class="container project-hero-grid">
-        <div class="reveal" style="position:relative">
+        <div style="position:relative">
           
           <div class="media"><img class="blur" src="../images/projects/wayfinder-hud-plus-card.webp" alt="" aria-hidden="true"><img class="fg" src="../images/projects/wayfinder-hud-plus-cover.webp" width="1280" height="853" alt="Wayfinder HUD+ – Minecraft Bedrock addon" fetchpriority="high"></div>
         </div>
-        <div class="reveal">
-          <span class="label">Navigation addon</span>
+        <div>
+          <span class="label">HUD and navigation addon</span>
           <h1>Wayfinder HUD+</h1>
-          <p class="lead">A lightweight circular minimap with real-time terrain, compass, coordinates and biome display.</p>
+          <p class="lead">A private text HUD with coordinates, waypoints, home, death tracking and a player radar.</p>
           <dl class="specs">
             <div><dt>Downloads</dt><dd data-stat="wayfinder-hud-plus:downloads">28,863</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="wayfinder-hud-plus:rating"><span class="stars" role="img" aria-label="Rated 3.2 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:64%">★★★★★</span></span> <b>3.2</b> / 5</dd></div>
-            <div><dt>Version</dt><dd>1.0.0</dd></div>
-            <div><dt>Minecraft</dt><dd>Bedrock 26.10 – 26.30</dd></div>
+            <div><dt>Version</dt><dd>1.6.0</dd></div>
+            <div><dt>Minecraft</dt><dd>Bedrock 1.26.30+</dd></div>
           </dl>
-          <p class="meta-line">Updated <span data-stat="wayfinder-hud-plus:updated">Oct 10, 2026</span> · Experiments: see install steps · Free</p>
+          <p class="meta-line">Updated <span data-stat="wayfinder-hud-plus:updated">Oct 10, 2026</span> · File type: .mcaddon · Free</p>
           <div class="downloads" id="download">
             <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/wayfinder-hud" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
             <a class="btn btn-secondary" href="https://mcpedl.com/wayfinder-hud/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
           </div>
-          <p class="note">Liked it? <a href="https://mcpedl.com/wayfinder-hud/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL. New to addons? Read the <a href="../install.html">install guide</a>.</p>
+          <p class="note">Liked it? <a href="https://mcpedl.com/wayfinder-hud/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL.</p>
           <div class="share-row">
             <button type="button" class="share-btn" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
             <a class="share-btn" href="https://wa.me/?text=Wayfinder HUD+%20%E2%80%93%20https://strangerunknown353-web.github.io/addons/wayfinder-hud-plus.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
@@ -205,11 +200,176 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="overview-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="overview-title">About Wayfinder HUD+</h2></div>
-        <p>Wayfinder HUD+ adds a clean, circular minimap to the top-right corner of your screen, making exploration easier without cluttering the HUD.</p>
-        <p>It&#x27;s designed to blend in with Minecraft&#x27;s interface while staying out of the way, and it&#x27;s ideal for survival, exploration and adventure worlds.</p>
+    <nav class="page-toc container" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usage">How to use it</a></li>
+          <li><a href="#gallery">Screenshots</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#help">Known limits and fixes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="#files">Download</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container narrow">
+        <h2 id="overview-title">About Wayfinder HUD+</h2>
+        <p>Wayfinder HUD+ is a navigation HUD for Minecraft Bedrock. It shows your position, direction and surroundings, and guides you to your home, waypoints or last death.</p>
+        <p>Five presets set it up in one command, from a minimal line to everything at once. Each player has their own settings and data.</p>
+        <p class="who">It's for players who like typing quick commands and want full control over what the HUD shows.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">Features</h2>
+        <ul class="feature-list">
+          <li><strong>Five presets</strong><span>Minimal, explorer, survival, navigator and full.</span></li>
+          <li><strong>Waypoints</strong><span>Create, rename, link and navigate to places, with categories.</span></li>
+          <li><strong>Home and deaths</strong><span>Save a home and look up your last five death locations.</span></li>
+          <li><strong>Nether conversion</strong><span>Estimates matching portal coordinates between the Overworld and the Nether.</span></li>
+          <li><strong>Player radar</strong><span>Shows nearby players in your dimension, with adjustable range.</span></li>
+          <li><strong>Status and surroundings</strong><span>Biome, weather, time, health, food, armor and XP, each optional.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="container narrow">
+        <h2 id="usage-title">How to use it</h2>
+        <p>Start with a preset: <code>/wayfinder:preset</code> followed by minimal, explorer, survival, navigator or full. Fine-tune it with <code>/wayfinder:settings</code>.</p>
+        <table class="data cols-2">
+          <caption>Commands</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>/wayfinder:map</code></th><td>Shows or hides your HUD</td></tr>
+            <tr><th scope="row"><code>/wayfinder:sethome</code> and <code>/wayfinder:home</code></th><td>Saves your home, then tells you how far it is and in which direction</td></tr>
+            <tr><th scope="row"><code>/wayfinder:waypoint</code></th><td>Opens the waypoint menu</td></tr>
+            <tr><th scope="row"><code>/wayfinder:target</code></th><td>Puts home, a waypoint or your last death on the HUD</td></tr>
+            <tr><th scope="row"><code>/wayfinder:deaths</code></th><td>Lists your last 5 death locations</td></tr>
+            <tr><th scope="row"><code>/wayfinder:radardistance</code></th><td>Sets how far the player radar reaches</td></tr>
+            <tr><th scope="row"><code>/wayfinder:reset</code></th><td>Clears your own data</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Screenshots</h2>
+        <div class="gallery one">
+          <figure>
+            <a href="../images/gallery/wayfinder-hud-plus-1.webp" aria-label="Open full size: Wayfinder in a badlands biome, showing coordinates and facing direction on the right."><img src="../images/gallery/wayfinder-hud-plus-1.webp" srcset="../images/gallery/wayfinder-hud-plus-1-s.webp 700w, ../images/gallery/wayfinder-hud-plus-1.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="630" loading="lazy" alt="Wayfinder HUD+: wayfinder in a badlands biome, showing coordinates and facing direction on the right"></a>
+            <figcaption><span class="pic-kind">Screenshot</span> Wayfinder in a badlands biome, showing coordinates and facing direction on the right.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video" aria-labelledby="video-title">
+      <div class="container narrow">
+        <h2 id="video-title">Video</h2>
+        <div class="video-wrap">
+          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
+          <button type="button" class="yt-facade" data-yt="x_Zhtw_2s2Y" data-title="Wayfinder HUD+ Minecraft Bedrock addon video" aria-label="Play video: Wayfinder HUD+">
+            <img src="https://i.ytimg.com/vi/x_Zhtw_2s2Y/hqdefault.jpg" width="480" height="360" alt="Wayfinder HUD+ video thumbnail" loading="lazy">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
+          </button>
+          <noscript><a href="https://www.youtube.com/watch?v=x_Zhtw_2s2Y">Watch the Wayfinder HUD+ video on YouTube</a></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="container narrow">
+        <h2 id="install-title">How to install</h2>
+        <ol class="steps">
+          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
+          <li><strong>Open the file</strong> with Minecraft and wait for the import to finish.</li>
+          <li><strong>Activate it:</strong> create or edit a world and turn on Wayfinder HUD+ under <em>Behavior Packs</em>.</li>
+          <li><strong>Play:</strong> load the world.</li>
+        </ol>
+        <p class="note">Need more detail? Read the <a href="../install.html">install guide for Android, iOS and Windows</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compatibility" aria-labelledby="compatibility-title">
+      <div class="container narrow">
+        <h2 id="compatibility-title">Compatibility</h2>
+        <dl class="facts">
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.26.30. The MCPEDL text and the picture show an earlier version. This page describes the file published in August 2026.</dd></div>
+          <div><dt>Packs</dt><dd>Behavior pack only</dd></div>
+          <div><dt>Experiments</dt><dd>The file only asks for stable script modules, so Beta APIs shouldn't be needed.</dd></div>
+          <div><dt>Script modules</dt><dd><code>@minecraft/server 2.8.0</code> and <code>@minecraft/server-ui 2.1.0</code></dd></div>
+          <div><dt>Multiplayer</dt><dd>Settings, home, deaths and waypoints are separate for each player. The radar shows nearby players in your dimension.</dd></div>
+        </dl>
+        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (project page, before known limits): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container narrow">
+        <h2 id="help-title">Known limits and fixes</h2>
+        <h3>Known limits</h3>
+        <ul class="plain">
+          <li>The current version is a text HUD. It doesn't draw terrain.</li>
+          <li>Nether coordinates for portals are estimates, not guaranteed locations.</li>
+        </ul>
+        <h3>Troubleshooting</h3>
+        <div class="faq">
+          <details>
+            <summary>The HUD disappeared</summary>
+            <div><p>Run <code>/wayfinder:map</code> to show it again.</p></div>
+          </details>
+          <details>
+            <summary>There's too much on screen</summary>
+            <div><p>Use <code>/wayfinder:preset minimal</code>, which keeps coordinates, direction and the active waypoint.</p></div>
+          </details>
+          <details>
+            <summary>Nothing happens in the world</summary>
+            <div><p>Check that the behavior pack is active on that world, and that Minecraft is at least the version listed under Compatibility.</p></div>
+          </details>
+        </div>
+        <p class="note">Found something else? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Report it on Discord</a> with your device and Minecraft version.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Is this a minimap?</summary>
+            <div><p>No. The current version is a text HUD with directions and distances. It doesn't draw the terrain.</p></div>
+          </details>
+          <details>
+            <summary>How is it different from Ryzen Map+?</summary>
+            <div><p>Ryzen Map+ shows waypoints on a round radar and uses menus. Wayfinder uses text and has more commands, presets, a home point and Nether conversion.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="container narrow">
+        <h2 id="changelog-title">Changelog</h2>
+        <ol class="changelog">
+          <li><h3>Version 1.6.0</h3> <time datetime="2026-08-20">Aug 20, 2026</time><p>The updates up to this version added waypoints, death tracking, Nether conversion, a player radar and presets.</p></li>
+          <li><h3>First release</h3> <time datetime="2026-07-03">Jul 3, 2026</time><p>No release notes were published for this file.</p></li>
+        </ol>
+        <p class="note">Dates show when each file was published on MCPEDL.</p>
       </div>
     </section>
 
@@ -221,98 +381,35 @@
       </div>
     </section>
 
-    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="1"></div>
-
-    <section class="section" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="features-title">Features</h2></div>
-        <ul class="feature-list reveal">
-          <li><strong>Circular minimap</strong><span>Sits in the top-right corner of the screen.</span></li>
-          <li><strong>Real-time terrain</strong><span>The map updates as you move.</span></li>
-          <li><strong>Compass</strong><span>North, East, South and West markers with a player position indicator.</span></li>
-          <li><strong>Coordinates and biome</strong><span>Live X/Y/Z coordinates and current biome.</span></li>
-          <li><strong>Mobile-friendly</strong><span>A lightweight UI optimized for performance.</span></li>
+    <section class="section" id="files" aria-labelledby="files-title">
+      <div class="container narrow">
+        <h2 id="files-title">Download Wayfinder HUD+</h2>
+        <p>The buttons open the project's own page on CurseForge or MCPEDL, where you pick the file. This is the newest file:</p>
+        <ul class="files">
+          <li><code>Wayfinder HUD.mcaddon</code><span>Behavior pack (72 KB)</span></li>
         </ul>
+        <div class="downloads">
+            <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/wayfinder-hud" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
+            <a class="btn btn-secondary" href="https://mcpedl.com/wayfinder-hud/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
+        </div>
       </div>
     </section>
 
-    <!-- SCREENSHOTS: to add a gallery, put images in images/projects/ and replace this whole comment with:
-    <section class="section" aria-labelledby="gallery-title">
+    <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <div class="section-head"><h2 id="gallery-title">Screenshots</h2></div>
-        <div class="card-grid">
-          <img src="../images/projects/wayfinder-hud-plus-1.webp" width="1280" height="720" loading="lazy" alt="Wayfinder HUD+ screenshot 1">
-          <img src="../images/projects/wayfinder-hud-plus-2.webp" width="1280" height="720" loading="lazy" alt="Wayfinder HUD+ screenshot 2">
-          <img src="../images/projects/wayfinder-hud-plus-3.webp" width="1280" height="720" loading="lazy" alt="Wayfinder HUD+ screenshot 3">
+        <h2 id="related-title">Related projects</h2>
+        <div class="card-grid" data-project-grid data-slugs="ryzen-map-plus,ryzen-hud-plus,ryzen-dynamic-lights">
+          <a class="card" href="../addons/ryzen-map-plus.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-map-plus-256.webp"><img src="../images/projects/ryzen-map-plus-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Map+, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Map+</h3><p>A round radar with colored waypoints, coordinates and a marker where you last died.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.20+</span><span class="dl">8.9k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 2.8 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:56%">★★★★★</span></span> 2.8</span></div><div class="card-foot"><span>HUD and navigation, v2.0</span><span>Updated Oct 13, 2026</span></div></div></a>
+          <a class="card" href="../addons/ryzen-hud-plus.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-hud-plus-256.webp"><img src="../images/projects/ryzen-hud-plus-card.webp" width="640" height="360" loading="lazy" alt="Ryzen HUD+, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen HUD+</h3><p>A customizable HUD: coordinates, compass, biome, weather, vitals, durability and active effects.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">2.7k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.7 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:74%">★★★★★</span></span> 3.7</span></div><div class="card-foot"><span>HUD and navigation, v1.1.1</span><span>Updated Nov 30, 2026</span></div></div></a>
+          <a class="card" href="../addons/ryzen-dynamic-lights.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-dynamic-lights-256.webp"><img src="../images/projects/ryzen-dynamic-lights-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Dynamic Lights, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Dynamic Lights</h3><p>Hold a torch, lantern or other light source and the light follows you. Includes 5 miner helmets.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">8.9k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 1.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:20%">★★★★★</span></span> 1.0</span></div><div class="card-foot"><span>Lighting and visuals, v2.0.1</span><span>Updated Nov 30, 2026</span></div></div></a>
         </div>
-      </div>
-    </section>
-    -->
-
-    <section class="section" aria-labelledby="video-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="video-title">Video</h2></div>
-        <div class="video-wrap reveal">
-          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
-          <button type="button" class="yt-facade" data-yt="x_Zhtw_2s2Y" data-title="Wayfinder HUD+ Minecraft Bedrock addon video" aria-label="Play video: Wayfinder HUD+">
-            <img src="https://i.ytimg.com/vi/x_Zhtw_2s2Y/hqdefault.jpg" width="480" height="360" alt="Wayfinder HUD+ video thumbnail" loading="lazy">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
-          </button>
-          <noscript><a href="https://www.youtube.com/watch?v=x_Zhtw_2s2Y">Watch the Wayfinder HUD+ video on YouTube</a></noscript>
-        </div>
+        <p class="see-all"><a href="./">See all addons</a></p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="install-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="install-title">How to install</h2></div>
-        <ol class="steps reveal">
-          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
-          <li><strong>Open the file</strong> with Minecraft. It imports both packs automatically.</li>
-          <li><strong>Activate:</strong> create or edit a world and turn on Wayfinder HUD+ under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
-          <li><strong>Experiments:</strong> if Minecraft asks for it, turn on <em>Beta APIs</em> under <em>Experiments</em> in the world settings.</li>
-          <li><strong>Play:</strong> load the world.</li>
-        </ol>
-        <p class="note">Step-by-step help for each device: <a href="../install.html">Android, iOS and Windows install guide</a>.</p>
-      </div>
-    </section>
-
-    <!-- AD SLOT 2 (project page, after install steps): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="2"></div>
-
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="faq-title">FAQ</h2></div>
-        <details>
-          <summary>Is Wayfinder HUD+ free?</summary>
-          <div><p>Yes. Wayfinder HUD+ is free to download on CurseForge and MCPEDL.</p></div>
-        </details>
-        <details>
-          <summary>Which Minecraft version does it support?</summary>
-          <div><p>Wayfinder HUD+ needs Minecraft Bedrock 26.10 – 26.30. Check the CurseForge or MCPEDL page for the newest file and its requirements.</p></div>
-        </details>
-        <details>
-          <summary>The addon isn&#x27;t working. What should I check?</summary>
-          <div><p>Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. If the addon needs it, turn on <em>Beta APIs</em> under <em>Experiments</em>. Still stuck? Ask on <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Discord</a>.</p></div>
-        </details>
-      </div>
-    </section>
-
-
-    <!-- AD SLOT 3 (project page, after FAQ): filled automatically by script.js (see ADS at the top of script.js) -->
+    <!-- AD SLOT 3 (project page, after related projects): filled automatically by script.js (see ADS at the top of script.js) -->
     <div class="ad-slot container" data-ad="3"></div>
 
-
-    <section class="section" aria-labelledby="more-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="more-title">More from CarbodiumMc</h2></div>
-        <!-- Filled automatically from the PROJECTS list in script.js -->
-        <div class="card-grid" data-project-grid data-type="addon" data-exclude="wayfinder-hud-plus" data-limit="3">
-          <noscript><p><a href="../index.html#addons">See all projects</a></p></noscript>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -346,9 +443,9 @@
         <div class="footer-col">
           <h2>Browse</h2>
           <ul>
-            <li><a href="../index.html#addons">Addons</a></li>
-            <li><a href="../index.html#maps">Maps</a></li>
-            <li><a href="../index.html#skins">Skin packs</a></li>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../index.html#guides">Tutorials</a></li>
             <li><a href="../index.html#development">Development</a></li>
           </ul>
