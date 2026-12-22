@@ -28,7 +28,7 @@ const PROJECTS = [
     slug: "smart-builder",
     name: "Smart Builder",
     version: "3.1.0",
-    mc: "Bedrock 26.30",
+    mc: "Bedrock",
     badge: "UPDATED",
     category: "Building",
     image: "images/projects/smart-builder-card.webp",
@@ -50,8 +50,8 @@ const PROJECTS = [
     slug: "smart-miner",
     name: "Smart Miner",
     version: "1.3.0",
-    mc: "Bedrock 1.21.60+ (tested to 26.30)",
-    badge: "NEW",
+    mc: "Bedrock 1.21.60+",
+    badge: "",
     category: "Mining",
     image: "images/projects/smart-miner-card.webp",
     description: "A complete mining overhaul: multi-block tools, ore scanner, machines, drones, new ores and progression."
@@ -61,7 +61,7 @@ const PROJECTS = [
     slug: "smart-storage-remastered",
     name: "Smart Storage Remastered",
     version: "Final",
-    mc: "Bedrock 26.0 – 26.30",
+    mc: "Bedrock 1.21.0+",
     badge: "",
     category: "Storage",
     image: "images/projects/smart-storage-remastered-card.webp",
@@ -83,7 +83,7 @@ const PROJECTS = [
     slug: "ryzen-dynamic-lights",
     name: "Ryzen Dynamic Lights",
     version: "2",
-    mc: "Bedrock 26.30",
+    mc: "Bedrock 1.26.30+",
     badge: "",
     category: "Lighting",
     image: "images/projects/ryzen-dynamic-lights-card.webp",
@@ -94,7 +94,7 @@ const PROJECTS = [
     slug: "ryzen-glowing-ores",
     name: "Ryzen Glowing Ores",
     version: "4.1",
-    mc: "Bedrock 1.21 – 26.30",
+    mc: "Bedrock 1.26.20+",
     badge: "",
     category: "Visual",
     image: "images/projects/ryzen-glowing-ores-card.webp",
@@ -116,7 +116,7 @@ const PROJECTS = [
     slug: "ryzen-backpacks",
     name: "Ryzen Backpacks",
     version: "2",
-    mc: "Bedrock 26.10 – 26.30",
+    mc: "Bedrock 1.21.80+",
     badge: "",
     category: "Storage",
     image: "images/projects/ryzen-backpacks-card.webp",
@@ -138,7 +138,7 @@ const PROJECTS = [
     slug: "custom-swords",
     name: "Custom Swords",
     version: "2.0.0",
-    mc: "Bedrock 26.30",
+    mc: "Bedrock 1.21.120+",
     badge: "",
     category: "Combat",
     image: "images/projects/custom-swords-card.webp",
@@ -203,7 +203,7 @@ const PROJECTS = [
     type: "map",     // "addon", "map" or "skin"
     slug: "one-chunk-all-dimensions",
     name: "One Chunk: All Dimensions",
-    version: "1.0",
+    version: "Latest",
     mc: "Bedrock",
     badge: "NEW",
     category: "One Chunk map",
@@ -214,7 +214,7 @@ const PROJECTS = [
     type: "map",     // "addon", "map" or "skin"
     slug: "oneblock-beyond",
     name: "ONEBLOCK: BEYOND",
-    version: "1.0",
+    version: "Latest",
     mc: "Bedrock",
     badge: "",
     category: "OneBlock map",
@@ -346,12 +346,19 @@ const SITE_LINKS = {
       if (e.target.closest("a")) setOpen(false);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); toggle.focus(); }
+    });
+    // Close when keyboard focus or a tap leaves the open menu
+    document.addEventListener("focusin", function (e) {
+      if (menu.classList.contains("open") && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (menu.classList.contains("open") && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
     });
   }
 
   /* ---------- Download stats + ratings (data/stats.json) ----------
-     data/stats.json is refreshed from MCPEDL every 6 hours by
+     data/stats.json is refreshed from MCPEDL every few hours by
      .github/workflows/update-stats.yml. Pages show the last known numbers. */
   var STATS = {}, HISTORY = {};
   function fmtCount(n) {
@@ -365,10 +372,6 @@ const SITE_LINKS = {
     var d = new Date(iso + "T12:00:00Z");
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
-  function gainLabel(st) {
-    var days = (Date.now() - new Date(st.gain_since + "T12:00:00Z")) / 864e5;
-    return days >= 6 ? "this week" : "since " + fmtDate(st.gain_since).replace(/, \d{4}$/, "");
-  }
   function stars(r) {
     if (r == null) return "";
     var pct = Math.max(0, Math.min(100, r / 5 * 100));
@@ -381,27 +384,20 @@ const SITE_LINKS = {
     var info = TYPE_INFO[p.type] || TYPE_INFO.addon;
     var st = STATS[p.slug] || {};
     var img = ROOT + esc(p.image);
-    var version = /^\d/.test(p.version) ? "v" + p.version : p.version;
+    var version = /^\d[\d.]*$/.test(p.version) ? "v" + p.version : p.version;
     var facts = [];
     if (st.downloads != null) facts.push('<span class="dl">' + fmtCount(st.downloads) + " downloads</span>");
     if (st.rating != null) facts.push('<span class="rt">' + stars(st.rating) + " " + st.rating.toFixed(1) + "</span>");
-    if (st.gain > 0) facts.push('<span class="gain" title="Downloads gained since ' + fmtDate(st.gain_since) + '">+' + fmtCount(st.gain) + " " + gainLabel(st) + "</span>");
+    var tag = p.badge ? '<span class="tag">' + esc(p.badge.charAt(0) + p.badge.slice(1).toLowerCase()) + "</span>" : "";
     return (
-      '<a class="card" href="' + pageUrl(p) + '">' +
-        '<div class="media">' +
-          (p.badge ? '<span class="tag">' + esc(p.badge) + "</span>" : "") +
-          '<img class="blur" src="' + img + '" alt="" aria-hidden="true" loading="lazy">' +
-          '<img class="fg" src="' + img + '" width="640" height="360" loading="lazy" alt="' +
-            esc(p.name) + " – Minecraft Bedrock " + info.label + '">' +
-        "</div>" +
-        '<div class="card-body">' +
-          '<h3 class="card-title">' + esc(p.name) + "</h3>" +
-          "<p>" + esc(p.description) + "</p>" +
-          '<div class="card-facts">' + facts.join("") + "</div>" +
-          '<div class="card-foot"><span>' + esc(p.category) + " · " + esc(version) + "</span>" +
-            (st.updated ? "<span>Updated " + fmtDate(st.updated) + "</span>" : "") + "</div>" +
-        "</div>" +
-      "</a>"
+      '<a class="card" href="' + pageUrl(p) + '"><div class="media">' + tag +
+        '<picture><source media="(max-width: 639px)" srcset="' + ROOT + "images/thumbs/" + p.slug + '-256.webp">' +
+        '<img src="' + img + '" width="640" height="360" loading="lazy" alt="' + esc(p.name) + ", Minecraft Bedrock " + info.label + '"></picture></div>' +
+        '<div class="card-body"><h3 class="card-title">' + esc(p.name) + "</h3>" +
+        "<p>" + esc(p.description) + "</p>" +
+        '<div class="card-facts">' + facts.join("") + "</div>" +
+        '<div class="card-foot"><span>' + esc(p.category) + ", " + esc(version) + "</span>" +
+        (st.updated ? "<span>Updated " + fmtDate(st.updated) + "</span>" : "") + "</div></div></a>"
     );
   }
 
@@ -439,6 +435,8 @@ const SITE_LINKS = {
     document.querySelectorAll("[data-project-grid]").forEach(function (grid) {
       // grids that only make sense with stats (e.g. Trending) wait for data/stats.json
       if (grid.hasAttribute("data-needs-stats") && !Object.keys(STATS).length) return;
+      // Cards already in the page are only redrawn once fresh stats arrive
+      if (!Object.keys(STATS).length && grid.querySelector(".card")) return;
       renderGrid(grid);
       var wrap = grid.closest("[data-reveal-with-stats]");
       if (wrap) wrap.hidden = false;
@@ -452,21 +450,55 @@ const SITE_LINKS = {
     var cats = [];
     PROJECTS.forEach(function (p) { if (p.type === type && cats.indexOf(p.category) < 0) cats.push(p.category); });
     var chips = bar.querySelector(".chips");
-    chips.innerHTML = ['<button type="button" class="chip on" data-cat="">All</button>'].concat(cats.sort().map(function (c) {
-      return '<button type="button" class="chip" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+    chips.innerHTML = ['<button type="button" class="chip on" aria-pressed="true" data-cat="">All</button>'].concat(cats.sort().map(function (c) {
+      return '<button type="button" class="chip" aria-pressed="false" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
     })).join("");
     chips.addEventListener("click", function (e) {
       var b = e.target.closest(".chip");
       if (!b) return;
       chips.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c === b); });
+      chips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
       grid.setAttribute("data-filter", b.getAttribute("data-cat"));
+      expand(grid);
       renderGrid(grid);
     });
     bar.querySelector("select").addEventListener("change", function (e) {
       grid.setAttribute("data-sort", e.target.value);
+      expand(grid);
       renderGrid(grid);
     });
   });
+
+  // "Show all" button under a shortened grid
+  function expand(grid) {
+    grid.classList.remove("collapsed");
+    document.querySelectorAll('[data-show-all="' + grid.id + '"]').forEach(function (b) { b.hidden = true; });
+  }
+  document.querySelectorAll("[data-show-all]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var grid = document.getElementById(btn.getAttribute("data-show-all"));
+      var next = grid.querySelectorAll(".card")[6];
+      expand(grid);
+      if (next) next.focus({ preventScroll: true });
+    });
+  });
+
+  // Inventory grid: the title shows the name of the slot you point at or tab to
+  document.querySelectorAll("[data-inv-title]").forEach(function (title) {
+    var box = title.parentNode, rest = title.textContent;
+    var show = function (e) { var a = e.target.closest("a[data-name]"); title.textContent = a ? a.getAttribute("data-name") : rest; };
+    box.addEventListener("pointerover", show);
+    box.addEventListener("focusin", show);
+    box.addEventListener("pointerleave", function () { title.textContent = rest; });
+    box.addEventListener("focusout", function () { title.textContent = rest; });
+  });
+
+  // One line in the Latest / Most downloaded lists (same markup as row() in build.py)
+  var KIND = { addon: "Addon", map: "Map", skin: "Skin pack" };
+  function row(p, side) {
+    return '<li><a href="' + pageUrl(p) + '"><img src="' + ROOT + "images/thumbs/" + p.slug + '.webp" width="48" height="48" alt="" loading="lazy">' +
+      "<span><b>" + esc(p.name) + "</b><small>" + KIND[p.type] + "</small></span><em>" + side + "</em></a></li>";
+  }
 
   // Fill numbers that live outside the cards
   function fillStats(data) {
@@ -479,7 +511,7 @@ const SITE_LINKS = {
     });
     if (data && data.total_downloads) {
       document.querySelectorAll("[data-total-downloads]").forEach(function (el) {
-        if (window.__countUp) window.__countUp(el, data.total_downloads); else el.textContent = data.total_downloads.toLocaleString("en-US");
+        el.textContent = data.total_downloads.toLocaleString("en-US");
       });
     }
     if (data && data.checked) {
@@ -488,13 +520,14 @@ const SITE_LINKS = {
         el.textContent = d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       });
     }
-    // "Recently updated" list under the spotlight (2nd to 5th most recent)
-    document.querySelectorAll("[data-recent]").forEach(function (ul) {
-      ul.innerHTML = PROJECTS.slice().sort(SORTS.updated).slice(1, 5).filter(function (p) {
-        return (STATS[p.slug] || {}).updated;
-      }).map(function (p) {
-        return '<li><a href="' + pageUrl(p) + '">' + esc(p.name) + "</a><span>" + fmtDate(STATS[p.slug].updated) + "</span></li>";
-      }).join("");
+    // Latest and Most downloaded lists on the home page
+    document.querySelectorAll("[data-latest-list]").forEach(function (ol) {
+      ol.innerHTML = PROJECTS.filter(function (p) { return (STATS[p.slug] || {}).updated; }).sort(SORTS.updated).slice(0, 5)
+        .map(function (p) { return row(p, fmtDate(STATS[p.slug].updated)); }).join("");
+    });
+    document.querySelectorAll("[data-trending-list]").forEach(function (ol) {
+      var top = PROJECTS.filter(function (p) { return (STATS[p.slug] || {}).gain > 0; }).sort(SORTS.trending).slice(0, 5);
+      if (top.length) ol.innerHTML = top.map(function (p) { return row(p, "+" + STATS[p.slug].gain.toLocaleString("en-US")); }).join("");
     });
     // Download history chart on project pages
     document.querySelectorAll("[data-chart]").forEach(function (box) {
@@ -528,17 +561,6 @@ const SITE_LINKS = {
         var g = sec.querySelector("[data-chart-gain]");
         if (g) g.textContent = "+" + (vals[vals.length - 1] - vals[0]).toLocaleString("en-US") + " since " + short(days[0]);
       }
-    });
-    // "Latest update" spotlight on the home page: most recently updated project
-    document.querySelectorAll("[data-latest]").forEach(function (box) {
-      var best = PROJECTS.slice().sort(SORTS.updated)[0];
-      if (!best || !(STATS[best.slug] || {}).updated) return;
-      box.querySelector("[data-latest-link]").href = pageUrl(best);
-      box.querySelector("[data-latest-name]").textContent = best.name;
-      box.querySelector("[data-latest-date]").textContent = fmtDate(STATS[best.slug].updated);
-      box.querySelector("[data-latest-desc]").textContent = best.description;
-      var im = box.querySelector("[data-latest-img]");
-      im.src = ROOT + best.image; im.alt = best.name;
     });
   }
 
@@ -596,66 +618,6 @@ const SITE_LINKS = {
   }
 
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var FINE = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  /* ---------- Fade-in on scroll (cards appear one after another) ---------- */
-  document.querySelectorAll(".cat-links").forEach(function (group) {
-    Array.prototype.forEach.call(group.querySelectorAll(".cat-link"), function (el, n) {
-      el.style.transitionDelay = Math.min(n, 8) * 70 + "ms";
-    });
-  });
-  var items = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !REDUCED) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("is-visible"); });
-  }
-
-  /* ---------- Header + scroll progress bar ---------- */
-  var header = document.querySelector(".site-header");
-  var bar = document.createElement("div");
-  bar.className = "scroll-progress";
-  document.body.appendChild(bar);
-  var ticking = false;
-  function onScroll() {
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
-    if (header) header.classList.toggle("scrolled", h.scrollTop > 10);
-    ticking = false;
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  onScroll();
-
-  /* ---------- Card spotlight + tilt (mouse/trackpad only) ---------- */
-  if (FINE && !REDUCED) {
-    document.addEventListener("pointermove", function (e) {
-      var card = e.target.closest && e.target.closest(".card, .cat-link, .panel, .social-card");
-      if (!card) return;
-      var r = card.getBoundingClientRect();
-      var x = e.clientX - r.left, y = e.clientY - r.top;
-      card.style.setProperty("--mx", x + "px");
-      card.style.setProperty("--my", y + "px");
-      if (card.classList.contains("card")) {
-        var rx = ((y / r.height) - 0.5) * -5, ry = ((x / r.width) - 0.5) * 5;
-        card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)";
-      }
-    }, { passive: true });
-    document.addEventListener("pointerout", function (e) {
-      var card = e.target.closest && e.target.closest(".card");
-      if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
-    });
-  }
 
   /* ---------- YouTube: load the player only when the thumbnail is clicked ---------- */
   document.querySelectorAll(".yt-facade").forEach(function (btn) {
@@ -701,33 +663,13 @@ const SITE_LINKS = {
   var ring = topBtn.querySelector(".ring"), RING = 2 * Math.PI * 20;
   ring.style.strokeDasharray = RING;
   topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); });
-  var banner = document.querySelector(".hero-banner img");
   function onScroll2() {
     var h = document.documentElement, max = h.scrollHeight - h.clientHeight, y = h.scrollTop;
     topBtn.classList.toggle("show", y > 600);
     ring.style.strokeDashoffset = RING * (1 - (max > 0 ? y / max : 0));
-    if (banner && !REDUCED && y < 900) banner.style.transform = "translateY(" + (y * 0.12) + "px) scale(1.04)";
   }
   window.addEventListener("scroll", function () { requestAnimationFrame(onScroll2); }, { passive: true });
   onScroll2();
-
-  /* ---------- Count up the download total once it's on screen ---------- */
-  function countUp(el, end) {
-    if (REDUCED || !("IntersectionObserver" in window)) { el.textContent = end.toLocaleString("en-US"); return; }
-    var io2 = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      io2.disconnect();
-      var t0 = null;
-      (function step(t) {
-        if (!t0) t0 = t;
-        var p = Math.min((t - t0) / 1200, 1);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
-        if (p < 1) requestAnimationFrame(step);
-      })(performance.now());
-    }, { threshold: 0.5 });
-    io2.observe(el);
-  }
-  window.__countUp = countUp;
 
   /* =======================================================================
      SITE SEARCH
