@@ -17,9 +17,10 @@ This folder and `AUDIT_REPORT.md` live only on the working branch: everything on
 | 8 | [Final QA and AdSense readiness](prompt-8.md) | Done, 22 Dec 2026 |
 | 9 | [Long-term growth](prompt-9.md) | Done, 22 Dec 2026 |
 
-## Still open from earlier stages
-- Waiting for the owner: gameplay screenshots, tested devices and versions, the exact AdSense message, contact email, reuse terms.
-- `privacy.html` says EEA/UK visitors will be asked for consent. True only if the consent message is on in AdSense. (Stage 5)
-- Smart Builder v3.1.0: supported Minecraft version not published anywhere.
-- Titles over 60 characters, descriptions over 160 and sitemap dates. (Stage 6)
-- The stats job refreshes `data/stats.json`, not the numbers written into the HTML; those update on the next build.
+## Still open
+All stages 0 to 9 are done. Waiting for the creator:
+- Real gameplay screenshots, new covers for Custom Swords and Java Craft
+- A few personal sentences for About, and answers for "How I make addons"
+- Upload dates of the 11 videos
+- In the pack files: author, license and minimum versions
+- Decision about the old Git history (a deleted note and two deleted pictures)
