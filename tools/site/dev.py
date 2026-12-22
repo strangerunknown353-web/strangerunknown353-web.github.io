@@ -168,7 +168,7 @@ ARTICLES = [
     ("code", "json", "storage_core.json (shortened)", '"minecraft:inventory": {\n  "inventory_size": 256,\n  "private": true,\n  "can_be_siphoned_from": false\n},\n"minecraft:physics": { "has_gravity": false, "has_collision": false },\n"minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },\n"minecraft:damage_sensor": {\n  "triggers": [{ "cause": "all", "deals_damage": false }]\n},\n"minecraft:persistent": {}'),
     ("p", "It can't fall, be pushed, be hurt or despawn, because losing it would lose the player's items. The largest inventory the addon gives one entity is 256 slots, so bigger chests use several of them.")]),
   ("cost", "What entities cost", [
-    ("p", "Every entity is work for the game on every tick, and a new mob also needs a model and a texture. If you only need to remember something, saved data is cheaper. See " + D("script-patterns", "saving data in scripts") + ".")]),
+    ("p", "Every entity is " + D("performance", "work for the game on every tick") + ", and a new mob also needs a model and a texture. If you only need to remember something, saved data is cheaper. See " + D("script-patterns", "saving data in scripts") + ".")]),
  ],
  "faq": [("My mob is invisible. What's missing?", "The client entity file in the resource pack. Its identifier has to be the same as in the behavior pack."), ("Should I edit a vanilla mob?", "Only for a pack that's meant for your own world. If two addons change the same mob, one of them loses.")],
  "related": ["resource-packs", "behavior-packs", "performance"], "checked": VALID + " The storage entity is from the published addon.", "sources": [S_ENT, S_COOP]},
@@ -306,6 +306,7 @@ ARTICLES = [
     ("p", "Without a limit, one player with a strange idea can freeze the world. Give every loop a maximum: at most 128 blocks per vein, 40 waypoints per player, 240 particles for a selection outline. Tell the player when a limit is reached instead of stopping silently."),
     ("tip", "Offer a setting for slow devices. Update rate, particles and animations are good candidates, because they cost much and change little.")]),
   ("measure", "Measure, don't guess", [
+    ("p", "If you use many entities, start with those. " + D("entities", "What they cost") + " is easy to underestimate."),
     ("p", "Test on the weakest phone you can get, with several addons active and more than one player. A fast PC hides every mistake on this page.")]),
  ],
  "faq": [("runJob or runInterval?", "runJob for one big task that ends. runInterval for something that repeats as long as the world is open."), ("Do functions cost less than scripts?", "It depends on what they do. A tick function with a few simple commands is cheap. One that searches for entities on every tick isn't.")],

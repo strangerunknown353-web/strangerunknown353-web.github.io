@@ -12,8 +12,8 @@ This folder and `AUDIT_REPORT.md` live only on the working branch: everything on
 | 3 | [Tutorials](prompt-3.md) | Done, 22 Dec 2026 |
 | 4 | [Development centre](prompt-4.md) | Done, 22 Dec 2026 |
 | 5 | [About, contact, trust](prompt-5.md) | Done, 22 Dec 2026 |
-| 6 | [SEO](prompt-6.md) | **Next** |
-| 7 | [Performance and accessibility](prompt-7.md) | |
+| 6 | [SEO](prompt-6.md) | Done, 22 Dec 2026 |
+| 7 | [Performance and accessibility](prompt-7.md) | **Next** |
 | 8 | [Final QA and AdSense readiness](prompt-8.md) | |
 | 9 | [Long-term growth](prompt-9.md) | |
 

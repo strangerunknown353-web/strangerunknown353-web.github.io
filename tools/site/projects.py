@@ -7,7 +7,6 @@ LINKS = {
     "mcpedl": "https://mcpedl.com/user/carbodiummc/",
     "discord": "https://discord.gg/WPtJEaTDR",
 }
-UPDATED = "2026-12-22"  # sitemap date: change it when page content really changes
 CF = "https://www.curseforge.com/minecraft-bedrock/"
 PE = "https://mcpedl.com/"
 

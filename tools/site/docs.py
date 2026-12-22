@@ -324,7 +324,6 @@ DOCS = {
     ("table", f"Settings ({C('/rvm:settings')})", ["Setting", "Options"], [
       ["Maximum vein size", "16, 32, 64 or 128 blocks"], ["Require sneaking", "On by default. Turn it off to vein mine without crouching."],
       ["Require correct tool", "Checks that your pickaxe can mine the ore"], ["Animations, particles, sounds", "On or off"]])],
-  "images": [("ryzen-vein-miner-1", "art", "How to trigger it, step by step."), ("ryzen-vein-miner-2", "art", "The settings menu.")],
   "mc_note": "The file itself says 1.26.0, but its scripts need a version that arrived with 1.26.30.",
   "min": "1.26.30", "api": "@minecraft/server 2.8.0, @minecraft/server-ui 2.1.0",
   "multi": "Settings are saved per player, and two players mining one vein don't get duplicate drops.",
@@ -505,5 +504,8 @@ CATALOG = {
       ["skyblock-survival", "A tiny island", "Building across to six more islands"]])},
   "skin": {"h1": "Minecraft Bedrock skin packs", "title": "Minecraft Bedrock Skin Packs by CarbodiumMc",
     "meta": "Free Minecraft Bedrock skin packs with 100 skins each: Creepypasta horror characters, and modern fashion with matching duos.",
-    "intro": "Two packs with 100 skins each. Import the .mcpack file, then choose a skin under Classic Skins in the Dressing Room."},
+    "intro": "Two packs with 100 skins each. Import the .mcpack file, then choose a skin under Classic Skins in the Dressing Room.",
+    "table": ("Which pack suits you?", ["Pack", "Good for", "Good to know"], [
+      ["creepypasta-dimensions", "Horror roleplay and scary videos: Herobrine, Slenderman, folklore creatures and corrupted mobs", "Some skins use custom models and need extra import steps"],
+      ["modern-fits-skinpack", "Everyday outfits in 10 styles, from streetwear to formal, and five matching pairs for two players", "All skins import the normal way"]])},
 }
