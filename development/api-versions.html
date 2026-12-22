@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedrock Script API Versions and Minecraft Versions</title>
+  <meta name="description" content="A table of stable @minecraft/server versions with the Minecraft release each one needs, when key features arrived, and how to test an addon against them.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/development/api-versions.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="Bedrock Script API Versions and Minecraft Versions">
+  <meta property="og:description" content="A table of stable @minecraft/server versions with the Minecraft release each one needs, when key features arrived, and how to test an addon against them.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/development/api-versions.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bedrock Script API Versions and Minecraft Versions">
+  <meta name="twitter:description" content="A table of stable @minecraft/server versions with the Minecraft release each one needs, when key features arrived, and how to test an addon against them.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Which Script API version needs which Minecraft version?",
+  "description": "A table of stable @minecraft/server versions with the Minecraft release each one needs, when key features arrived, and how to test an addon against them.",
+  "url": "https://strangerunknown353-web.github.io/development/api-versions.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/development/api-versions.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Development",
+      "item": "https://strangerunknown353-web.github.io/development/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Which Script API version needs which Minecraft version?",
+      "item": "https://strangerunknown353-web.github.io/development/api-versions.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I always use the newest version?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Microsoft recommends the newest stable version at the time of your release. The price is that players on older versions can't use the addon. Take the lowest version that has what you need."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I support old and new versions with one file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sometimes. Many addons publish two files instead. Smart Builder has a main file with scripts for 2.0.0 and a Legacy file with scripts for 1.11.0."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/">Tutorials</a></li>
+          <li><a href="../development/" aria-current="page">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Development</a></li>
+        <li aria-current="page">Which Script API version needs which Minecraft version?</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>Which Script API version needs which Minecraft version?</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Script API · Advanced</p>
+        <p class="lead">If the manifest asks for a script version that the player's game doesn't have, the scripts don't start at all. The items may still show up, so it looks as if your addon is simply broken. These tables help you state the right minimum.</p>
+      </header>
+      <dl class="needs"><div><dt>You need</dt><dd>Node.js on a computer, for the test at the end</dd></div><div><dt>Applies to</dt><dd>Stable versions up to @minecraft/server 2.12.0 (Minecraft 1.26.70)</dd></div></dl>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this article</h2>
+        <ul>
+          <li><a href="#table">Script versions and Minecraft versions</a></li>
+          <li><a href="#rule">The rule that surprises people</a></li>
+          <li><a href="#features">When features became stable</a></li>
+          <li><a href="#v2">Moving from 1.x to 2.x</a></li>
+          <li><a href="#test">Test your code against a version</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="table">
+        <h2 id="table">Script versions and Minecraft versions</h2>
+        <table class="data cols-3">
+          <caption>Oldest Minecraft version for each stable module</caption>
+          <thead><tr><th scope="col">@minecraft/server</th><th scope="col">Minecraft</th><th scope="col">@minecraft/server-ui</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1.11.0</th><td>1.21.0</td><td>1.1.0</td></tr>
+            <tr><th scope="row">1.13.0</th><td>1.21.20</td><td>1.2.0</td></tr>
+            <tr><th scope="row">1.14.0</th><td>1.21.30</td><td>1.3.0</td></tr>
+            <tr><th scope="row">1.15.0</th><td>1.21.40</td><td>1.3.0</td></tr>
+            <tr><th scope="row">1.16.0</th><td>1.21.50</td><td>1.3.0</td></tr>
+            <tr><th scope="row">1.17.0</th><td>1.21.60</td><td>1.3.0</td></tr>
+            <tr><th scope="row">2.0.0</th><td>1.21.90</td><td>2.0.0</td></tr>
+            <tr><th scope="row">2.1.0</th><td>1.21.100</td><td>2.0.0</td></tr>
+            <tr><th scope="row">2.2.0</th><td>1.21.110</td><td>2.0.0</td></tr>
+            <tr><th scope="row">2.3.0</th><td>1.21.120</td><td>2.0.0</td></tr>
+            <tr><th scope="row">2.4.0</th><td>1.21.130</td><td>2.0.0</td></tr>
+            <tr><th scope="row">2.5.0</th><td>1.26.0</td><td>2.0.0</td></tr>
+            <tr><th scope="row">2.6.0</th><td>1.26.10</td><td>2.0.0</td></tr>
+            <tr><th scope="row">2.7.0</th><td>1.26.20</td><td>2.0.0</td></tr>
+            <tr><th scope="row">2.8.0</th><td>1.26.30</td><td>2.1.0</td></tr>
+            <tr><th scope="row">2.9.0</th><td>1.26.40</td><td>2.1.0</td></tr>
+            <tr><th scope="row">2.10.0</th><td>1.26.50</td><td>2.2.0</td></tr>
+            <tr><th scope="row">2.11.0</th><td>1.26.60</td><td>2.3.0</td></tr>
+            <tr><th scope="row">2.12.0</th><td>1.26.70</td><td>2.4.0</td></tr>
+          </tbody>
+        </table>
+        <p>Up to 1.17.0, this is Microsoft's own list. The rest is worked out from the version labels of the official npm packages: when a Minecraft release ships with 2.9.0 as its beta, 2.8.0 is its newest stable version.</p>
+      </section>
+      <section aria-labelledby="rule">
+        <h2 id="rule">The rule that surprises people</h2>
+        <p>Within one major version, Minecraft gives you a newer module than you asked for. A pack that asks for 1.11.0 gets the newest 1.x version the game has. So an old number can work in a new game, and still fail in the version you wrote as your minimum.</p>
+        <p>A real example: the manifest of <a href="../addons/ryzen-vein-miner.html">Ryzen Vein Miner</a> names Minecraft 1.26.0, but it asks for <code>@minecraft/server</code> 2.8.0, which needs 1.26.30. The project page therefore says 1.26.30.</p>
+        <div class="callout"><strong>Tip.</strong> Set <code>min_engine_version</code> to the version from the table, not to the version you happen to play.</div>
+      </section>
+      <section aria-labelledby="features">
+        <h2 id="features">When features became stable</h2>
+        <p>I compared the type definitions of 31 stable releases, from 1.2.0 to 2.12.0:</p>
+        <table class="data cols-2">
+          <caption>First stable version</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Since</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>world.beforeEvents</code></th><td>1.4.0</td></tr>
+            <tr><th scope="row">Dynamic properties on the world and entities</th><td>1.7.0</td></tr>
+            <tr><th scope="row">Dynamic properties on items</th><td>1.9.0</td></tr>
+            <tr><th scope="row"><code>system.runJob</code></th><td>1.12.0</td></tr>
+            <tr><th scope="row">Custom item and block components</th><td>1.12.0</td></tr>
+            <tr><th scope="row"><code>beforeEvents.playerInteractWithBlock</code></th><td>1.15.0</td></tr>
+            <tr><th scope="row"><code>system.beforeEvents.startup</code></th><td>2.0.0</td></tr>
+            <tr><th scope="row"><code>afterEvents.worldLoad</code></th><td>2.0.0</td></tr>
+            <tr><th scope="row">Custom slash commands</th><td>2.1.0</td></tr>
+            <tr><th scope="row"><code>dimension.getBiome</code></th><td>2.3.0</td></tr>
+            <tr><th scope="row">Text and shapes drawn in the world</th><td>2.8.0</td></tr>
+            <tr><th scope="row"><code>beforeEvents.chatSend</code></th><td>Not stable yet</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="v2">
+        <h2 id="v2">Moving from 1.x to 2.x</h2>
+        <table class="data cols-2">
+          <caption>Changes that break old code</caption>
+          <thead><tr><th scope="col">1.x</th><th scope="col">2.x</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>entity.isValid()</code></th><td><code>entity.isValid</code>, without brackets</td></tr>
+            <tr><th scope="row"><code>beforeEvents.worldInitialize</code></th><td><code>system.beforeEvents.startup</code></td></tr>
+            <tr><th scope="row"><code>afterEvents.worldInitialize</code></th><td><code>afterEvents.worldLoad</code></td></tr>
+            <tr><th scope="row"><code>dimension.runCommandAsync</code></th><td>Removed. Use <code>runCommand</code>.</td></tr>
+            <tr><th scope="row"><code>form.toggle("Sounds", true)</code></th><td><code>form.toggle("Sounds", { defaultValue: true })</code></td></tr>
+          </tbody>
+        </table>
+        <p>The last one belongs to <code>@minecraft/server-ui</code>. Mixing the two styles is easy to miss, because only the menu stops working.</p>
+      </section>
+      <section aria-labelledby="test">
+        <h2 id="test">Test your code against a version</h2>
+        <p>You can find most version mistakes without starting the game. Install the type definitions for exactly the versions in your manifest:</p>
+        <figure class="code"><figcaption><span>In your project folder</span></figcaption><pre tabindex="0"><code>npm init -y
+npm install typescript @minecraft/server@2.1.0 @minecraft/server-ui@2.0.0</code></pre></figure>
+        <figure class="code"><figcaption><span>tsconfig.json</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code>{
+  <span class="t-p">&quot;compilerOptions&quot;</span>: {
+    <span class="t-p">&quot;allowJs&quot;</span>: <span class="t-k">true</span>,
+    <span class="t-p">&quot;checkJs&quot;</span>: <span class="t-k">true</span>,
+    <span class="t-p">&quot;noEmit&quot;</span>: <span class="t-k">true</span>,
+    <span class="t-p">&quot;target&quot;</span>: <span class="t-s">&quot;ES2022&quot;</span>,
+    <span class="t-p">&quot;module&quot;</span>: <span class="t-s">&quot;ES2022&quot;</span>,
+    <span class="t-p">&quot;moduleResolution&quot;</span>: <span class="t-s">&quot;node&quot;</span>,
+    <span class="t-p">&quot;skipLibCheck&quot;</span>: <span class="t-k">true</span>,
+    <span class="t-p">&quot;types&quot;</span>: []
+  },
+  <span class="t-p">&quot;include&quot;</span>: [<span class="t-s">&quot;scripts/**/*.js&quot;</span>]
+}</code></pre></figure>
+        <p>Then run <code>npx tsc</code>. For four typical mistakes, it prints this:</p>
+        <figure class="code"><figcaption><span>Real output for @minecraft/server 2.1.0</span></figcaption><pre tabindex="0"><code>error TS2339: Property &#x27;chatSend&#x27; does not exist on type &#x27;WorldBeforeEvents&#x27;.
+error TS2339: Property &#x27;worldInitialize&#x27; does not exist on type &#x27;WorldAfterEvents&#x27;.
+error TS2349: This expression is not callable. Type &#x27;Boolean&#x27; has no call signatures.
+error TS2559: Type &#x27;true&#x27; has no properties in common with type &#x27;ModalFormDataToggleOptions&#x27;.</code></pre></figure>
+        <p>It also complains about harmless things, so read each message. And it can't tell you whether the addon is fun, fast or free of bugs. For that you still have to play it, on the oldest version you promise and on the newest one.</p>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Should I always use the newest version?</summary>
+            <div><p>Microsoft recommends the newest stable version at the time of your release. The price is that players on older versions can't use the addon. Take the lowest version that has what you need.</p></div>
+          </details>
+          <details>
+            <summary>Can I support old and new versions with one file?</summary>
+            <div><p>Sometimes. Many addons publish two files instead. Smart Builder has a main file with scripts for 2.0.0 and a Legacy file with scripts for 1.11.0.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> Checked in December 2026 against Microsoft's versioning page and the packages on npm. The error messages are real output from TypeScript 5. Hotfix releases aren't listed separately.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/versioning" target="_blank" rel="noopener">Microsoft: script module versioning</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/v2-overview" target="_blank" rel="noopener">Microsoft: Scripting API version 2</a>, <a href="https://www.npmjs.com/package/@minecraft/server" target="_blank" rel="noopener">npm: @minecraft/server type definitions</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related articles</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="script-api.html" data-find="how the minecraft bedrock script api works when your code runs, why some calls fail, and your first slash command. script api javascript events beforeevents afterevents system.run startup custom command privilege" data-cat="Script API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><span><b>How the Minecraft Bedrock Script API works</b><span>When your code runs, why some calls fail, and your first slash command.</span></span></a>
+          <a class="tut-card" href="debugging.html" data-find="how to debug a minecraft bedrock addon the content log, a validator, and the errors they do and don&#x27;t find. testing and performance content log error json invalid manifest validator mct common errors script not loading" data-cat="Testing and performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to debug a Minecraft Bedrock addon</b><span>The content log, a validator, and the errors they do and don&#x27;t find.</span></span></a>
+          <a class="tut-card" href="script-patterns.html" data-find="script patterns for menus, saved data and clean-up four problems nearly every addon runs into, with code from real solutions. script api forms ui userbusy dynamic property itemstack copy inventory setitem uninstall light blocks settings" data-cat="Script API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><span><b>Script patterns for menus, saved data and clean-up</b><span>Four problems nearly every addon runs into, with code from real solutions.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All articles</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../development/">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

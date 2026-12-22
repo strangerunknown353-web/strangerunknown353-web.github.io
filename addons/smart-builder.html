@@ -132,7 +132,7 @@
       "name": "What is the Legacy download?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Version 3.1.0 comes in two files. The main one needs Minecraft 1.21.90 or newer. The Legacy file is for 1.21.0 and newer."
+        "text": "Version 3.1.0 comes in two files. The main one needs Minecraft 1.21.90 or newer. The Legacy file is for 1.21.20 and newer."
       }
     }
   ]
@@ -160,7 +160,7 @@
           <li><a href="../maps/">Maps</a></li>
           <li><a href="../skins/">Skins</a></li>
           <li><a href="../tutorials/">Tutorials</a></li>
-          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../development/">Development</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
           <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
@@ -251,6 +251,7 @@
           <li><strong>Advanced controls</strong><span>Two-corner selection with a particle outline, palettes, symmetry, grid snapping, axis locking and undo/redo history.</span></li>
           <li><strong>Build management</strong><span>Monitor progress, queue or cancel operations, and set build speed and operation limits.</span></li>
         </ul>
+        <p class="note">Make addons yourself? Read <a href="../development/script-patterns.html">why its menus always open</a>.</p>
       </div>
     </section>
 
@@ -319,12 +320,12 @@
       <div class="container narrow">
         <h2 id="compatibility-title">Compatibility</h2>
         <dl class="facts">
-          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.21.90. The Legacy file is for older versions and declares 1.21.0 as its minimum.</dd></div>
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.21.90. The Legacy file is for older versions. It says 1.21.0, but its menus need 1.21.20.</dd></div>
           <div><dt>Packs</dt><dd>Behavior pack and resource pack</dd></div>
           <div><dt>Experiments</dt><dd>The file only asks for stable script modules, so Beta APIs shouldn't be needed.</dd></div>
           <div><dt>Script modules</dt><dd><code>@minecraft/server 2.0.0</code> and <code>@minecraft/server-ui 2.0.0</code></dd></div>
         </dl>
-        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+        <p class="note">The minimum version comes from the newest file and the script version it uses. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
       </div>
     </section>
 
@@ -347,7 +348,7 @@
         <div class="faq">
           <details>
             <summary>The addon won't load on an older Minecraft version</summary>
-            <div><p>Use the Legacy file. The main file needs 1.21.90 or newer, the Legacy file 1.21.0.</p></div>
+            <div><p>Use the Legacy file. The main file needs 1.21.90 or newer, the Legacy file 1.21.20.</p></div>
           </details>
           <details>
             <summary>A build has stopped</summary>
@@ -380,7 +381,7 @@
           </details>
           <details>
             <summary>What is the Legacy download?</summary>
-            <div><p>Version 3.1.0 comes in two files. The main one needs Minecraft 1.21.90 or newer. The Legacy file is for 1.21.0 and newer.</p></div>
+            <div><p>Version 3.1.0 comes in two files. The main one needs Minecraft 1.21.90 or newer. The Legacy file is for 1.21.20 and newer.</p></div>
           </details>
         </div>
       </div>
@@ -413,7 +414,7 @@
         <p>The buttons open the project's own page on CurseForge or MCPEDL, where you pick the file. These are the newest files:</p>
         <ul class="files">
           <li><code>Smart_Builder_v3.1.0.mcaddon</code><span>Both packs, for Minecraft 1.21.90 and newer (685 KB)</span></li>
-          <li><code>Smart_Builder_Legacy_v3.1.0.mcaddon</code><span>Both packs, for Minecraft 1.21.0 and newer (685 KB)</span></li>
+          <li><code>Smart_Builder_Legacy_v3.1.0.mcaddon</code><span>Both packs, for Minecraft 1.21.20 and newer (685 KB)</span></li>
         </ul>
         <div class="downloads">
             <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/smart-builder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
@@ -426,8 +427,8 @@
       <div class="container">
         <h2 id="related-title">Related projects</h2>
         <div class="card-grid" data-project-grid data-slugs="smart-rail-builder,smart-storage-remastered,smart-miner">
-          <a class="card" href="../addons/smart-rail-builder.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-rail-builder-256.webp"><img src="../images/projects/smart-rail-builder-card.webp" width="640" height="360" loading="lazy" alt="Smart Rail Builder, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Rail Builder</h3><p>Automatically build railways: straight tracks, bridges and tunnels, with inventory and safety checks.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.0+</span><span class="dl">4.3k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 2.7 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:54%">★★★★★</span></span> 2.7</span></div><div class="card-foot"><span>Building, v2.0.0</span><span>Updated Nov 30, 2026</span></div></div></a>
-          <a class="card" href="../addons/smart-storage-remastered.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-storage-remastered-256.webp"><img src="../images/projects/smart-storage-remastered-card.webp" width="640" height="360" loading="lazy" alt="Smart Storage Remastered, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Storage Remastered</h3><p>Tiered smart chests, drawers, searchable storage networks, wireless access, backpacks and automation.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.0+</span><span class="dl">1.1k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:60%">★★★★★</span></span> 3.0</span></div><div class="card-foot"><span>Storage, v1.16.2</span><span>Updated Nov 2, 2026</span></div></div></a>
+          <a class="card" href="../addons/smart-rail-builder.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-rail-builder-256.webp"><img src="../images/projects/smart-rail-builder-card.webp" width="640" height="360" loading="lazy" alt="Smart Rail Builder, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Rail Builder</h3><p>Automatically build railways: straight tracks, bridges and tunnels, with inventory and safety checks.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">4.3k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 2.7 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:54%">★★★★★</span></span> 2.7</span></div><div class="card-foot"><span>Building, v2.0.0</span><span>Updated Nov 30, 2026</span></div></div></a>
+          <a class="card" href="../addons/smart-storage-remastered.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-storage-remastered-256.webp"><img src="../images/projects/smart-storage-remastered-card.webp" width="640" height="360" loading="lazy" alt="Smart Storage Remastered, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Storage Remastered</h3><p>Tiered smart chests, drawers, searchable storage networks, wireless access, backpacks and automation.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.40+</span><span class="dl">1.1k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:60%">★★★★★</span></span> 3.0</span></div><div class="card-foot"><span>Storage, v1.16.2</span><span>Updated Nov 2, 2026</span></div></div></a>
           <a class="card" href="../addons/smart-miner.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-miner-256.webp"><img src="../images/projects/smart-miner-card.webp" width="640" height="360" loading="lazy" alt="Smart Miner, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Miner</h3><p>A complete mining overhaul: multi-block tools, ore scanner, machines, drones, new ores and progression.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.60+</span><span class="dl">714 downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> 5.0</span></div><div class="card-foot"><span>Mining and gathering, v1.4.0</span><span>Updated Nov 15, 2026</span></div></div></a>
         </div>
         <p class="see-all"><a href="./">See all addons</a></p>
@@ -474,7 +475,7 @@
             <li><a href="../maps/">Maps</a></li>
             <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../tutorials/">Tutorials</a></li>
-            <li><a href="../index.html#development">Development</a></li>
+            <li><a href="../development/">Development</a></li>
           </ul>
         </div>
         <div class="footer-col">

@@ -54,11 +54,11 @@ const PROJECTS = [
     slug: "smart-storage-remastered",
     name: "Smart Storage Remastered",
     version: "1.16.2",
-    mc: "Bedrock 1.21.0+",
+    mc: "Bedrock 1.21.40+",
     badge: "",
     category: "Storage",
     group: "Storage",
-    min: "1.21.0",
+    min: "1.21.40",
     image: "images/projects/smart-storage-remastered-card.webp",
     description: "Tiered smart chests, drawers, searchable storage networks, wireless access, backpacks and automation."
   },
@@ -67,11 +67,11 @@ const PROJECTS = [
     slug: "smart-rail-builder",
     name: "Smart Rail Builder",
     version: "2.0.0",
-    mc: "Bedrock 1.26.0+",
+    mc: "Bedrock 1.26.30+",
     badge: "",
     category: "Building",
     group: "Building",
-    min: "1.26.0",
+    min: "1.26.30",
     image: "images/projects/smart-rail-builder-card.webp",
     description: "Automatically build railways: straight tracks, bridges and tunnels, with inventory and safety checks."
   },
@@ -119,11 +119,11 @@ const PROJECTS = [
     slug: "ryzen-backpacks",
     name: "Ryzen Backpacks",
     version: "2",
-    mc: "Bedrock 1.26.0+",
+    mc: "Bedrock 1.26.30+",
     badge: "",
     category: "Storage",
     group: "Storage",
-    min: "1.26.0",
+    min: "1.26.30",
     image: "images/projects/ryzen-backpacks-card.webp",
     description: "Simple portable storage with 12 craftable backpack tiers, from 9 to 54 slots."
   },
@@ -171,11 +171,11 @@ const PROJECTS = [
     slug: "ryzen-vein-miner",
     name: "Ryzen Vein Miner",
     version: "1.0.0",
-    mc: "Bedrock 1.26.0+",
+    mc: "Bedrock 1.26.30+",
     badge: "",
     category: "Mining and gathering",
     group: "Mining and gathering",
-    min: "1.26.0",
+    min: "1.26.30",
     image: "images/projects/ryzen-vein-miner-card.webp",
     description: "Break one ore block and the whole connected vein comes with it, just like vanilla, only faster."
   },
@@ -702,6 +702,15 @@ const SITE_LINKS = {
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
   }
 
+  /* ---------- Copy buttons on code examples ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    if (!navigator.clipboard) { btn.hidden = true; return; }
+    btn.addEventListener("click", function () {
+      var code = btn.closest(".code").querySelector("code").textContent;
+      navigator.clipboard.writeText(code).then(function () { toast("Code copied"); }, function () { toast("Copying isn't allowed here"); });
+    });
+  });
+
   /* ---------- Share button on project pages ---------- */
   document.querySelectorAll("[data-share]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -745,6 +754,7 @@ const SITE_LINKS = {
     { name: "FAQ", url: "faq.html", meta: "Help", description: "Achievements, Realms, consoles, updating addons and more." },
     { name: "Contact", url: "contact.html", meta: "Page", description: "Support, bug reports and social links." },
     { name: "Privacy Policy", url: "privacy.html", meta: "Page", description: "Cookies, AdSense and analytics." },
+    { name: "All development articles", url: "development/", meta: "Page", description: "How Bedrock packs and scripts work, for addon makers." },
     { name: "All tutorials", url: "tutorials/", meta: "Page", description: "Help with installing, fixing and organizing addons, maps and skins." },
     {"name": "How to install Minecraft Bedrock addons on Android", "url": "tutorials/install-addons-android.html", "meta": "Tutorial", "description": "From the download to a working addon, with a quick test at the end.", "keys": "mcaddon mcpack phone tablet download files by google open with mcpe"},
     {"name": "How to install Minecraft Bedrock maps on Android", "url": "tutorials/install-maps-android.html", "meta": "Tutorial", "description": "Import a .mcworld file, and start a map over without losing progress.", "keys": "mcworld world skyblock oneblock one chunk import worlds list"},
@@ -755,7 +765,16 @@ const SITE_LINKS = {
     {"name": "How to fix missing textures in Bedrock addons", "url": "tutorials/fix-missing-textures.html", "meta": "Tutorial", "description": "No icons, purple blocks or odd item names: find the cause by what you see.", "keys": "purple black invisible no icon missing texture resource pack names tile item"},
     {"name": "How to fix resource pack and addon conflicts", "url": "tutorials/fix-pack-conflicts.html", "meta": "Tutorial", "description": "How pack order decides who wins, with real examples from my own addons.", "keys": "order priority stack overlap incompatible two addons hud same recipe"},
     {"name": "How to fix addon problems in Bedrock multiplayer", "url": "tutorials/multiplayer-addon-problems.html", "meta": "Tutorial", "description": "Who needs the addon, stuck downloads, Realms, servers and consoles.", "keys": "friends join realms server console xbox playstation switch download packs stuck host lan"},
-    {"name": "How to manage Minecraft Bedrock storage and addon files", "url": "tutorials/manage-storage.html", "meta": "Tutorial", "description": "Clean up packs in the right order, and back up worlds before you do.", "keys": "delete packs space cache backup world export com.mojang folder uninstall android data update"}
+    {"name": "How to manage Minecraft Bedrock storage and addon files", "url": "tutorials/manage-storage.html", "meta": "Tutorial", "description": "Clean up packs in the right order, and back up worlds before you do.", "keys": "delete packs space cache backup world export com.mojang folder uninstall android data update"},
+    {"name": "How a Minecraft Bedrock behavior pack is built", "url": "development/behavior-packs.html", "meta": "Development", "description": "Folders, the manifest, a recipe and a loot table, explained with one small pack.", "keys": "manifest uuid recipes loot tables functions folder structure data module"},
+    {"name": "Resource pack structure in Minecraft Bedrock", "url": "development/resource-packs.html", "meta": "Development", "description": "Follow the names from an item to its icon, and from a mob to its model.", "keys": "item_texture lang geometry render controller attachable client entity materials textures"},
+    {"name": "How to create a custom item in Minecraft Bedrock", "url": "development/custom-item.html", "meta": "Development", "description": "A craftable charm with its own ability, in five complete files.", "keys": "custom component item json icon display name cooldown onUse registerCustomComponent"},
+    {"name": "Understanding Minecraft Bedrock entities", "url": "development/entities.html", "meta": "Development", "description": "Components, groups and events, with one simple mob and one invisible one.", "keys": "mob components component groups events behavior priority summon inventory"},
+    {"name": "How the Minecraft Bedrock Script API works", "url": "development/script-api.html", "meta": "Development", "description": "When your code runs, why some calls fail, and your first slash command.", "keys": "javascript events beforeEvents afterEvents system.run startup custom command privilege"},
+    {"name": "Which Script API version needs which Minecraft version?", "url": "development/api-versions.html", "meta": "Development", "description": "Two lookup tables, and a quick way to test your code against a version.", "keys": "compatibility min_engine_version semver 2.0.0 isValid worldInitialize npm typescript test minecraft versions table"},
+    {"name": "Script patterns for menus, saved data and clean-up", "url": "development/script-patterns.html", "meta": "Development", "description": "Four problems nearly every addon runs into, with code from real solutions.", "keys": "forms ui UserBusy dynamic property itemstack copy inventory setItem uninstall light blocks settings"},
+    {"name": "How to keep Bedrock addons fast on low-end phones", "url": "development/performance.html", "meta": "Development", "description": "Spread the work, scan less and set limits, with numbers from real addons.", "keys": "lag runJob runInterval budget tick optimization low-end android generator scan"},
+    {"name": "How to debug a Minecraft Bedrock addon", "url": "development/debugging.html", "meta": "Development", "description": "The content log, a validator, and the errors they do and don't find.", "keys": "content log error json invalid manifest validator mct common errors script not loading"}
   ];
   var TYPE_LABEL = { addon: "Addon", map: "Map", skin: "Skin pack" };
 

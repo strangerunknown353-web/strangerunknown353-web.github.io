@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Debug Minecraft Bedrock Addons</title>
+  <meta name="description" content="Find out why a Bedrock addon doesn&#x27;t work: turn on the content log, validate the pack, and recognize the most common manifest, JSON and script errors.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/development/debugging.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="How to Debug Minecraft Bedrock Addons">
+  <meta property="og:description" content="Find out why a Bedrock addon doesn&#x27;t work: turn on the content log, validate the pack, and recognize the most common manifest, JSON and script errors.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/development/debugging.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Debug Minecraft Bedrock Addons">
+  <meta name="twitter:description" content="Find out why a Bedrock addon doesn&#x27;t work: turn on the content log, validate the pack, and recognize the most common manifest, JSON and script errors.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to debug a Minecraft Bedrock addon",
+  "description": "Find out why a Bedrock addon doesn't work: turn on the content log, validate the pack, and recognize the most common manifest, JSON and script errors.",
+  "url": "https://strangerunknown353-web.github.io/development/debugging.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/development/debugging.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Development",
+      "item": "https://strangerunknown353-web.github.io/development/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to debug a Minecraft Bedrock addon",
+      "item": "https://strangerunknown353-web.github.io/development/debugging.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "It works for me, but not for others. Why?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often they have an older Minecraft version, other addons, or only one of the two packs. Ask for those three things in every bug report."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see the content log on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can turn on the on-screen log there too. Reading the log file is much easier on a PC."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/">Tutorials</a></li>
+          <li><a href="../development/" aria-current="page">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Development</a></li>
+        <li aria-current="page">How to debug a Minecraft Bedrock addon</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>How to debug a Minecraft Bedrock addon</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Testing and performance · Beginner</p>
+        <p class="lead">Minecraft rarely tells players what's wrong with an addon. It does tell you, if you know where to look. Work from the outside in: is the pack valid, is it active, does the script start, and only then, is the code right?</p>
+      </header>
+      <dl class="needs"><div><dt>You need</dt><dd>Your pack, and a new test world</dd></div><div><dt>Applies to</dt><dd>Minecraft Creator Tools 0.23.1</dd></div></dl>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this article</h2>
+        <ul>
+          <li><a href="#log">1. Turn on the content log</a></li>
+          <li><a href="#validate">2. Run a validator</a></li>
+          <li><a href="#common">3. Match the symptom</a></li>
+          <li><a href="#print">4. Follow the code</a></li>
+          <li><a href="#half">5. Make it smaller</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="log">
+        <h2 id="log">1. Turn on the content log</h2>
+        <ol class="steps">
+          <li>Open Settings, then Creator.</li>
+          <li>Turn on the content log file and the content log GUI.</li>
+          <li>Open your world. Errors appear on the screen and in the file.</li>
+        </ol>
+        <p>On Windows, the files are in <code>%appdata%\Minecraft Bedrock\logs</code>. Read the first error first. The ones after it are often only consequences.</p>
+      </section>
+      <section aria-labelledby="validate">
+        <h2 id="validate">2. Run a validator</h2>
+        <p>Minecraft Creator Tools checks a pack without starting the game. It runs in the browser, or on the command line with Node.js:</p>
+        <figure class="code"><figcaption><span>In the folder that contains both packs</span></figcaption><pre tabindex="0"><code>npm install @minecraft/creator-tools
+npx mct validate all -i . -o report</code></pre></figure>
+        <p>To see what it finds, I broke the example pack on purpose, one mistake at a time:</p>
+        <table class="data cols-2">
+          <caption>Mistakes and what the validator said</caption>
+          <thead><tr><th scope="col">Mistake</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A missing comma</th><td>“JSON file is not JSON compliant: Expected ',' or '}' after property value in JSON at position 356 (line 12 column 7)”</td></tr>
+            <tr><th scope="row">The same UUID in the header and a module</th><td>“Duplicate UUID found. All UUIDs must be unique”</td></tr>
+            <tr><th scope="row">The icon picture deleted</th><td>A warning: “Link to texture is not found in this pack”</td></tr>
+            <tr><th scope="row">A misspelled component, <code>max_stack_sizee</code></th><td><strong>Nothing</strong></td></tr>
+            <tr><th scope="row">The wrong version number in a dependency</th><td><strong>Nothing</strong></td></tr>
+          </tbody>
+        </table>
+        <p>So a clean report is a good start, but not proof that the pack works.</p>
+      </section>
+      <section aria-labelledby="common">
+        <h2 id="common">3. Match the symptom</h2>
+        <table class="data cols-2">
+          <caption>Common errors</caption>
+          <thead><tr><th scope="col">What you see</th><th scope="col">Check first</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The pack isn't in the list</th><td><code>manifest.json</code>: is it valid, and directly in the pack folder?</td></tr>
+            <tr><th scope="row">The pack is there, but nothing from it exists</th><td>The folder names, then the <code>format_version</code> of the files</td></tr>
+            <tr><th scope="row">Items exist, but scripts don't run</th><td>The script version. See <a href="api-versions.html">which Minecraft version it needs</a></td></tr>
+            <tr><th scope="row">One item is missing</th><td>The JSON of that file, then its identifier. Only small letters are allowed.</td></tr>
+            <tr><th scope="row">No icon or a strange name</th><td>The names in <code>item_texture.json</code> and the <code>.lang</code> file</td></tr>
+            <tr><th scope="row">An error about privileges</th><td>Code in a before event that changes the world. Move it into <code>system.run</code>.</td></tr>
+            <tr><th scope="row">“Cannot read property … of undefined”</th><td>A player who left, or a block in an area that isn't loaded</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="print">
+        <h2 id="print">4. Follow the code</h2>
+        <p><code>console.warn</code> writes to the content log. Use it to find the last place that still works:</p>
+        <figure class="code"><figcaption><span>Name the addon in every message</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code>console.warn(<span class="t-s">&quot;[EmberCharm] component registered&quot;</span>);
+
+<span class="t-k">try</span> {
+  openSettings(player);
+} <span class="t-k">catch</span> (error) {
+  console.error(<span class="t-s">`[EmberCharm] settings failed: ${error?.stack ?? error}`</span>);
+}</code></pre></figure>
+        <p>After changing a script, run <code>/reload</code> in the world instead of leaving it. New items, blocks and textures still need the world to be opened again.</p>
+      </section>
+      <section aria-labelledby="half">
+        <h2 id="half">5. Make it smaller</h2>
+        <p>If you still don't know, copy the pack and delete half of it. If the error stays, it's in the other half. Repeat until one file is left. It feels slow, but it always ends.</p>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>It works for me, but not for others. Why?</summary>
+            <div><p>Often they have an older Minecraft version, other addons, or only one of the two packs. Ask for those three things in every bug report.</p></div>
+          </details>
+          <details>
+            <summary>Can I see the content log on a phone?</summary>
+            <div><p>You can turn on the on-screen log there too. Reading the log file is much easier on a PC.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> Checked in December 2026. The validator results are from real runs on the example pack. The symptom table is based on Microsoft's documentation and on the code of the addons here. Menu names can differ between versions.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/mctoolsoverview" target="_blank" rel="noopener">Microsoft: Minecraft Creator Tools</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/gdkpcprojectfolder" target="_blank" rel="noopener">Microsoft: folder locations on Windows</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest" target="_blank" rel="noopener">Microsoft: what a pack&#x27;s manifest contains</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related articles</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="api-versions.html" data-find="which script api version needs which minecraft version? two lookup tables, and a quick way to test your code against a version. script api compatibility min_engine_version semver 2.0.0 isvalid worldinitialize npm typescript test minecraft versions table" data-cat="Script API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><span><b>Which Script API version needs which Minecraft version?</b><span>Two lookup tables, and a quick way to test your code against a version.</span></span></a>
+          <a class="tut-card" href="behavior-packs.html" data-find="how a minecraft bedrock behavior pack is built folders, the manifest, a recipe and a loot table, explained with one small pack. pack basics manifest uuid recipes loot tables functions folder structure data module" data-cat="Pack basics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span><b>How a Minecraft Bedrock behavior pack is built</b><span>Folders, the manifest, a recipe and a loot table, explained with one small pack.</span></span></a>
+          <a class="tut-card" href="script-api.html" data-find="how the minecraft bedrock script api works when your code runs, why some calls fail, and your first slash command. script api javascript events beforeevents afterevents system.run startup custom command privilege" data-cat="Script API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><span><b>How the Minecraft Bedrock Script API works</b><span>When your code runs, why some calls fail, and your first slash command.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All articles</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../development/">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

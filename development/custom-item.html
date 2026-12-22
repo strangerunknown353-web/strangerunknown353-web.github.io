@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Create a Custom Item in Minecraft Bedrock</title>
+  <meta name="description" content="Build a craftable Bedrock item with an icon, a name, a cooldown and a scripted ability. Five complete files, checked with Mojang&#x27;s validator.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/development/custom-item.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="How to Create a Custom Item in Minecraft Bedrock">
+  <meta property="og:description" content="Build a craftable Bedrock item with an icon, a name, a cooldown and a scripted ability. Five complete files, checked with Mojang&#x27;s validator.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/development/custom-item.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Create a Custom Item in Minecraft Bedrock">
+  <meta name="twitter:description" content="Build a craftable Bedrock item with an icon, a name, a cooldown and a scripted ability. Five complete files, checked with Mojang&#x27;s validator.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to create a custom item in Minecraft Bedrock",
+  "description": "Build a craftable Bedrock item with an icon, a name, a cooldown and a scripted ability. Five complete files, checked with Mojang's validator.",
+  "url": "https://strangerunknown353-web.github.io/development/custom-item.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/development/custom-item.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Development",
+      "item": "https://strangerunknown353-web.github.io/development/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to create a custom item in Minecraft Bedrock",
+      "item": "https://strangerunknown353-web.github.io/development/custom-item.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "The item does nothing when I use it. Why?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check that the script module is in the manifest, and that the component has the same name in both files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need the “minecraft:custom_components” list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. That was the old way. Since version 2 of the scripting API, you write your component next to the others."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/">Tutorials</a></li>
+          <li><a href="../development/" aria-current="page">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Development</a></li>
+        <li aria-current="page">How to create a custom item in Minecraft Bedrock</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>How to create a custom item in Minecraft Bedrock</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Items and entities · Intermediate</p>
+        <p class="lead">We'll make the Ember Charm: a craftable item that protects you from fire for a few seconds when you use it. It shows the pattern behind almost every special item, including the ones in my own addons.</p>
+      </header>
+      <dl class="needs"><div><dt>You need</dt><dd>A behavior pack and a resource pack that depend on each other; Minecraft 1.21.100 or newer</dd></div><div><dt>Applies to</dt><dd>@minecraft/server 2.1.0, no experiments</dd></div></dl>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this article</h2>
+        <ul>
+          <li><a href="#plan">How the pieces fit</a></li>
+          <li><a href="#item">1. The item</a></li>
+          <li><a href="#script">2. The ability</a></li>
+          <li><a href="#rest">3. Recipe, icon and name</a></li>
+          <li><a href="#test">4. Test it</a></li>
+          <li><a href="#real">In a real addon</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="plan">
+        <h2 id="plan">How the pieces fit</h2>
+        <table class="data cols-2">
+          <caption>Five files</caption>
+          <thead><tr><th scope="col">File</th><th scope="col">Job</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Item</th><td>Says that it exists and what it's made of</td></tr>
+            <tr><th scope="row">Script</th><td>Says what happens when it's used</td></tr>
+            <tr><th scope="row">Recipe</th><td>Makes it craftable</td></tr>
+            <tr><th scope="row">item_texture.json</th><td>Gives it an icon</td></tr>
+            <tr><th scope="row">en_US.lang</th><td>Gives it a name</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="item">
+        <h2 id="item">1. The item</h2>
+        <figure class="code"><figcaption><span>items/ember_charm.json</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code>{
+  <span class="t-p">&quot;format_version&quot;</span>: <span class="t-s">&quot;1.21.100&quot;</span>,
+  <span class="t-p">&quot;minecraft:item&quot;</span>: {
+    <span class="t-p">&quot;description&quot;</span>: {
+      <span class="t-p">&quot;identifier&quot;</span>: <span class="t-s">&quot;demo:ember_charm&quot;</span>,
+      <span class="t-p">&quot;menu_category&quot;</span>: { <span class="t-p">&quot;category&quot;</span>: <span class="t-s">&quot;equipment&quot;</span> }
+    },
+    <span class="t-p">&quot;components&quot;</span>: {
+      <span class="t-p">&quot;minecraft:icon&quot;</span>: <span class="t-s">&quot;demo_ember_charm&quot;</span>,
+      <span class="t-p">&quot;minecraft:display_name&quot;</span>: { <span class="t-p">&quot;value&quot;</span>: <span class="t-s">&quot;item.demo:ember_charm.name&quot;</span> },
+      <span class="t-p">&quot;minecraft:max_stack_size&quot;</span>: <span class="t-n">1</span>,
+      <span class="t-p">&quot;minecraft:cooldown&quot;</span>: { <span class="t-p">&quot;category&quot;</span>: <span class="t-s">&quot;ember_charm&quot;</span>, <span class="t-p">&quot;duration&quot;</span>: <span class="t-n">5.0</span> },
+      <span class="t-p">&quot;demo:warm_up&quot;</span>: { <span class="t-p">&quot;seconds&quot;</span>: <span class="t-n">10</span> }
+    }
+  }
+}</code></pre></figure>
+        <p>Everything that starts with <code>minecraft:</code> is built in. <code>demo:warm_up</code> is ours. It does nothing until a script registers it, and <code>"seconds": 10</code> is a value that we can read there.</p>
+        <div class="callout"><strong>Tip.</strong> Put settings like this in the JSON. You can then make a stronger charm by copying the file and changing one number.</div>
+      </section>
+      <section aria-labelledby="script">
+        <h2 id="script">2. The ability</h2>
+        <figure class="code"><figcaption><span>scripts/warm_up.js</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code><span class="t-k">import</span> { system } <span class="t-k">from</span> <span class="t-s">&quot;@minecraft/server&quot;</span>;
+
+system.beforeEvents.startup.subscribe((init) =&gt; {
+  init.itemComponentRegistry.registerCustomComponent(<span class="t-s">&quot;demo:warm_up&quot;</span>, {
+    onUse({ source: player }, { params }) {
+      <span class="t-k">const</span> { seconds } = <span class="t-c">/** @type {{ seconds: number }} */</span> (params);
+      player.addEffect(<span class="t-s">&quot;fire_resistance&quot;</span>, seconds * <span class="t-n">20</span>);
+      player.startItemCooldown(<span class="t-s">&quot;ember_charm&quot;</span>, <span class="t-n">100</span>);
+      player.playSound(<span class="t-s">&quot;random.orb&quot;</span>);
+    },
+  });
+});</code></pre></figure>
+        <p>Components must be registered in <code>startup</code>, before the world loads. Later is too late. Minecraft counts time in ticks, 20 per second, which explains the <code>* 20</code>.</p>
+        <p>The line with <code>@type</code> is only a comment. It tells the editor what <code>params</code> contains.</p>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="rest">
+        <h2 id="rest">3. Recipe, icon and name</h2>
+        <p>The recipe is in <a href="behavior-packs.html">the behavior pack article</a>, and the icon and name are in <a href="resource-packs.html">the resource pack article</a>. The names have to match exactly:</p>
+        <table class="data cols-2">
+          <caption>Names that must match</caption>
+          <thead><tr><th scope="col">In the item file</th><th scope="col">Must equal</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>identifier</code></th><td>The recipe's <code>result.item</code></td></tr>
+            <tr><th scope="row"><code>minecraft:icon</code></th><td>The entry in <code>item_texture.json</code></td></tr>
+            <tr><th scope="row"><code>minecraft:display_name</code></th><td>The text before <code>=</code> in the <code>.lang</code> file</td></tr>
+            <tr><th scope="row"><code>demo:warm_up</code></th><td>The name in <code>registerCustomComponent</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="test">
+        <h2 id="test">4. Test it</h2>
+        <ol class="steps">
+          <li>Create a new world with cheats on and activate both packs.</li>
+          <li>Run <code>/give @s demo:ember_charm</code>. If Minecraft doesn't know the item, the item file has a mistake.</li>
+          <li>Check the icon and the name.</li>
+          <li>Use the item and look for the Fire Resistance effect.</li>
+          <li>Craft one, to test the recipe too.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="real">
+        <h2 id="real">In a real addon</h2>
+        <p><a href="../addons/custom-swords.html">Custom Swords</a> works the same way. All 20 swords share one component called <code>custom_swords:sword</code>. The script looks up which sword was used, so there's one system instead of 20 copies.</p>
+        <p>Its menu group is <code>minecraft:itemGroup.name.sword</code>. The <code>minecraft:</code> in front matters: without it, the swords ended up in the general Items tab.</p>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>The item does nothing when I use it. Why?</summary>
+            <div><p>Check that the script module is in the manifest, and that the component has the same name in both files.</p></div>
+          </details>
+          <details>
+            <summary>Do I need the “minecraft:custom_components” list?</summary>
+            <div><p>No. That was the old way. Since version 2 of the scripting API, you write your component next to the others.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> The example files were checked with Minecraft Creator Tools 0.23.1, which reported no errors, and the scripts with TypeScript against @minecraft/server 2.1.0. They weren't run inside the game, so test them in a new world first.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/reference/content/itemreference/examples/itemcomponentlist" target="_blank" rel="noopener">Microsoft: item components</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/v2-overview" target="_blank" rel="noopener">Microsoft: Scripting API version 2</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/" target="_blank" rel="noopener">Microsoft: Script API reference</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related articles</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="script-api.html" data-find="how the minecraft bedrock script api works when your code runs, why some calls fail, and your first slash command. script api javascript events beforeevents afterevents system.run startup custom command privilege" data-cat="Script API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><span><b>How the Minecraft Bedrock Script API works</b><span>When your code runs, why some calls fail, and your first slash command.</span></span></a>
+          <a class="tut-card" href="behavior-packs.html" data-find="how a minecraft bedrock behavior pack is built folders, the manifest, a recipe and a loot table, explained with one small pack. pack basics manifest uuid recipes loot tables functions folder structure data module" data-cat="Pack basics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span><b>How a Minecraft Bedrock behavior pack is built</b><span>Folders, the manifest, a recipe and a loot table, explained with one small pack.</span></span></a>
+          <a class="tut-card" href="script-patterns.html" data-find="script patterns for menus, saved data and clean-up four problems nearly every addon runs into, with code from real solutions. script api forms ui userbusy dynamic property itemstack copy inventory setitem uninstall light blocks settings" data-cat="Script API"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg><span><b>Script patterns for menus, saved data and clean-up</b><span>Four problems nearly every addon runs into, with code from real solutions.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All articles</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../development/">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

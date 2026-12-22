@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding Minecraft Bedrock Entities</title>
+  <meta name="description" content="Components, component groups and events in Bedrock entity files, with a small mob to copy and a real invisible entity that stores a player&#x27;s items.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/development/entities.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="Understanding Minecraft Bedrock Entities">
+  <meta property="og:description" content="Components, component groups and events in Bedrock entity files, with a small mob to copy and a real invisible entity that stores a player&#x27;s items.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/development/entities.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="480">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Understanding Minecraft Bedrock Entities">
+  <meta name="twitter:description" content="Components, component groups and events in Bedrock entity files, with a small mob to copy and a real invisible entity that stores a player&#x27;s items.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/og-banner.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Understanding Minecraft Bedrock entities",
+  "description": "Components, component groups and events in Bedrock entity files, with a small mob to copy and a real invisible entity that stores a player's items.",
+  "url": "https://strangerunknown353-web.github.io/development/entities.html",
+  "mainEntityOfPage": "https://strangerunknown353-web.github.io/development/entities.html",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://strangerunknown353-web.github.io/images/og-banner.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/about.html"
+  },
+  "publisher": {
+    "@id": "https://strangerunknown353-web.github.io/#person"
+  },
+  "inLanguage": "en"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Development",
+      "item": "https://strangerunknown353-web.github.io/development/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Understanding Minecraft Bedrock entities",
+      "item": "https://strangerunknown353-web.github.io/development/entities.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "My mob is invisible. What's missing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The client entity file in the resource pack. Its identifier has to be the same as in the behavior pack."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I edit a vanilla mob?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only for a pack that's meant for your own world. If two addons change the same mob, one of them loses."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../index.html" aria-label="CarbodiumMc home">
+        <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../addons/">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/">Tutorials</a></li>
+          <li><a href="../development/" aria-current="page">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="tutorial">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="./">Development</a></li>
+        <li aria-current="page">Understanding Minecraft Bedrock entities</li>
+      </ol>
+    </nav>
+    <article class="container narrow">
+      <header>
+        <h1>Understanding Minecraft Bedrock entities</h1>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Items and entities · Intermediate</p>
+        <p class="lead">An entity is anything that isn't a block or an item in a slot: mobs, arrows, even invisible helpers. Its file is a list of abilities. You don't program a walking mob. You give it the parts that make walking possible.</p>
+      </header>
+      <dl class="needs"><div><dt>You need</dt><dd>A behavior pack and a resource pack</dd></div><div><dt>Applies to</dt><dd>Examples written for Minecraft 1.21.100</dd></div></dl>
+      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this article</h2>
+        <ul>
+          <li><a href="#file">A small mob</a></li>
+          <li><a href="#parts">The three parts</a></li>
+          <li><a href="#priority">Why it doesn&#x27;t do what you want</a></li>
+          <li><a href="#invisible">Entities you never see</a></li>
+          <li><a href="#cost">What entities cost</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="file">
+        <h2 id="file">A small mob</h2>
+        <figure class="code"><figcaption><span>entities/firefly.json</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code>{
+  <span class="t-p">&quot;format_version&quot;</span>: <span class="t-s">&quot;1.21.100&quot;</span>,
+  <span class="t-p">&quot;minecraft:entity&quot;</span>: {
+    <span class="t-p">&quot;description&quot;</span>: {
+      <span class="t-p">&quot;identifier&quot;</span>: <span class="t-s">&quot;demo:firefly&quot;</span>,
+      <span class="t-p">&quot;is_spawnable&quot;</span>: <span class="t-k">true</span>,
+      <span class="t-p">&quot;is_summonable&quot;</span>: <span class="t-k">true</span>
+    },
+    <span class="t-p">&quot;component_groups&quot;</span>: {
+      <span class="t-p">&quot;demo:tired&quot;</span>: {
+        <span class="t-p">&quot;minecraft:movement&quot;</span>: { <span class="t-p">&quot;value&quot;</span>: <span class="t-n">0.05</span> }
+      }
+    },
+    <span class="t-p">&quot;components&quot;</span>: {
+      <span class="t-p">&quot;minecraft:type_family&quot;</span>: { <span class="t-p">&quot;family&quot;</span>: [<span class="t-s">&quot;firefly&quot;</span>, <span class="t-s">&quot;mob&quot;</span>] },
+      <span class="t-p">&quot;minecraft:health&quot;</span>: { <span class="t-p">&quot;value&quot;</span>: <span class="t-n">4</span>, <span class="t-p">&quot;max&quot;</span>: <span class="t-n">4</span> },
+      <span class="t-p">&quot;minecraft:collision_box&quot;</span>: { <span class="t-p">&quot;width&quot;</span>: <span class="t-n">0.4</span>, <span class="t-p">&quot;height&quot;</span>: <span class="t-n">0.4</span> },
+      <span class="t-p">&quot;minecraft:physics&quot;</span>: {},
+      <span class="t-p">&quot;minecraft:movement&quot;</span>: { <span class="t-p">&quot;value&quot;</span>: <span class="t-n">0.2</span> },
+      <span class="t-p">&quot;minecraft:movement.basic&quot;</span>: {},
+      <span class="t-p">&quot;minecraft:jump.static&quot;</span>: {},
+      <span class="t-p">&quot;minecraft:navigation.walk&quot;</span>: { <span class="t-p">&quot;avoid_water&quot;</span>: <span class="t-k">true</span> },
+      <span class="t-p">&quot;minecraft:loot&quot;</span>: { <span class="t-p">&quot;table&quot;</span>: <span class="t-s">&quot;loot_tables/entities/firefly.json&quot;</span> },
+      <span class="t-p">&quot;minecraft:behavior.float&quot;</span>: { <span class="t-p">&quot;priority&quot;</span>: <span class="t-n">0</span> },
+      <span class="t-p">&quot;minecraft:behavior.panic&quot;</span>: { <span class="t-p">&quot;priority&quot;</span>: <span class="t-n">1</span>, <span class="t-p">&quot;speed_multiplier&quot;</span>: <span class="t-n">1.5</span> },
+      <span class="t-p">&quot;minecraft:behavior.random_stroll&quot;</span>: { <span class="t-p">&quot;priority&quot;</span>: <span class="t-n">4</span> },
+      <span class="t-p">&quot;minecraft:behavior.look_at_player&quot;</span>: { <span class="t-p">&quot;priority&quot;</span>: <span class="t-n">6</span>, <span class="t-p">&quot;look_distance&quot;</span>: <span class="t-n">6</span> }
+    },
+    <span class="t-p">&quot;events&quot;</span>: {
+      <span class="t-p">&quot;demo:get_tired&quot;</span>: { <span class="t-p">&quot;add&quot;</span>: { <span class="t-p">&quot;component_groups&quot;</span>: [<span class="t-s">&quot;demo:tired&quot;</span>] } },
+      <span class="t-p">&quot;demo:wake_up&quot;</span>: { <span class="t-p">&quot;remove&quot;</span>: { <span class="t-p">&quot;component_groups&quot;</span>: [<span class="t-s">&quot;demo:tired&quot;</span>] } }
+    }
+  }
+}</code></pre></figure>
+      </section>
+      <section aria-labelledby="parts">
+        <h2 id="parts">The three parts</h2>
+        <table class="data cols-2">
+          <caption>What goes where</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">When it's active</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>components</code></th><td>Always, from the moment it spawns</td></tr>
+            <tr><th scope="row"><code>component_groups</code></th><td>Only after an event adds the group</td></tr>
+            <tr><th scope="row"><code>events</code></th><td>When something triggers them</td></tr>
+          </tbody>
+        </table>
+        <p>Try it: summon a firefly and run <code>/event entity @e[type=demo:firefly] demo:get_tired</code>. It slows down. <code>demo:wake_up</code> removes the group again.</p>
+        <div class="callout warn"><strong>Important.</strong> Removing a group doesn't bring the old value back. In this file, the firefly has no movement component after <code>demo:wake_up</code>. To restore the speed, put the normal value in a second group and add that one instead.</div>
+      </section>
+      <section aria-labelledby="priority">
+        <h2 id="priority">Why it doesn&#x27;t do what you want</h2>
+        <p>Everything called <code>minecraft:behavior</code> competes. The lowest <code>priority</code> number wins. Our firefly panics (1) before it strolls (4). Give both the same number and the result is hard to predict.</p>
+        <p>A mob that stands still usually lacks one of these three: <code>minecraft:movement</code>, <code>minecraft:movement.basic</code> or a <code>minecraft:navigation</code> component.</p>
+      </section>
+
+    <!-- AD SLOT 1 (tutorial, middle): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+      <section aria-labelledby="invisible">
+        <h2 id="invisible">Entities you never see</h2>
+        <p>A Bedrock block can't hold as many items as <a href="../addons/smart-storage-remastered.html">Smart Storage</a> needs. So each chest has an invisible entity that holds them. These are its most important parts:</p>
+        <figure class="code"><figcaption><span>storage_core.json (shortened)</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code><span class="t-p">&quot;minecraft:inventory&quot;</span>: {
+  <span class="t-p">&quot;inventory_size&quot;</span>: <span class="t-n">256</span>,
+  <span class="t-p">&quot;private&quot;</span>: <span class="t-k">true</span>,
+  <span class="t-p">&quot;can_be_siphoned_from&quot;</span>: <span class="t-k">false</span>
+},
+<span class="t-p">&quot;minecraft:physics&quot;</span>: { <span class="t-p">&quot;has_gravity&quot;</span>: <span class="t-k">false</span>, <span class="t-p">&quot;has_collision&quot;</span>: <span class="t-k">false</span> },
+<span class="t-p">&quot;minecraft:pushable&quot;</span>: { <span class="t-p">&quot;is_pushable&quot;</span>: <span class="t-k">false</span>, <span class="t-p">&quot;is_pushable_by_piston&quot;</span>: <span class="t-k">false</span> },
+<span class="t-p">&quot;minecraft:damage_sensor&quot;</span>: {
+  <span class="t-p">&quot;triggers&quot;</span>: [{ <span class="t-p">&quot;cause&quot;</span>: <span class="t-s">&quot;all&quot;</span>, <span class="t-p">&quot;deals_damage&quot;</span>: <span class="t-k">false</span> }]
+},
+<span class="t-p">&quot;minecraft:persistent&quot;</span>: {}</code></pre></figure>
+        <p>It can't fall, be pushed, be hurt or despawn, because losing it would lose the player's items. The largest inventory the addon gives one entity is 256 slots, so bigger chests use several of them.</p>
+      </section>
+      <section aria-labelledby="cost">
+        <h2 id="cost">What entities cost</h2>
+        <p>Every entity is work for the game on every tick, and a new mob also needs a model and a texture. If you only need to remember something, saved data is cheaper. See <a href="script-patterns.html">saving data in scripts</a>.</p>
+      </section>
+      <section aria-labelledby="faq">
+        <h2 id="faq">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>My mob is invisible. What&#x27;s missing?</summary>
+            <div><p>The client entity file in the resource pack. Its identifier has to be the same as in the behavior pack.</p></div>
+          </details>
+          <details>
+            <summary>Should I edit a vanilla mob?</summary>
+            <div><p>Only for a pack that's meant for your own world. If two addons change the same mob, one of them loses.</p></div>
+          </details>
+        </div>
+      </section>
+      <aside class="checked" aria-label="How this was checked">
+        <p><strong>How this was checked.</strong> The example files were checked with Minecraft Creator Tools 0.23.1, which reported no errors, and the scripts with TypeScript against @minecraft/server 2.1.0. They weren't run inside the game, so test them in a new world first. The storage entity is from the published addon.</p>
+        <p>Sources: <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/entitybehaviorintroduction" target="_blank" rel="noopener">Microsoft: entity behavior</a>, <a href="https://learn.microsoft.com/en-us/minecraft/creator/documents/practices/guidelinesforbuildingcooperativeaddons" target="_blank" rel="noopener">Microsoft: how add-ons get in each other&#x27;s way</a>.</p>
+        <p>Something doesn't match your game? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Tell me on Discord</a> so I can correct it.</p>
+      </aside>
+    </article>
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related articles</h2>
+        <div class="tut-grid">
+          <a class="tut-card" href="resource-packs.html" data-find="resource pack structure in minecraft bedrock follow the names from an item to its icon, and from a mob to its model. pack basics item_texture lang geometry render controller attachable client entity materials textures" data-cat="Pack basics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span><b>Resource pack structure in Minecraft Bedrock</b><span>Follow the names from an item to its icon, and from a mob to its model.</span></span></a>
+          <a class="tut-card" href="behavior-packs.html" data-find="how a minecraft bedrock behavior pack is built folders, the manifest, a recipe and a loot table, explained with one small pack. pack basics manifest uuid recipes loot tables functions folder structure data module" data-cat="Pack basics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span><b>How a Minecraft Bedrock behavior pack is built</b><span>Folders, the manifest, a recipe and a loot table, explained with one small pack.</span></span></a>
+          <a class="tut-card" href="performance.html" data-find="how to keep bedrock addons fast on low-end phones spread the work, scan less and set limits, with numbers from real addons. testing and performance lag runjob runinterval budget tick optimization low-end android generator scan" data-cat="Testing and performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>How to keep Bedrock addons fast on low-end phones</b><span>Spread the work, scan less and set limits, with numbers from real addons.</span></span></a>
+        </div>
+        <p class="see-all"><a href="./">All articles</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (tutorial, bottom): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html">
+            <img src="../images/logo-256.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <!-- Filled automatically from the PROJECTS list in script.js -->
+          <ul data-footer-links>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../development/">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>

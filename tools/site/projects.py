@@ -39,7 +39,7 @@ PROJECTS = [
     "faq": [
       ("How do I get the Smart Builder wand?", "Craft it with one diamond and two blaze rods, arranged diagonally."),
       ("Does it work in Survival?", "Yes. In Survival it uses real materials from your inventory, and large builds pause when you run out and resume when you deposit more blocks."),
-      ("What is the Legacy download?", "Version 3.1.0 comes in two files. The main one needs Minecraft 1.21.90 or newer. The Legacy file is for 1.21.0 and newer."),
+      ("What is the Legacy download?", "Version 3.1.0 comes in two files. The main one needs Minecraft 1.21.90 or newer. The Legacy file is for 1.21.20 and newer."),
     ],
   },
   {
@@ -100,7 +100,7 @@ PROJECTS = [
     ],
   },
   {
-    "type": "addon", "slug": "smart-storage-remastered", "name": "Smart Storage Remastered", "version": "1.16.2", "mc": "1.21.0+",
+    "type": "addon", "slug": "smart-storage-remastered", "name": "Smart Storage Remastered", "version": "1.16.2", "mc": "1.21.40+",
     "badge": "", "category": "Storage", "noexp": False,
     "cf": CF + "addons/smart-storage-remastered", "pe": PE + "smart-storage-remastered/",
     "title": "Smart Storage Remastered – Minecraft Bedrock Addon",
@@ -126,7 +126,7 @@ PROJECTS = [
     ],
   },
   {
-    "type": "addon", "slug": "smart-rail-builder", "name": "Smart Rail Builder", "version": "2.0.0", "mc": "1.26.0+",
+    "type": "addon", "slug": "smart-rail-builder", "name": "Smart Rail Builder", "version": "2.0.0", "mc": "1.26.30+",
     "badge": "", "category": "Building", "noexp": False,
     "video": "SKPqyLQ0gNw",
     "cf": CF + "addons/smart-rail-builder", "pe": PE + "smart-rail-builder/",
@@ -233,7 +233,7 @@ PROJECTS = [
     ],
   },
   {
-    "type": "addon", "slug": "ryzen-backpacks", "name": "Ryzen Backpacks", "version": "2", "mc": "1.26.0+",
+    "type": "addon", "slug": "ryzen-backpacks", "name": "Ryzen Backpacks", "version": "2", "mc": "1.26.30+",
     "badge": "", "category": "Storage", "noexp": True,
     "video": "0kK96bZr49U",
     "cf": CF + "addons/ryzenbackpacks", "pe": PE + "ryzenbackpacks/",
@@ -335,7 +335,7 @@ PROJECTS = [
     ],
   },
   {
-    "type": "addon", "slug": "ryzen-vein-miner", "name": "Ryzen Vein Miner", "version": "1.0.0", "mc": "1.26.0+",
+    "type": "addon", "slug": "ryzen-vein-miner", "name": "Ryzen Vein Miner", "version": "1.0.0", "mc": "1.26.30+",
     "badge": "", "category": "Mining", "noexp": True,
     "video": "m935IppQrV8",
     "cf": CF + "addons/ryzenveinminer", "pe": PE + "ryzenveinminer/",

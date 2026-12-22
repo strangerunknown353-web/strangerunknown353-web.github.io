@@ -1,0 +1,7 @@
+{
+  "resource_pack_name": "ember_charm",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "demo_ember_charm": { "textures": "textures/items/ember_charm" }
+  }
+}

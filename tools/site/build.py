@@ -5,7 +5,7 @@ Builds every page of the CarbodiumMc website from projects.py.
     pip install pillow
     python tools/site/build.py
 
-Edit content in projects.py, docs.py and tutorials.py, page layouts here, and browser code in
+Edit content in projects.py, docs.py, tutorials.py and dev.py, page layouts here, and browser code in
 script_template.js. The HTML files, script.js, sitemap.xml and images/thumbs/
 are generated: changes made to them by hand are lost on the next build.
 style.css is a normal file and is edited directly.
@@ -16,6 +16,7 @@ from projects import (ABS, BASE, LINKS, UPDATED, PROJECTS, THUMB_CROPS, FEATURED
                       GUIDES, DEV_NOTES, DEV_LINKS)
 from docs import DOCS, GROUPS, GROUP_OF, CATALOG, BOTH_PACKS
 from tutorials import TUTORIALS, CATS as TUT_CATS
+import dev
 from PIL import Image
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -121,7 +122,7 @@ def head(title, desc, path, root, jsonld, og_type="website", noindex=False, abs_
 
 NAV = [("index.html", "Home", "home"), ("addons/", "Addons", "addon"), ("maps/", "Maps", "map"),
        ("skins/", "Skins", "skin"), ("tutorials/", "Tutorials", "guides"),
-       ("index.html#development", "Development", "dev"), ("about.html", "About", "about"), ("contact.html", "Contact", "contact")]
+       ("development/", "Development", "dev"), ("about.html", "About", "about"), ("contact.html", "Contact", "contact")]
 
 def navbar(root, active, abs_root=False):
     r = ABS if abs_root else root
@@ -187,7 +188,7 @@ def footer(root, abs_root=False):
             <li><a href="{r}maps/">Maps</a></li>
             <li><a href="{r}skins/">Skin packs</a></li>
             <li><a href="{r}tutorials/">Tutorials</a></li>
-            <li><a href="{r}index.html#development">Development</a></li>
+            <li><a href="{r}development/">Development</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -334,10 +335,11 @@ CATS = [("addons/", "addon", "Addons", f'{count["addon"]} for building, mining, 
         ("maps/", "map", "Maps", f'{count["map"]} survival worlds to download'),
         ("skins/", "skin", "Skin packs", f'{count["skin"]} packs with 100 skins each'),
         ("tutorials/", "book", "Tutorials", "Installing, updating and fixing addons"),
-        ("#development", "code", "Development", "Notes and references for addon makers")]
+        ("development/", "code", "Development", "Notes and references for addon makers")]
 cats_html = "\n".join(f'''          <li><a href="{h}">{I[ic]}<b>{n}</b><span>{d}</span></a></li>''' for h, ic, n, d in CATS)
 guides_html = "\n".join(f'          <li><a href="tutorials/{t["slug"]}.html"><b>{E(t["h1"])}</b><span>{E(t["card"])}</span></a></li>' for t in (next(x for x in TUTORIALS if x["slug"] == g) for g in GUIDES))
 notes_html = "\n".join(f'''          <li><h3>{E(t)}</h3><p>{E(d)}</p><a href="{u}">More about {E(n)}</a></li>''' for t, u, n, d in DEV_NOTES)
+devhome_html = "\n".join(f'          <li><a href="development/{t["slug"]}.html"><b>{E(t["h1"])}</b><span>{E(t["card"])}</span></a></li>' for t in dev.ARTICLES if t["slug"] in ("custom-item", "script-api", "api-versions", "debugging"))
 devlinks_html = "\n".join(f'''          <li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a> <span>{E(d)}</span></li>''' for t, u, d in DEV_LINKS)
 
 def grid(t, extra=""):
@@ -469,7 +471,12 @@ home = head("Minecraft Bedrock Addons, Maps & Skin Packs | CarbodiumMc",
     <section class="section" id="development" aria-labelledby="dev-title">
       <div class="container">
         <h2 id="dev-title">Addon development</h2>
-        <p class="sub">Short notes on how some of these addons work around Bedrock's limits.</p>
+        <p class="sub">How Bedrock packs and scripts work, with examples from these addons.</p>
+        <ul class="guides">
+{devhome_html}
+        </ul>
+        <p class="see-all"><a href="development/">See all {len(dev.ARTICLES)} development articles</a></p>
+        <h3 class="refs-title notes-title">From the workshop</h3>
         <ul class="notes">
 {notes_html}
         </ul>
@@ -610,7 +617,7 @@ def compat(p, d):
         rows.append(("Multiplayer", d["multi"]))
     body = '        <dl class="facts">\n' + "\n".join(f"          <div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows) + "\n        </dl>"
     if d.get("min"):
-        body += '\n        <p class="note">The minimum version comes from the newest file itself. It isn\'t a list of tested devices, and versions below it aren\'t supported by that file.</p>'
+        body += '\n        <p class="note">The minimum version comes from the newest file and the script version it uses. It isn\'t a list of tested devices, and versions below it aren\'t supported by that file.</p>'
     return body
 
 def changelog(d):
@@ -673,8 +680,10 @@ for p in PROJECTS:
     ld = [sw, crumbs_ld([("Home", ""), (label, folder + "/"), (p["name"], path)]), faq_ld]
 
     feats = "\n".join(f'          <li><strong>{E(a)}</strong><span>{E(b)}</span></li>' for a, b in p["features"])
+    made = "".join(f'<a href="../development/{a}.html">{x}</a>' + (" and " if n == 0 and len(dev.FOR_PROJECT[s]) == 2 else "") for n, (a, x) in enumerate(dev.FOR_PROJECT.get(s, [])))
+    made = f'\n        <p class="note">Make addons yourself? Read {made}.</p>' if made else ""
     parts = [("overview", "Overview", sec("overview", f'About {E(p["name"])}', "\n".join(f"        <p>{E(x)}</p>" for x in p["description"]) + f'\n        <p class="who">{d["who"]}</p>')),
-             ("features", "Features", sec("features", "Features", f'        <ul class="feature-list">\n{feats}\n        </ul>', wide=True)),
+             ("features", "Features", sec("features", "Features", f'        <ul class="feature-list">\n{feats}\n        </ul>{made}', wide=True)),
              ("usage", USAGE_TITLE[t], sec("usage", USAGE_TITLE[t], "\n".join(usage_block(b) for b in d["usage"])))]
     if d.get("images"):
         title = "Screenshots" if any(k == "shot" for _, k, _ in d["images"]) else "Pictures"
@@ -869,9 +878,35 @@ for t, c in CATALOG.items():
   </main>
 ''' + footer("../"))
 
-# ================================================================ TUTORIALS (/tutorials/)
-TUT = {t["slug"]: t for t in TUTORIALS}
-CAT_ICON = {"Installing": "dl", "Fixing problems": "bolt", "Multiplayer": "users", "Storage and backups": "shield"}
+# ================================================================ ARTICLES (/tutorials/ and /development/)
+EXAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "examples")
+_uuids = {}
+
+def example_file(rel):
+    """An example file, with its UUIDs replaced so that nobody copies the same ones."""
+    text = open(os.path.join(EXAMPLES, rel), encoding="utf-8").read().rstrip("\n")
+    return re.sub(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",
+                  lambda m: _uuids.setdefault(m.group(0), f"NEW-UUID-{len(_uuids) + 1}"), text)
+
+JS_WORDS = "import|from|export|const|let|function|return|if|for|of|while|new|try|catch|async|await|yield|instanceof|true|false|null|undefined"
+TOKEN = {
+  "js": re.compile(r"(?P<c>//[^\n]*|/\*.*?\*/)|(?P<s>\"(?:[^\"\\\n]|\\.)*\"|`[^`]*`)|(?P<n>\b\d+(?:\.\d+)?\b)|(?P<k>\b(?:" + JS_WORDS + r")\b)", re.S),
+  "json": re.compile(r"(?P<p>\"(?:[^\"\\]|\\.)*\"(?=\s*:))|(?P<s>\"(?:[^\"\\]|\\.)*\")|(?P<n>-?\b\d+(?:\.\d+)?\b)|(?P<k>\b(?:true|false|null)\b)"),
+}
+
+def code_block(lang, title, text):
+    """Code with colors added at build time, so no highlighting script is needed."""
+    out, pos = [], 0
+    if lang in TOKEN:
+        for m in TOKEN[lang].finditer(text):
+            out.append(E(text[pos:m.start()])); out.append(f'<span class="t-{m.lastgroup}">{E(m.group(0))}</span>'); pos = m.end()
+    out.append(E(text[pos:]))
+    copy = '<button type="button" class="copy" data-copy>Copy</button>' if lang in TOKEN else ""
+    return (f'        <figure class="code"><figcaption><span>{E(title)}</span>{copy}</figcaption>'
+            f'<pre tabindex="0"><code>{"".join(out)}</code></pre></figure>')
+
+CAT_ICON = {"Installing": "dl", "Fixing problems": "bolt", "Multiplayer": "users", "Storage and backups": "shield",
+            "Pack basics": "cube", "Items and entities": "skin", "Script API": "code", "Testing and performance": "bolt"}
 
 def tut_card(t, root=""):
     hay = " ".join([t["h1"], t["card"], t["cat"], t["keys"]]).lower()
@@ -886,6 +921,10 @@ def tut_block(b):
     if k == "list": return li(b[1], "plain")
     if k == "table": return table(b[1], b[2], b[3])
     if k == "pre": return f'        <pre tabindex="0"><code>{E(b[1])}</code></pre>'
+    if k == "code": return code_block(b[1], b[2], b[3])
+    if k == "file":
+        lang = {"json": "json", "js": "js"}.get(b[1].rsplit(".", 1)[-1], "text")
+        return code_block(lang, b[1].split("/", 1)[1], example_file(b[1]))
     if k == "tip": return f'        <div class="callout"><strong>Tip.</strong> {b[1]}</div>'
     if k == "warn": return f'        <div class="callout warn"><strong>Important.</strong> {b[1]}</div>'
     if k == "img":
@@ -894,8 +933,9 @@ def tut_block(b):
           <figcaption><span class="pic-kind">{"Screenshot" if b[2] == "shot" else "Artwork"}</span> {E(b[3])}</figcaption></figure>'''
     raise ValueError(k)
 
-for t in TUTORIALS:
-    path = f'tutorials/{t["slug"]}.html'
+def article_page(t, S):
+    BYSLUG = {x["slug"]: x for x in S["items"]}
+    path = f'{S["dir"]}/{t["slug"]}.html'
     heads = [(i, n) for i, n, _ in t["body"]] + ([("faq", "Questions")] if t["faq"] else [])
     toc = "\n".join(f'          <li><a href="#{i}">{E(n)}</a></li>' for i, n in heads)
     secs = []
@@ -903,32 +943,36 @@ for t in TUTORIALS:
         secs.append(f'      <section aria-labelledby="{i}">\n        <h2 id="{i}">{E(name)}</h2>\n' + "\n".join(tut_block(b) for b in blocks) + "\n      </section>")
     half = (len(secs) + 1) // 2
     upd = f' · Updated <time datetime="{t["updated"]}">{fmt_date(t["updated"])}</time>' if t.get("updated") else ""
-    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": t["h1"], "description": t["meta"], "url": BASE + path, "mainEntityOfPage": BASE + path,
+    ld = [{"@context": "https://schema.org", "@type": S["ld"], "headline": t["h1"], "description": t["meta"], "url": BASE + path, "mainEntityOfPage": BASE + path,
            "datePublished": t["date"], "dateModified": t.get("updated", t["date"]), "image": BASE + "images/og-banner.jpg",
            "author": {"@type": "Person", "name": "CarbodiumMc", "url": BASE + "about.html"}, "publisher": {"@id": BASE + "#person"}, "inLanguage": "en"},
-          crumbs_ld([("Home", ""), ("Tutorials", "tutorials/"), (t["h1"], path)])]
+          crumbs_ld([("Home", ""), (S["name"], S["dir"] + "/"), (t["h1"], path)])]
     if t["faq"]:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in t["faq"]]})
+    needs = ""
+    if t.get("needs"):
+        needs = ('      <dl class="needs"><div><dt>You need</dt><dd>' + "; ".join(E(x[0].lower() + x[1:]) if not x.startswith(("A ", "Node", "Minecraft", "You", "Basic", "Your", "The")) else E(x) for x in t["needs"])
+                 + f'</dd></div><div><dt>Applies to</dt><dd>{E(t["applies"])}</dd></div></dl>\n')
     faq = f'      <section aria-labelledby="faq">\n        <h2 id="faq">Questions</h2>\n{details([(E(q), a) for q, a in t["faq"]])}\n      </section>' if t["faq"] else ""
     src = ", ".join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in t["sources"])
-    page = head(t["title"], t["meta"], path, "../", ld, og_type="article") + navbar("../", "guides") + f'''
+    page = head(t["title"], t["meta"], path, "../", ld, og_type="article") + navbar("../", S["nav"]) + f'''
   <main id="main" class="tutorial">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
         <li><a href="../">Home</a></li>
-        <li><a href="./">Tutorials</a></li>
+        <li><a href="./">{S["name"]}</a></li>
         <li aria-current="page">{E(t["h1"])}</li>
       </ol>
     </nav>
     <article class="container narrow">
       <header>
         <h1>{E(t["h1"])}</h1>
-        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="{t["date"]}">{fmt_date(t["date"])}</time>{upd} · {E(t["cat"])}</p>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="{t["date"]}">{fmt_date(t["date"])}</time>{upd} · {E(t["cat"])}{(" · " + t["level"]) if t.get("level") else ""}</p>
 {chr(10).join(f'        <p class="lead">{x}</p>' for x in t["intro"])}
       </header>
-      <nav class="page-toc" aria-labelledby="toc-title">
-        <h2 id="toc-title">In this tutorial</h2>
+{needs}      <nav class="page-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">In this {S["unit"]}</h2>
         <ul>
 {toc}
         </ul>
@@ -945,11 +989,11 @@ for t in TUTORIALS:
     </article>
     <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <h2 id="related-title">Related tutorials</h2>
+        <h2 id="related-title">Related {S["unit"]}s</h2>
         <div class="tut-grid">
-{chr(10).join(tut_card(TUT[r]) for r in t["related"])}
+{chr(10).join(tut_card(BYSLUG[r]) for r in t["related"])}
         </div>
-        <p class="see-all"><a href="./">All tutorials</a></p>
+        <p class="see-all"><a href="./">{S["all"]}</a></p>
       </div>
     </section>
 {ad(2, "tutorial, bottom")}
@@ -957,38 +1001,38 @@ for t in TUTORIALS:
 ''' + footer("../")
     write(path, page)
 
-tut_groups = [(c, txt, [t for t in TUTORIALS if t["cat"] == c]) for c, txt in TUT_CATS]
-tut_groups = [g for g in tut_groups if g[2]]
-chips = '<button type="button" class="chip on" aria-pressed="true" data-group="">All</button>' + "".join(
-    f'<button type="button" class="chip" aria-pressed="false" data-group="{E(g)}">{E(g)}</button>' for g, _, _ in tut_groups)
-write("tutorials/index.html", head("Minecraft Bedrock Tutorials & Fixes | CarbodiumMc",
-    "Tutorials for Minecraft Bedrock and MCPE: install addons, maps and skins, fix failed imports and missing textures, play together and back up your worlds.",
-    "tutorials/", "../", [crumbs_ld([("Home", ""), ("Tutorials", "tutorials/")]),
-    {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Minecraft Bedrock tutorials", "url": BASE + "tutorials/", "isPartOf": {"@id": BASE + "#website"},
-     "mainEntity": {"@type": "ItemList", "numberOfItems": len(TUTORIALS), "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "url": BASE + f'tutorials/{t["slug"]}.html', "name": t["h1"]} for i, t in enumerate(TUTORIALS)]}}]) + navbar("../", "guides") + f'''
+def article_index(S):
+    tut_groups = [(c, txt, [t for t in S["items"] if t["cat"] == c]) for c, txt in S["cats"]]
+    tut_groups = [g for g in tut_groups if g[2]]
+    chips = '<button type="button" class="chip on" aria-pressed="true" data-group="">All</button>' + "".join(
+        f'<button type="button" class="chip" aria-pressed="false" data-group="{E(g)}">{E(g)}</button>' for g, _, _ in tut_groups)
+    write(S["dir"] + "/index.html", head(S["title"], S["meta"],
+        S["dir"] + "/", "../", [crumbs_ld([("Home", ""), (S["name"], S["dir"] + "/")]),
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": S["h1"], "url": BASE + S["dir"] + "/", "isPartOf": {"@id": BASE + "#website"},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(S["items"]), "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": BASE + f'{S["dir"]}/{t["slug"]}.html', "name": t["h1"]} for i, t in enumerate(S["items"])]}}]) + navbar("../", S["nav"]) + f'''
   <main id="main">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
         <li><a href="../">Home</a></li>
-        <li aria-current="page">Tutorials</li>
+        <li aria-current="page">{S["name"]}</li>
       </ol>
     </nav>
     <section class="page-hero">
       <div class="container">
-        <h1>Minecraft Bedrock tutorials</h1>
-        <p>Help with installing, fixing and organizing addons, maps and skins on phones and PC. The examples come from real addon files, and every tutorial says how it was checked.</p>
+        <h1>{S["h1"]}</h1>
+        <p>{S["intro"]}</p>
       </div>
     </section>
-    <section class="section catalog" aria-label="All tutorials">
+    <section class="section catalog" aria-label="{S["all"]}">
       <div class="container">
-        <form class="finder" role="search" data-finder data-unit="tutorial">
-          <label class="find-text wide">Search tutorials <input type="search" name="find" placeholder="For example: duplicate, purple, backup" autocomplete="off"></label>
+        <form class="finder" role="search" data-finder data-unit="{S["unit"]}">
+          <label class="find-text wide">Search {S["unit"]}s <input type="search" name="find" placeholder="{S["ph"]}" autocomplete="off"></label>
           <div class="chips" role="group" aria-label="Topic">{chips}</div>
-          <p class="find-count" role="status" data-find-count>{len(TUTORIALS)} tutorials</p>
+          <p class="find-count" role="status" data-find-count>{len(S["items"])} {S["unit"]}s</p>
         </form>
         <div class="panel find-empty" data-find-empty hidden>
-          <h2>No tutorials match</h2>
+          <h2>No {S["unit"]}s match</h2>
           <p>Try a shorter word or another topic. You can also ask on <a href="{LINKS["discord"]}" target="_blank" rel="noopener">Discord</a>.</p>
           <button type="button" class="btn btn-secondary" data-find-reset>Clear filters</button>
         </div>
@@ -1003,15 +1047,52 @@ write("tutorials/index.html", head("Minecraft Bedrock Tutorials & Fixes | Carbod
 ''' for c, txt, ts in tut_groups) + f'''
       </div>
     </section>
-    <section class="section" aria-labelledby="quick-title">
-      <div class="container narrow">
-        <h2 id="quick-title">Just need the short version?</h2>
-        <p>The <a href="../install.html">install guide</a> has the steps for Android, iPhone and Windows on one page. The <a href="../faq.html">FAQ</a> answers quick questions about my projects.</p>
-      </div>
-    </section>
-{ad(1, "tutorials page, bottom")}
+{S["extra"]}
+{ad(1, "article list, bottom")}
   </main>
 ''' + footer("../"))
+
+TUTORIAL_SECTION = {
+  "dir": "tutorials", "name": "Tutorials", "nav": "guides", "unit": "tutorial", "all": "All tutorials", "ld": "Article", "items": TUTORIALS, "cats": TUT_CATS,
+  "title": "Minecraft Bedrock Tutorials & Fixes | CarbodiumMc", "h1": "Minecraft Bedrock tutorials", "ph": "For example: duplicate, purple, backup",
+  "meta": "Tutorials for Minecraft Bedrock and MCPE: install addons, maps and skins, fix failed imports and missing textures, play together and back up your worlds.",
+  "intro": "Help with installing, fixing and organizing addons, maps and skins on phones and PC. The examples come from real addon files, and every tutorial says how it was checked.",
+  "extra": '''    <section class="section" aria-labelledby="quick-title">
+      <div class="container narrow">
+        <h2 id="quick-title">Just need the short version?</h2>
+        <p>The <a href="../install.html">install guide</a> has the steps for Android, iPhone and Windows on one page. The <a href="../faq.html">FAQ</a> answers quick questions about my projects. Making your own addon? Go to <a href="../development/">development</a>.</p>
+      </div>
+    </section>'''}
+_res = "\n".join(f'          <li><a href="{u}" target="_blank" rel="noopener">{E(n)}</a> <span>{E(d)}</span></li>' for n, u, d in dev.RESOURCES)
+DEV_SECTION = {
+  "dir": "development", "name": "Development", "nav": "dev", "unit": "article", "all": "All articles", "ld": "TechArticle", "items": dev.ARTICLES, "cats": dev.CATS,
+  "title": "Minecraft Bedrock Addon Development | CarbodiumMc", "h1": "Minecraft Bedrock addon development", "ph": "For example: uuid, forms, runJob",
+  "meta": "Learn Bedrock addon development from working code: behavior and resource packs, custom items, entities, the Script API, debugging and performance.",
+  "intro": "How Bedrock addons work, from the first manifest to scripts that stay fast on a phone. Most articles use one small example addon that you can follow file by file, and show how the addons on this site solve the same problem.",
+  "extra": f'''    <section class="section" aria-labelledby="order-title">
+      <div class="container narrow">
+        <h2 id="order-title">New to this? Read in this order</h2>
+        <ol class="plain-steps">
+          <li><a href="behavior-packs.html">Behavior packs</a>, then <a href="resource-packs.html">resource packs</a></li>
+          <li><a href="custom-item.html">Make a custom item</a> with both</li>
+          <li><a href="script-api.html">How scripts run</a></li>
+          <li><a href="debugging.html">Find out why it doesn't work</a>. You'll need it sooner than you think.</li>
+        </ol>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="tools-title">
+      <div class="container narrow">
+        <h2 id="tools-title">Tools and references</h2>
+        <p>These are made by others. I link them because they're useful.</p>
+        <ul class="refs">
+{_res}
+        </ul>
+      </div>
+    </section>'''}
+for S in (TUTORIAL_SECTION, DEV_SECTION):
+    for t in S["items"]:
+        article_page(t, S)
+    article_index(S)
 
 # ================================================================ ABOUT / CONTACT
 socials = [("ic-yt", "yt", "YouTube", "Showcase videos and updates", LINKS["youtube"]),
@@ -1310,7 +1391,7 @@ nf = head("Page Not Found | CarbodiumMc", "This page doesn't exist. Browse free 
 write("404.html", nf)
 
 # ================================================================ sitemap / robots / ads.txt
-pages = [("", "1.0", "weekly")] + [(TYPES[t][0] + "/", "0.9", "weekly") for t in CATALOG] + [("tutorials/", "0.8", "weekly")] + [(f'tutorials/{t["slug"]}.html', "0.7", "monthly") for t in TUTORIALS] + [(page_of(p), "0.9", "monthly") for p in PROJECTS] + \
+pages = [("", "1.0", "weekly")] + [(TYPES[t][0] + "/", "0.9", "weekly") for t in CATALOG] + [("tutorials/", "0.8", "weekly")] + [(f'tutorials/{t["slug"]}.html', "0.7", "monthly") for t in TUTORIALS] + [("development/", "0.8", "weekly")] + [(f'development/{t["slug"]}.html', "0.7", "monthly") for t in dev.ARTICLES] + [(page_of(p), "0.9", "monthly") for p in PROJECTS] + \
         [("install.html", "0.7", "monthly"), ("faq.html", "0.6", "monthly"), ("about.html", "0.6", "monthly"), ("contact.html", "0.5", "yearly"), ("privacy.html", "0.3", "yearly")]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for pth, pr, cf in pages:
@@ -1343,5 +1424,6 @@ for p in PROJECTS:
 with open(os.path.join(os.path.dirname(__file__), "script_template.js"), encoding="utf-8") as f:
     tpl = f.read()
 tuts = ",\n".join("    " + json.dumps({"name": t["h1"], "url": f'tutorials/{t["slug"]}.html', "meta": "Tutorial", "description": t["card"], "keys": t["keys"]}, ensure_ascii=False) for t in TUTORIALS)
+tuts += ",\n" + ",\n".join("    " + json.dumps({"name": t["h1"], "url": f'development/{t["slug"]}.html', "meta": "Development", "description": t["card"], "keys": t["keys"]}, ensure_ascii=False) for t in dev.ARTICLES)
 write("script.js", tpl.replace("/*PROJECTS*/", ",\n".join(js)).replace("/*TUTORIALS*/", tuts))
 print("done", len(PROJECTS))

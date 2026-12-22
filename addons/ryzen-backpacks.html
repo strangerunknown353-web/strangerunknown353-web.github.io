@@ -66,7 +66,7 @@
     "One recipe shape",
     "Instant menu"
   ],
-  "softwareRequirements": "Minecraft Bedrock 1.26.0+",
+  "softwareRequirements": "Minecraft Bedrock 1.26.30+",
   "downloadUrl": [
     "https://www.curseforge.com/minecraft-bedrock/addons/ryzenbackpacks",
     "https://mcpedl.com/ryzenbackpacks/"
@@ -156,7 +156,7 @@
           <li><a href="../maps/">Maps</a></li>
           <li><a href="../skins/">Skins</a></li>
           <li><a href="../tutorials/">Tutorials</a></li>
-          <li><a href="../index.html#development">Development</a></li>
+          <li><a href="../development/">Development</a></li>
           <li><a href="../about.html">About</a></li>
           <li><a href="../contact.html">Contact</a></li>
           <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
@@ -188,7 +188,7 @@
             <div><dt>Downloads</dt><dd data-stat="ryzen-backpacks:downloads">13,741</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="ryzen-backpacks:rating"><span class="stars" role="img" aria-label="Rated 3.5 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:70%">★★★★★</span></span> <b>3.5</b> / 5</dd></div>
             <div><dt>Version</dt><dd>2</dd></div>
-            <div><dt>Minecraft</dt><dd>Bedrock 1.26.0+</dd></div>
+            <div><dt>Minecraft</dt><dd>Bedrock 1.26.30+</dd></div>
           </dl>
           <p class="meta-line">Updated <span data-stat="ryzen-backpacks:updated">Nov 30, 2026</span> · Experiments: not needed · File type: .mcaddon · Free</p>
           <div class="downloads" id="download">
@@ -244,6 +244,7 @@
           <li><strong>One recipe shape</strong><span>Four frame material, four string and one storage core in a 3×3 pattern.</span></li>
           <li><strong>Instant menu</strong><span>Use the backpack to see every slot and move items with a tap.</span></li>
         </ul>
+        <p class="note">Make addons yourself? Read <a href="../development/script-patterns.html">how a backpack remembers its contents</a>.</p>
       </div>
     </section>
 
@@ -325,13 +326,13 @@
       <div class="container narrow">
         <h2 id="compatibility-title">Compatibility</h2>
         <dl class="facts">
-          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.26.0. The MCPEDL text says 1.21.80 or newer, but the version 2 file asks for 1.26.0.</dd></div>
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.26.30. The MCPEDL text says 1.21.80 and the file 1.26.0, but its scripts need a version that arrived with 1.26.30.</dd></div>
           <div><dt>Packs</dt><dd>Behavior pack and resource pack</dd></div>
           <div><dt>Experiments</dt><dd>Not needed.</dd></div>
           <div><dt>Script modules</dt><dd><code>@minecraft/server 2.8.0</code> and <code>@minecraft/server-ui 2.1.0</code></dd></div>
           <div><dt>Multiplayer</dt><dd>Contents are stored on the backpack itself, so they stay inside when it's dropped or traded.</dd></div>
         </dl>
-        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+        <p class="note">The minimum version comes from the newest file and the script version it uses. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
       </div>
     </section>
 
@@ -419,7 +420,7 @@
       <div class="container">
         <h2 id="related-title">Related projects</h2>
         <div class="card-grid" data-project-grid data-slugs="smart-storage-remastered,smart-miner,ryzen-miner-helmets">
-          <a class="card" href="../addons/smart-storage-remastered.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-storage-remastered-256.webp"><img src="../images/projects/smart-storage-remastered-card.webp" width="640" height="360" loading="lazy" alt="Smart Storage Remastered, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Storage Remastered</h3><p>Tiered smart chests, drawers, searchable storage networks, wireless access, backpacks and automation.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.0+</span><span class="dl">1.1k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:60%">★★★★★</span></span> 3.0</span></div><div class="card-foot"><span>Storage, v1.16.2</span><span>Updated Nov 2, 2026</span></div></div></a>
+          <a class="card" href="../addons/smart-storage-remastered.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-storage-remastered-256.webp"><img src="../images/projects/smart-storage-remastered-card.webp" width="640" height="360" loading="lazy" alt="Smart Storage Remastered, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Storage Remastered</h3><p>Tiered smart chests, drawers, searchable storage networks, wireless access, backpacks and automation.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.40+</span><span class="dl">1.1k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:60%">★★★★★</span></span> 3.0</span></div><div class="card-foot"><span>Storage, v1.16.2</span><span>Updated Nov 2, 2026</span></div></div></a>
           <a class="card" href="../addons/smart-miner.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-miner-256.webp"><img src="../images/projects/smart-miner-card.webp" width="640" height="360" loading="lazy" alt="Smart Miner, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Miner</h3><p>A complete mining overhaul: multi-block tools, ore scanner, machines, drones, new ores and progression.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.60+</span><span class="dl">714 downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> 5.0</span></div><div class="card-foot"><span>Mining and gathering, v1.4.0</span><span>Updated Nov 15, 2026</span></div></div></a>
           <a class="card" href="../addons/ryzen-miner-helmets.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-miner-helmets-256.webp"><img src="../images/projects/ryzen-miner-helmets-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Miner Helmets, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Miner Helmets</h3><p>Six miner helmets, Leather to Netherite, that work like vanilla armor and light your way.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.0+</span><span class="dl">1.7k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 4.5 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:90%">★★★★★</span></span> 4.5</span></div><div class="card-foot"><span>Lighting and visuals, v1.0.0</span><span>Updated Nov 30, 2026</span></div></div></a>
         </div>
@@ -467,7 +468,7 @@
             <li><a href="../maps/">Maps</a></li>
             <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../tutorials/">Tutorials</a></li>
-            <li><a href="../index.html#development">Development</a></li>
+            <li><a href="../development/">Development</a></li>
           </ul>
         </div>
         <div class="footer-col">
