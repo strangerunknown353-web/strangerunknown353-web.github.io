@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://strangerunknown353-web.github.io/"
+MCPEDL_USER = 5499727      # number of the CarbodiumMc profile
 problems = []
 bad = lambda where, what: problems.append(f"{where}: {what}")
 
@@ -90,6 +91,19 @@ def check_projects():
         for n in sorted(files - ours - set(OLD_FILES)):
             if re.search(whole, n): bad(p["slug"], f"MCPEDL has a file this site doesn't know: {n}")
         time.sleep(1.5)
+    # Projects on the creator's MCPEDL profile that this site doesn't have yet
+    known = {p["pe"].rstrip("/").split("/")[-1] for p in PROJECTS}
+    try:
+        for n in range(1, 20):
+            url = f"https://api.mcpedl.com/api/search/advanced?user_id={MCPEDL_USER}&per_page=20&page={n}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; CarbodiumMc-site-check/1.0)", "Accept": "application/json"})
+            found = json.load(urllib.request.urlopen(req, timeout=30)).get("results") or []
+            if n == 1 and not found: bad("MCPEDL profile", "the project list is empty (did MCPEDL change it?)")
+            for x in found:
+                if x["slug"] not in known: bad("MCPEDL profile", f"new project: https://mcpedl.com/{x['slug']}/")
+            if len(found) < 20: break
+    except Exception as e:
+        bad("MCPEDL profile", f"the project list can't be read: {e}")
     return len(PROJECTS)
 
 
