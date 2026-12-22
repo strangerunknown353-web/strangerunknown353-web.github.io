@@ -23,6 +23,7 @@ python tools/site/build.py
 | `tools/site/build.py` | Page layouts and text on About, Contact, FAQ, Install and Privacy |
 | `tools/site/script_template.js` | Browser code: menu, search, filters, stats, ad unit ID (`ADS.slot`) |
 | `style.css` | All styling (colors at the top in `:root`) |
+| `fonts/` | The two fonts and their licences |
 
 GitHub Pages serves the generated files directly, so it needs no build step.
 
