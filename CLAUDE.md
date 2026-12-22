@@ -14,6 +14,6 @@ Static site for the Minecraft Bedrock creator CarbodiumMc, published by GitHub P
 
 ## When the creator says "Refresh"
 1. Pull. Check that the last runs of "Update download stats" and "Check site" succeeded.
-2. `python tools/check_site.py --projects` shows new files on MCPEDL. Also look at https://mcpedl.com/user/carbodiummc/ for new projects.
+2. `python tools/check_site.py --projects` shows new files and new projects on MCPEDL.
 3. For each new file: download it, run `python tools/inspect_pack.py <file>`, update `projects.py` and `docs.py`, and add a changelog line with the real date.
 4. Build, check, publish, look at the live site, and report what changed.
