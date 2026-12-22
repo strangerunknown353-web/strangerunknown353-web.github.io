@@ -27,7 +27,7 @@ const PROJECTS = [
     type: "addon",   // "addon", "map" or "skin"
     slug: "smart-builder",
     name: "Smart Builder",
-    version: "3.0.0",
+    version: "3.1.0",
     mc: "Bedrock 26.30",
     badge: "UPDATED",
     category: "Building",
