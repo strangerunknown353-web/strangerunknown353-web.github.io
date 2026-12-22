@@ -13,6 +13,6 @@ Phase and guardian list for OneBlock Beyond, Skyblock walkthrough with coordinat
 ## Weak points
 - **Real screenshots:** only Smart Builder, Java Craft, Smart Storage and Wayfinder have them. Ryzen Map+ and Vein Miner have no pictures besides the cover.
 - **Personal experience:** the site has little about how projects came about. Only the creator can write that.
-- **Changelogs:** 11 entries say that no notes were published.
+- **Changelogs:** 13 entries say that no notes were published.
 - Some covers show old facts: Custom Swords "16 swords", Java Craft "1.0.0".
 - The MCPEDL texts of Custom Swords, Map+, Wayfinder, Glowing Ores, Backpacks and HUD+ are out of date.
