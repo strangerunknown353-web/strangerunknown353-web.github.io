@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ryzen Map+ – Compass, Coordinates &amp; Waypoints Addon for Minecraft Bedrock | CarbodiumMc</title>
-  <meta name="description" content="Ryzen Map+ adds a live compass, coordinate and colored-waypoint HUD to Minecraft Bedrock, with an automatic death marker. Multiplayer-safe, no experimental toggles.">
+  <title>Ryzen Map+ – Radar and Waypoints for Minecraft Bedrock</title>
+  <meta name="description" content="Ryzen Map+ adds a round radar with waypoints, coordinates and a death marker to Minecraft Bedrock. How to read it, zoom ranges and removal steps.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="CarbodiumMc">
   <meta name="theme-color" content="#040b16">
@@ -17,15 +17,15 @@
   <!-- Open Graph / social previews -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CarbodiumMc">
-  <meta property="og:title" content="Ryzen Map+ – Compass, Coordinates &amp; Waypoints Addon for Minecraft Bedrock | CarbodiumMc">
-  <meta property="og:description" content="Ryzen Map+ adds a live compass, coordinate and colored-waypoint HUD to Minecraft Bedrock, with an automatic death marker. Multiplayer-safe, no experimental toggles.">
+  <meta property="og:title" content="Ryzen Map+ – Radar and Waypoints for Minecraft Bedrock">
+  <meta property="og:description" content="Ryzen Map+ adds a round radar with waypoints, coordinates and a death marker to Minecraft Bedrock. How to read it, zoom ranges and removal steps.">
   <meta property="og:url" content="https://strangerunknown353-web.github.io/addons/ryzen-map-plus.html">
   <meta property="og:image" content="https://strangerunknown353-web.github.io/images/projects/ryzen-map-plus-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ryzen Map+ – Compass, Coordinates &amp; Waypoints Addon for Minecraft Bedrock | CarbodiumMc">
-  <meta name="twitter:description" content="Ryzen Map+ adds a live compass, coordinate and colored-waypoint HUD to Minecraft Bedrock, with an automatic death marker. Multiplayer-safe, no experimental toggles.">
+  <meta name="twitter:title" content="Ryzen Map+ – Radar and Waypoints for Minecraft Bedrock">
+  <meta name="twitter:description" content="Ryzen Map+ adds a round radar with waypoints, coordinates and a death marker to Minecraft Bedrock. How to read it, zoom ranges and removal steps.">
   <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/projects/ryzen-map-plus-og.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@
   "name": "Ryzen Map+ – Minecraft Bedrock Addon",
   "alternateName": "Ryzen Map+",
   "url": "https://strangerunknown353-web.github.io/addons/ryzen-map-plus.html",
-  "description": "Ryzen Map+ adds a live compass, coordinate and colored-waypoint HUD to Minecraft Bedrock, with an automatic death marker. Multiplayer-safe, no experimental toggles.",
+  "description": "Ryzen Map+ adds a round radar with waypoints, coordinates and a death marker to Minecraft Bedrock. How to read it, zoom ranges and removal steps.",
   "applicationCategory": "GameApplication",
   "applicationSubCategory": "Minecraft Bedrock addon",
   "operatingSystem": "Android, iOS, Windows",
@@ -61,19 +61,21 @@
     "url": "https://strangerunknown353-web.github.io/"
   },
   "featureList": [
-    "Live compass HUD",
+    "Round radar",
     "Colored waypoints",
     "Death waypoint",
-    "Three zoom levels",
-    "Full settings menu",
-    "Multiplayer-safe"
+    "13 information lines",
+    "Ready-made setups",
+    "Clean removal"
   ],
-  "softwareRequirements": "Minecraft Bedrock 26.30",
+  "softwareRequirements": "Minecraft Bedrock 1.26.20+",
   "downloadUrl": [
     "https://www.curseforge.com/minecraft-bedrock/addons/ryzenmap",
     "https://mcpedl.com/ryzenmap/"
   ],
-  "softwareVersion": "2.0"
+  "softwareVersion": "2.0",
+  "dateModified": "2026-10-13",
+  "datePublished": "2026-07-05"
 }
   </script>
   <script type="application/ld+json">
@@ -90,8 +92,8 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Mods & Addons",
-      "item": "https://strangerunknown353-web.github.io/#addons"
+      "name": "Addons",
+      "item": "https://strangerunknown353-web.github.io/addons/"
     },
     {
       "@type": "ListItem",
@@ -109,34 +111,18 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Ryzen Map+ free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Ryzen Map+ is free to download on CurseForge and MCPEDL."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which Minecraft version does it support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ryzen Map+ needs Minecraft Bedrock 26.30. Check the CurseForge or MCPEDL page for the newest file and its requirements."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Does it draw a terrain map?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Bedrock's official scripting API can't render live images, so Ryzen Map+ shows the same information through a live text-and-icon HUD instead."
+        "text": "No. Bedrock's official scripting API can't draw a live map image. The radar shows waypoints and directions instead."
       }
     },
     {
       "@type": "Question",
-      "name": "The addon isn't working. What should I check?",
+      "name": "Can other players see my waypoints?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. This addon doesn't need experimental toggles. Still stuck? Ask on Discord."
+        "text": "No. Each player has their own radar, settings and waypoints."
       }
     }
   ]
@@ -160,9 +146,9 @@
       <nav class="site-nav" id="site-menu" aria-label="Main">
         <ul>
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#addons" aria-current="page">Addons</a></li>
-          <li><a href="../index.html#maps">Maps</a></li>
-          <li><a href="../index.html#skins">Skins</a></li>
+          <li><a href="../addons/" aria-current="page">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
           <li><a href="../index.html#guides">Tutorials</a></li>
           <li><a href="../index.html#development">Development</a></li>
           <li><a href="../about.html">About</a></li>
@@ -173,37 +159,37 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="project">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../index.html#addons">Mods &amp; Addons</a></li>
+        <li><a href="../">Home</a></li>
+        <li><a href="../addons/">Addons</a></li>
         <li aria-current="page">Ryzen Map+</li>
       </ol>
     </nav>
 
-    <section class="project-hero">
+    <section class="project-hero" aria-label="Ryzen Map+">
       <div class="container project-hero-grid">
-        <div class="reveal" style="position:relative">
+        <div style="position:relative">
           
           <div class="media"><img class="blur" src="../images/projects/ryzen-map-plus-card.webp" alt="" aria-hidden="true"><img class="fg" src="../images/projects/ryzen-map-plus-cover.webp" width="1280" height="720" alt="Ryzen Map+ – Minecraft Bedrock addon" fetchpriority="high"></div>
         </div>
-        <div class="reveal">
-          <span class="label">Navigation addon</span>
+        <div>
+          <span class="label">HUD and navigation addon</span>
           <h1>Ryzen Map+</h1>
-          <p class="lead">A live compass, coordinates and colored waypoints HUD, with an automatic death marker.</p>
+          <p class="lead">A round radar with colored waypoints, coordinates and a marker where you last died.</p>
           <dl class="specs">
             <div><dt>Downloads</dt><dd data-stat="ryzen-map-plus:downloads">8,902</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="ryzen-map-plus:rating"><span class="stars" role="img" aria-label="Rated 2.8 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:56%">★★★★★</span></span> <b>2.8</b> / 5</dd></div>
             <div><dt>Version</dt><dd>2.0</dd></div>
-            <div><dt>Minecraft</dt><dd>Bedrock 26.30</dd></div>
+            <div><dt>Minecraft</dt><dd>Bedrock 1.26.20+</dd></div>
           </dl>
-          <p class="meta-line">Updated <span data-stat="ryzen-map-plus:updated">Oct 13, 2026</span> · Experiments: not required · Free</p>
+          <p class="meta-line">Updated <span data-stat="ryzen-map-plus:updated">Oct 13, 2026</span> · Experiments: not needed · File type: .mcaddon · Free</p>
           <div class="downloads" id="download">
             <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/ryzenmap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
             <a class="btn btn-secondary" href="https://mcpedl.com/ryzenmap/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
           </div>
-          <p class="note">Liked it? <a href="https://mcpedl.com/ryzenmap/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL. New to addons? Read the <a href="../install.html">install guide</a>.</p>
+          <p class="note">Liked it? <a href="https://mcpedl.com/ryzenmap/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL.</p>
           <div class="share-row">
             <button type="button" class="share-btn" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
             <a class="share-btn" href="https://wa.me/?text=Ryzen Map+%20%E2%80%93%20https://strangerunknown353-web.github.io/addons/ryzen-map-plus.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
@@ -214,11 +200,170 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="overview-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="overview-title">About Ryzen Map+</h2></div>
-        <p>Ryzen Map+ is a live compass, coordinate and colored-waypoint HUD for Minecraft Bedrock Edition, with an automatic death-location marker. It&#x27;s built entirely on official Script APIs, with no experimental toggles required.</p>
-        <p>Rather than drawing a picture of the terrain, it gives you the information a minimap would through a clean text-and-icon HUD that is mobile-first and multiplayer-safe.</p>
+    <nav class="page-toc container" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usage">How to use it</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#help">Known limits and fixes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="#files">Download</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container narrow">
+        <h2 id="overview-title">About Ryzen Map+</h2>
+        <p>Ryzen Map+ shows a round radar with your waypoints, your last death and north, plus the information lines you choose. Your settings and waypoints are your own, also in multiplayer.</p>
+        <p>It&#x27;s a compass and waypoint display, not a picture of the terrain. That keeps it light enough for phones and lets it work the same in every dimension.</p>
+        <p class="who">It's for explorers who want to find their way home, back to a village or back to dropped items.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">Features</h2>
+        <ul class="feature-list">
+          <li><strong>Round radar</strong><span>Shows your direction, waypoints and death point within 32, 64 or 128 blocks.</span></li>
+          <li><strong>Colored waypoints</strong><span>Mark bases, villages and landmarks in 8 colors, each with distance and direction.</span></li>
+          <li><strong>Death waypoint</strong><span>Your last death location is saved, so you can recover your items.</span></li>
+          <li><strong>13 information lines</strong><span>Coordinates, biome, clock, weather, speed and more, each on or off.</span></li>
+          <li><strong>Ready-made setups</strong><span>Pick a preset, then fine-tune it. Your waypoints don&#x27;t change.</span></li>
+          <li><strong>Clean removal</strong><span>One command hides every HUD and takes back the compasses before you remove the packs.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="container narrow">
+        <h2 id="usage-title">How to use it</h2>
+        <p>You get a RyzenMap+ Compass when you join. Use it, or run <code>/ryzenmap:menu</code>, to open the menu.</p>
+        <h3>Reading the radar</h3>
+        <ul class="plain">
+          <li>Your arrow is in the middle and N marks north.</li>
+          <li>Each waypoint is a dot in its own color.</li>
+          <li>The red X is where you last died.</li>
+          <li>A dot with a ring is farther away than the radar reaches. Walk toward it.</li>
+        </ul>
+        <table class="data cols-2">
+          <caption>Radar range</caption>
+          <thead><tr><th scope="col">Zoom</th><th scope="col">Reach</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Close</th><td>32 blocks</td></tr>
+            <tr><th scope="row">Medium</th><td>64 blocks</td></tr>
+            <tr><th scope="row">Far</th><td>128 blocks</td></tr>
+          </tbody>
+        </table>
+        <p>Under the radar you can show up to 13 lines, such as coordinates, biome, clock, weather, speed and nearest waypoints. Each one can be switched on or off.</p>
+      </div>
+    </section>
+
+    <section class="section" id="video" aria-labelledby="video-title">
+      <div class="container narrow">
+        <h2 id="video-title">Video</h2>
+        <div class="video-wrap">
+          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
+          <button type="button" class="yt-facade" data-yt="-8m7zlqgVmc" data-title="Ryzen Map+ Minecraft Bedrock addon video" aria-label="Play video: Ryzen Map+">
+            <img src="https://i.ytimg.com/vi/-8m7zlqgVmc/hqdefault.jpg" width="480" height="360" alt="Ryzen Map+ video thumbnail" loading="lazy">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
+          </button>
+          <noscript><a href="https://www.youtube.com/watch?v=-8m7zlqgVmc">Watch the Ryzen Map+ video on YouTube</a></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="container narrow">
+        <h2 id="install-title">How to install</h2>
+        <ol class="steps">
+          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
+          <li><strong>Open the file</strong> with Minecraft. It imports the behavior pack and the resource pack together.</li>
+          <li><strong>Activate it:</strong> create or edit a world and turn on Ryzen Map+ under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
+          <li><strong>Play:</strong> load the world.</li>
+        </ol>
+        <p class="note">Need more detail? Read the <a href="../install.html">install guide for Android, iOS and Windows</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compatibility" aria-labelledby="compatibility-title">
+      <div class="container narrow">
+        <h2 id="compatibility-title">Compatibility</h2>
+        <dl class="facts">
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.26.20</dd></div>
+          <div><dt>Packs</dt><dd>Behavior pack and resource pack</dd></div>
+          <div><dt>Experiments</dt><dd>Not needed.</dd></div>
+          <div><dt>Script modules</dt><dd><code>@minecraft/server 2.7.0</code> and <code>@minecraft/server-ui 2.0.0</code></dd></div>
+          <div><dt>Multiplayer</dt><dd>Every player has their own display, settings and waypoints.</dd></div>
+        </dl>
+        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (project page, before known limits): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container narrow">
+        <h2 id="help-title">Known limits and fixes</h2>
+        <h3>Known limits</h3>
+        <ul class="plain">
+          <li>The radar shows directions and waypoints, not terrain. Bedrock's scripting API can't draw a live map image.</li>
+        </ul>
+        <h3>Troubleshooting</h3>
+        <div class="faq">
+          <details>
+            <summary>The radar flickers</summary>
+            <div><p>Another addon or map is using on-screen titles. Switch to Compatibility style, which shows a short HUD in the action bar instead.</p></div>
+          </details>
+          <details>
+            <summary>It uses too much battery</summary>
+            <div><p>Choose a slower Update Rate in the settings.</p></div>
+          </details>
+          <details>
+            <summary>I want to remove it</summary>
+            <div><p>An operator runs <code>/ryzenmap:uninstall</code>, then you save, quit and remove both packs. Nothing stays on screen.</p></div>
+          </details>
+          <details>
+            <summary>Nothing happens in the world</summary>
+            <div><p>Check that the behavior pack and the resource pack are active on that world, and that Minecraft is at least the version listed under Compatibility.</p></div>
+          </details>
+        </div>
+        <p class="note">Found something else? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Report it on Discord</a> with your device and Minecraft version.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Does it draw a terrain map?</summary>
+            <div><p>No. Bedrock's official scripting API can't draw a live map image. The radar shows waypoints and directions instead.</p></div>
+          </details>
+          <details>
+            <summary>Can other players see my waypoints?</summary>
+            <div><p>No. Each player has their own radar, settings and waypoints.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="container narrow">
+        <h2 id="changelog-title">Changelog</h2>
+        <ol class="changelog">
+          <li><h3>Version 2.0</h3> <time datetime="2026-10-13">Oct 13, 2026</time><p>Added the round radar and a choice of information lines.</p></li>
+          <li><h3>First release</h3> <time datetime="2026-07-05">Jul 5, 2026</time><p>No release notes were published for this file.</p></li>
+        </ol>
+        <p class="note">Dates show when each file was published on MCPEDL.</p>
       </div>
     </section>
 
@@ -230,103 +375,35 @@
       </div>
     </section>
 
-    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="1"></div>
-
-    <section class="section" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="features-title">Features</h2></div>
-        <ul class="feature-list reveal">
-          <li><strong>Live compass HUD</strong><span>16-point direction, X/Y/Z coordinates, current biome and a day/night indicator.</span></li>
-          <li><strong>Colored waypoints</strong><span>Mark bases, villages and landmarks in 8 colors, each with live distance and direction.</span></li>
-          <li><strong>Death waypoint</strong><span>Your last death location is saved automatically so you can recover your items.</span></li>
-          <li><strong>Three zoom levels</strong><span>Control the radius within which waypoints appear in the HUD.</span></li>
-          <li><strong>Full settings menu</strong><span>Toggle the HUD, waypoints, coordinates and the death marker through touch-friendly menus.</span></li>
-          <li><strong>Multiplayer-safe</strong><span>In multiplayer it switches to a private per-player display, so nobody sees anyone else&#x27;s coordinates.</span></li>
+    <section class="section" id="files" aria-labelledby="files-title">
+      <div class="container narrow">
+        <h2 id="files-title">Download Ryzen Map+</h2>
+        <p>The buttons open the project's own page on CurseForge or MCPEDL, where you pick the file. This is the newest file:</p>
+        <ul class="files">
+          <li><code>RyzenMapPlus_v2.0.mcaddon</code><span>Behavior pack and resource pack (208 KB)</span></li>
         </ul>
+        <div class="downloads">
+            <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/ryzenmap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
+            <a class="btn btn-secondary" href="https://mcpedl.com/ryzenmap/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
+        </div>
       </div>
     </section>
 
-    <!-- SCREENSHOTS: to add a gallery, put images in images/projects/ and replace this whole comment with:
-    <section class="section" aria-labelledby="gallery-title">
+    <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <div class="section-head"><h2 id="gallery-title">Screenshots</h2></div>
-        <div class="card-grid">
-          <img src="../images/projects/ryzen-map-plus-1.webp" width="1280" height="720" loading="lazy" alt="Ryzen Map+ screenshot 1">
-          <img src="../images/projects/ryzen-map-plus-2.webp" width="1280" height="720" loading="lazy" alt="Ryzen Map+ screenshot 2">
-          <img src="../images/projects/ryzen-map-plus-3.webp" width="1280" height="720" loading="lazy" alt="Ryzen Map+ screenshot 3">
+        <h2 id="related-title">Related projects</h2>
+        <div class="card-grid" data-project-grid data-slugs="wayfinder-hud-plus,ryzen-hud-plus,one-chunk-all-dimensions">
+          <a class="card" href="../addons/wayfinder-hud-plus.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/wayfinder-hud-plus-256.webp"><img src="../images/projects/wayfinder-hud-plus-card.webp" width="640" height="360" loading="lazy" alt="Wayfinder HUD+, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Wayfinder HUD+</h3><p>A private text HUD with coordinates, waypoints, home, death tracking and a player radar.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">28.9k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.2 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:64%">★★★★★</span></span> 3.2</span></div><div class="card-foot"><span>HUD and navigation, v1.6.0</span><span>Updated Oct 10, 2026</span></div></div></a>
+          <a class="card" href="../addons/ryzen-hud-plus.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-hud-plus-256.webp"><img src="../images/projects/ryzen-hud-plus-card.webp" width="640" height="360" loading="lazy" alt="Ryzen HUD+, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen HUD+</h3><p>A customizable HUD: coordinates, compass, biome, weather, vitals, durability and active effects.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">2.7k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.7 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:74%">★★★★★</span></span> 3.7</span></div><div class="card-foot"><span>HUD and navigation, v1.1.1</span><span>Updated Nov 30, 2026</span></div></div></a>
+          <a class="card" href="../maps/one-chunk-all-dimensions.html"><div class="media"><span class="tag">New</span><picture><source media="(max-width: 639px)" srcset="../images/thumbs/one-chunk-all-dimensions-256.webp"><img src="../images/projects/one-chunk-all-dimensions-card.webp" width="640" height="360" loading="lazy" alt="One Chunk: All Dimensions, Minecraft Bedrock map"></picture></div><div class="card-body"><h3 class="card-title">One Chunk: All Dimensions</h3><p>One Chunk survival in all three dimensions: a single chunk each in the Overworld, the Nether and the End.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.100+</span><span class="dl">1.5k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> 5.0</span></div><div class="card-foot"><span>One Chunk map, v1.0.0</span><span>Updated Dec 6, 2026</span></div></div></a>
         </div>
-      </div>
-    </section>
-    -->
-
-    <section class="section" aria-labelledby="video-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="video-title">Video</h2></div>
-        <div class="video-wrap reveal">
-          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
-          <button type="button" class="yt-facade" data-yt="-8m7zlqgVmc" data-title="Ryzen Map+ Minecraft Bedrock addon video" aria-label="Play video: Ryzen Map+">
-            <img src="https://i.ytimg.com/vi/-8m7zlqgVmc/hqdefault.jpg" width="480" height="360" alt="Ryzen Map+ video thumbnail" loading="lazy">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
-          </button>
-          <noscript><a href="https://www.youtube.com/watch?v=-8m7zlqgVmc">Watch the Ryzen Map+ video on YouTube</a></noscript>
-        </div>
+        <p class="see-all"><a href="./">See all addons</a></p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="install-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="install-title">How to install</h2></div>
-        <ol class="steps reveal">
-          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
-          <li><strong>Open the file</strong> with Minecraft. It imports both packs automatically.</li>
-          <li><strong>Activate:</strong> create or edit a world and turn on Ryzen Map+ under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
-          <li><strong>Experiments:</strong> No experimental toggles are needed.</li>
-          <li><strong>Play:</strong> load the world.</li>
-        </ol>
-        <p class="note">Step-by-step help for each device: <a href="../install.html">Android, iOS and Windows install guide</a>.</p>
-      </div>
-    </section>
-
-    <!-- AD SLOT 2 (project page, after install steps): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="2"></div>
-
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="faq-title">FAQ</h2></div>
-        <details>
-          <summary>Is Ryzen Map+ free?</summary>
-          <div><p>Yes. Ryzen Map+ is free to download on CurseForge and MCPEDL.</p></div>
-        </details>
-        <details>
-          <summary>Which Minecraft version does it support?</summary>
-          <div><p>Ryzen Map+ needs Minecraft Bedrock 26.30. Check the CurseForge or MCPEDL page for the newest file and its requirements.</p></div>
-        </details>
-        <details>
-          <summary>Does it draw a terrain map?</summary>
-          <div><p>No. Bedrock's official scripting API can't render live images, so Ryzen Map+ shows the same information through a live text-and-icon HUD instead.</p></div>
-        </details>
-        <details>
-          <summary>The addon isn&#x27;t working. What should I check?</summary>
-          <div><p>Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. This addon doesn't need experimental toggles. Still stuck? Ask on <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Discord</a>.</p></div>
-        </details>
-      </div>
-    </section>
-
-
-    <!-- AD SLOT 3 (project page, after FAQ): filled automatically by script.js (see ADS at the top of script.js) -->
+    <!-- AD SLOT 3 (project page, after related projects): filled automatically by script.js (see ADS at the top of script.js) -->
     <div class="ad-slot container" data-ad="3"></div>
 
-
-    <section class="section" aria-labelledby="more-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="more-title">More from CarbodiumMc</h2></div>
-        <!-- Filled automatically from the PROJECTS list in script.js -->
-        <div class="card-grid" data-project-grid data-type="addon" data-exclude="ryzen-map-plus" data-limit="3">
-          <noscript><p><a href="../index.html#addons">See all projects</a></p></noscript>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -360,9 +437,9 @@
         <div class="footer-col">
           <h2>Browse</h2>
           <ul>
-            <li><a href="../index.html#addons">Addons</a></li>
-            <li><a href="../index.html#maps">Maps</a></li>
-            <li><a href="../index.html#skins">Skin packs</a></li>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../index.html#guides">Tutorials</a></li>
             <li><a href="../index.html#development">Development</a></li>
           </ul>

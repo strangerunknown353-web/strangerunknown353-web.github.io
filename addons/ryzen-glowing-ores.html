@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ryzen Glowing Ores – Glowing Ore Addon for Minecraft Bedrock | CarbodiumMc</title>
-  <meta name="description" content="Ryzen Glowing Ores makes every exposed ore in Minecraft Bedrock emit real light, with outlined ore textures for 19 ore types. Multiplayer and Realms safe, no experiments.">
+  <title>Ryzen Glowing Ores – Ore Light Addon for Minecraft Bedrock</title>
+  <meta name="description" content="Ryzen Glowing Ores puts a faint light next to every ore you can see in Minecraft Bedrock. Settings menu, Vibrant Visuals pack and removal steps.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="CarbodiumMc">
   <meta name="theme-color" content="#040b16">
@@ -17,15 +17,15 @@
   <!-- Open Graph / social previews -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CarbodiumMc">
-  <meta property="og:title" content="Ryzen Glowing Ores – Glowing Ore Addon for Minecraft Bedrock | CarbodiumMc">
-  <meta property="og:description" content="Ryzen Glowing Ores makes every exposed ore in Minecraft Bedrock emit real light, with outlined ore textures for 19 ore types. Multiplayer and Realms safe, no experiments.">
+  <meta property="og:title" content="Ryzen Glowing Ores – Ore Light Addon for Minecraft Bedrock">
+  <meta property="og:description" content="Ryzen Glowing Ores puts a faint light next to every ore you can see in Minecraft Bedrock. Settings menu, Vibrant Visuals pack and removal steps.">
   <meta property="og:url" content="https://strangerunknown353-web.github.io/addons/ryzen-glowing-ores.html">
   <meta property="og:image" content="https://strangerunknown353-web.github.io/images/projects/ryzen-glowing-ores-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ryzen Glowing Ores – Glowing Ore Addon for Minecraft Bedrock | CarbodiumMc">
-  <meta name="twitter:description" content="Ryzen Glowing Ores makes every exposed ore in Minecraft Bedrock emit real light, with outlined ore textures for 19 ore types. Multiplayer and Realms safe, no experiments.">
+  <meta name="twitter:title" content="Ryzen Glowing Ores – Ore Light Addon for Minecraft Bedrock">
+  <meta name="twitter:description" content="Ryzen Glowing Ores puts a faint light next to every ore you can see in Minecraft Bedrock. Settings menu, Vibrant Visuals pack and removal steps.">
   <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/projects/ryzen-glowing-ores-og.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@
   "name": "Ryzen Glowing Ores – Minecraft Bedrock Addon",
   "alternateName": "Ryzen Glowing Ores",
   "url": "https://strangerunknown353-web.github.io/addons/ryzen-glowing-ores.html",
-  "description": "Ryzen Glowing Ores makes every exposed ore in Minecraft Bedrock emit real light, with outlined ore textures for 19 ore types. Multiplayer and Realms safe, no experiments.",
+  "description": "Ryzen Glowing Ores puts a faint light next to every ore you can see in Minecraft Bedrock. Settings menu, Vibrant Visuals pack and removal steps.",
   "applicationCategory": "GameApplication",
   "applicationSubCategory": "Minecraft Bedrock addon",
   "operatingSystem": "Android, iOS, Windows",
@@ -62,19 +62,20 @@
   },
   "featureList": [
     "19 ore types",
+    "Only ore you can see",
     "Outlined ore textures",
-    "Only visible ore glows",
-    "Instant reaction",
-    "Configurable in game",
-    "Multiplayer and Realms safe",
-    "Water-safe and self-healing"
+    "Rare ore alerts",
+    "Ores from other addons",
+    "Lights clean themselves up"
   ],
-  "softwareRequirements": "Minecraft Bedrock 1.26.20+",
+  "softwareRequirements": "Minecraft Bedrock 1.21.100+",
   "downloadUrl": [
     "https://www.curseforge.com/minecraft-bedrock/addons/ryzen-glowing-ores",
     "https://mcpedl.com/ryzen-glowing-ores/"
   ],
-  "softwareVersion": "4.1"
+  "softwareVersion": "4.1",
+  "dateModified": "2026-10-20",
+  "datePublished": "2026-07-23"
 }
   </script>
   <script type="application/ld+json">
@@ -91,8 +92,8 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Mods & Addons",
-      "item": "https://strangerunknown353-web.github.io/#addons"
+      "name": "Addons",
+      "item": "https://strangerunknown353-web.github.io/addons/"
     },
     {
       "@type": "ListItem",
@@ -110,22 +111,6 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Is Ryzen Glowing Ores free?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Ryzen Glowing Ores is free to download on CurseForge and MCPEDL."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which Minecraft version does it support?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ryzen Glowing Ores needs Minecraft Bedrock 1.26.20+. Check the CurseForge or MCPEDL page for the newest file and its requirements."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Does it change game balance?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -134,10 +119,18 @@
     },
     {
       "@type": "Question",
-      "name": "The addon isn't working. What should I check?",
+      "name": "Is this x-ray?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. This addon doesn't need experimental toggles. Still stuck? Ask on Discord."
+        "text": "No. Only ore with an open side gets light. Ore inside solid stone stays hidden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which resource pack should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The normal one is inside the .mcaddon file. Use the separate Vibrant Visuals pack instead if you play with Vibrant Visuals."
       }
     }
   ]
@@ -161,9 +154,9 @@
       <nav class="site-nav" id="site-menu" aria-label="Main">
         <ul>
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../index.html#addons" aria-current="page">Addons</a></li>
-          <li><a href="../index.html#maps">Maps</a></li>
-          <li><a href="../index.html#skins">Skins</a></li>
+          <li><a href="../addons/" aria-current="page">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
           <li><a href="../index.html#guides">Tutorials</a></li>
           <li><a href="../index.html#development">Development</a></li>
           <li><a href="../about.html">About</a></li>
@@ -174,37 +167,37 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class="project">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <ol>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../index.html#addons">Mods &amp; Addons</a></li>
+        <li><a href="../">Home</a></li>
+        <li><a href="../addons/">Addons</a></li>
         <li aria-current="page">Ryzen Glowing Ores</li>
       </ol>
     </nav>
 
-    <section class="project-hero">
+    <section class="project-hero" aria-label="Ryzen Glowing Ores">
       <div class="container project-hero-grid">
-        <div class="reveal" style="position:relative">
+        <div style="position:relative">
           
           <div class="media"><img class="blur" src="../images/projects/ryzen-glowing-ores-card.webp" alt="" aria-hidden="true"><img class="fg" src="../images/projects/ryzen-glowing-ores-cover.webp" width="1280" height="853" alt="Ryzen Glowing Ores – Minecraft Bedrock addon" fetchpriority="high"></div>
         </div>
-        <div class="reveal">
-          <span class="label">Visual addon</span>
+        <div>
+          <span class="label">Lighting and visuals addon</span>
           <h1>Ryzen Glowing Ores</h1>
           <p class="lead">Every exposed ore emits real light, so you can spot veins across a cave. 19 ore types supported.</p>
           <dl class="specs">
             <div><dt>Downloads</dt><dd data-stat="ryzen-glowing-ores:downloads">22,840</dd></div>
             <div><dt>Rating</dt><dd class="rating-cell" data-stat="ryzen-glowing-ores:rating"><span class="stars" role="img" aria-label="Rated 4.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:80%">★★★★★</span></span> <b>4.0</b> / 5</dd></div>
             <div><dt>Version</dt><dd>4.1</dd></div>
-            <div><dt>Minecraft</dt><dd>Bedrock 1.26.20+</dd></div>
+            <div><dt>Minecraft</dt><dd>Bedrock 1.21.100+</dd></div>
           </dl>
-          <p class="meta-line">Updated <span data-stat="ryzen-glowing-ores:updated">Nov 30, 2026</span> · Experiments: not required · Free</p>
+          <p class="meta-line">Updated <span data-stat="ryzen-glowing-ores:updated">Nov 30, 2026</span> · Experiments: not needed · File type: .mcaddon · Free</p>
           <div class="downloads" id="download">
             <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/ryzen-glowing-ores" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
             <a class="btn btn-secondary" href="https://mcpedl.com/ryzen-glowing-ores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
           </div>
-          <p class="note">Liked it? <a href="https://mcpedl.com/ryzen-glowing-ores/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL. New to addons? Read the <a href="../install.html">install guide</a>.</p>
+          <p class="note">Liked it? <a href="https://mcpedl.com/ryzen-glowing-ores/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL.</p>
           <div class="share-row">
             <button type="button" class="share-btn" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
             <a class="share-btn" href="https://wa.me/?text=Ryzen Glowing Ores%20%E2%80%93%20https://strangerunknown353-web.github.io/addons/ryzen-glowing-ores.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
@@ -215,11 +208,188 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="overview-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="overview-title">About Ryzen Glowing Ores</h2></div>
+    <nav class="page-toc container" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usage">How to use it</a></li>
+          <li><a href="#gallery">Pictures</a></li>
+          <li><a href="#video">Video</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#help">Known limits and fixes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="#files">Download</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container narrow">
+        <h2 id="overview-title">About Ryzen Glowing Ores</h2>
         <p>Ryzen Glowing Ores makes every exposed ore block emit a soft light, so you can spot a vein from across a cavern. No vanilla blocks are modified, no items are added and gameplay balance is unchanged: ore drops and breaks exactly as before.</p>
         <p>It uses Minecraft&#x27;s own light-block mechanic, so the glow is genuine local light rather than a filter or shader.</p>
+        <p class="who">It's for players who find ores hard to see in dark caves but don't want x-ray: ore buried in stone stays dark.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">Features</h2>
+        <ul class="feature-list">
+          <li><strong>19 ore types</strong><span>Every Overworld and Nether ore, including deepslate variants, plus Ancient Debris.</span></li>
+          <li><strong>Only ore you can see</strong><span>Light is placed on exposed faces only. Ore buried in stone stays dark.</span></li>
+          <li><strong>Outlined ore textures</strong><span>Each ore has a colored outline and brighter gems. A separate pack does the same for Vibrant Visuals.</span></li>
+          <li><strong>Rare ore alerts</strong><span>Diamond, emerald and ancient debris can shine brighter, sparkle and alert you.</span></li>
+          <li><strong>Ores from other addons</strong><span>Blocks whose names end in _ore can glow too.</span></li>
+          <li><strong>Lights clean themselves up</strong><span>A light disappears the moment its ore is mined.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="container narrow">
+        <h2 id="usage-title">How to use it</h2>
+        <p>Type <code>/ores</code> to open the menu. Everything is set there.</p>
+        <table class="data cols-2">
+          <caption>What you can change</caption>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Options</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ore light</th><td>On or off, brightness 1 to 15 (default 5)</td></tr>
+            <tr><th scope="row">Rare ores</th><td>0 to 4 extra brightness for diamond, emerald and ancient debris</td></tr>
+            <tr><th scope="row">Scan range</th><td>Near, normal or far</td></tr>
+            <tr><th scope="row">Ores</th><td>Switch each ore on or off, including ores from other addons</td></tr>
+            <tr><th scope="row">Alerts and sparkles</th><td>Rare ore alert, alert sound and sparkles</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Pictures</h2>
+        <div class="gallery">
+          <figure>
+            <a href="../images/gallery/ryzen-glowing-ores-1.webp" aria-label="Open full size: The 19 supported ore types."><img src="../images/gallery/ryzen-glowing-ores-1.webp" srcset="../images/gallery/ryzen-glowing-ores-1-s.webp 700w, ../images/gallery/ryzen-glowing-ores-1.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="875" loading="lazy" alt="Ryzen Glowing Ores: the 19 supported ore types"></a>
+            <figcaption><span class="pic-kind">Artwork</span> The 19 supported ore types.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/gallery/ryzen-glowing-ores-2.webp" aria-label="Open full size: The idea behind the addon: the same ores without and with light."><img src="../images/gallery/ryzen-glowing-ores-2.webp" srcset="../images/gallery/ryzen-glowing-ores-2-s.webp 700w, ../images/gallery/ryzen-glowing-ores-2.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="788" loading="lazy" alt="Ryzen Glowing Ores: the idea behind the addon: the same ores without and with light"></a>
+            <figcaption><span class="pic-kind">Artwork</span> The idea behind the addon: the same ores without and with light.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="video" aria-labelledby="video-title">
+      <div class="container narrow">
+        <h2 id="video-title">Video</h2>
+        <div class="video-wrap">
+          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
+          <button type="button" class="yt-facade" data-yt="P4dqCCh4eZk" data-title="Ryzen Glowing Ores Minecraft Bedrock addon video" aria-label="Play video: Ryzen Glowing Ores">
+            <img src="https://i.ytimg.com/vi/P4dqCCh4eZk/hqdefault.jpg" width="480" height="360" alt="Ryzen Glowing Ores video thumbnail" loading="lazy">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
+          </button>
+          <noscript><a href="https://www.youtube.com/watch?v=P4dqCCh4eZk">Watch the Ryzen Glowing Ores video on YouTube</a></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="container narrow">
+        <h2 id="install-title">How to install</h2>
+        <ol class="steps">
+          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
+          <li><strong>Open the file</strong> with Minecraft. It imports the behavior pack and the resource pack together.</li>
+          <li><strong>Activate it:</strong> create or edit a world and turn on Ryzen Glowing Ores under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
+          <li><strong>Play:</strong> load the world.</li>
+        </ol>
+        <p class="note">Need more detail? Read the <a href="../install.html">install guide for Android, iOS and Windows</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compatibility" aria-labelledby="compatibility-title">
+      <div class="container narrow">
+        <h2 id="compatibility-title">Compatibility</h2>
+        <dl class="facts">
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.21.100. The MCPEDL text was written for version 1 and says 1.26.20 or newer.</dd></div>
+          <div><dt>Packs</dt><dd>Behavior pack and resource pack</dd></div>
+          <div><dt>Experiments</dt><dd>Not needed.</dd></div>
+          <div><dt>Script modules</dt><dd><code>@minecraft/server 2.1.0</code> and <code>@minecraft/server-ui 2.0.0</code></dd></div>
+          <div><dt>Multiplayer</dt><dd>On shared worlds, only operators can change the settings.</dd></div>
+        </dl>
+        <p class="note">The minimum version comes from the newest file itself. It isn't a list of tested devices, and versions below it aren't supported by that file.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (project page, before known limits): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container narrow">
+        <h2 id="help-title">Known limits and fixes</h2>
+        <h3>Known limits</h3>
+        <ul class="plain">
+          <li>Two ores that share one open air pocket share one light.</li>
+          <li>The old chat commands for toggling ores were removed in version 4. Use the menu instead.</li>
+        </ul>
+        <h3>Troubleshooting</h3>
+        <div class="faq">
+          <details>
+            <summary>The light is too weak on my phone</summary>
+            <div><p>Open <code>/ores</code> and raise Brightness. 14 is as bright as a torch.</p></div>
+          </details>
+          <details>
+            <summary>Lights remain after removing the addon</summary>
+            <div><p>Turn Ore light off in <code>/ores</code> before you remove the behavior pack, so the lights are cleaned up.</p></div>
+          </details>
+          <details>
+            <summary>Outlines look wrong with Vibrant Visuals</summary>
+            <div><p>Use the separate Vibrant Visuals resource pack from the same release.</p></div>
+          </details>
+          <details>
+            <summary>Nothing happens in the world</summary>
+            <div><p>Check that the behavior pack and the resource pack are active on that world, and that Minecraft is at least the version listed under Compatibility.</p></div>
+          </details>
+        </div>
+        <p class="note">Found something else? <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Report it on Discord</a> with your device and Minecraft version.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Does it change game balance?</summary>
+            <div><p>No. Ore drops the same way, breaks with the same tools and looks like ore. It's just easier to find.</p></div>
+          </details>
+          <details>
+            <summary>Is this x-ray?</summary>
+            <div><p>No. Only ore with an open side gets light. Ore inside solid stone stays hidden.</p></div>
+          </details>
+          <details>
+            <summary>Which resource pack should I use?</summary>
+            <div><p>The normal one is inside the .mcaddon file. Use the separate Vibrant Visuals pack instead if you play with Vibrant Visuals.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="container narrow">
+        <h2 id="changelog-title">Changelog</h2>
+        <ol class="changelog">
+          <li><h3>Version 4.1</h3> <time datetime="2026-10-20">Oct 20, 2026</time><p>Brighter default light, one menu for all settings, and a separate resource pack for Vibrant Visuals.</p></li>
+          <li><h3>Version 3</h3> <time datetime="2026-10-08">Oct 8, 2026</time><p>No release notes were published for this file.</p></li>
+          <li><h3>Updated files</h3> <time datetime="2026-08-15">Aug 15, 2026</time><p>No release notes were published for this file.</p></li>
+          <li><h3>Version 1.0.0</h3> <time datetime="2026-07-23">Jul 23, 2026</time><p>First stable release.</p></li>
+        </ol>
+        <p class="note">Dates show when each file was published on MCPEDL.</p>
       </div>
     </section>
 
@@ -231,104 +401,36 @@
       </div>
     </section>
 
-    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="1"></div>
-
-    <section class="section" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="features-title">Features</h2></div>
-        <ul class="feature-list reveal">
-          <li><strong>19 ore types</strong><span>Every Overworld and Nether ore, including deepslate variants, plus Ancient Debris.</span></li>
-          <li><strong>Outlined ore textures</strong><span>A subtle, brighter 1px outline around each ore, in vanilla 16×16 style.</span></li>
-          <li><strong>Only visible ore glows</strong><span>Light is placed on exposed faces only. Ore buried in stone stays dark.</span></li>
-          <li><strong>Instant reaction</strong><span>Revealed veins light up immediately, and broken ores lose their light immediately.</span></li>
-          <li><strong>Configurable in game</strong><span>Enable or disable each ore type and set its light level from 0 to 15 with chat commands.</span></li>
-          <li><strong>Multiplayer and Realms safe</strong><span>Scanning is spread across ticks and shared between nearby players, with load-adaptive throttling.</span></li>
-          <li><strong>Water-safe and self-healing</strong><span>Lights in flooded pockets keep the water, and disturbed lights are repaired automatically.</span></li>
+    <section class="section" id="files" aria-labelledby="files-title">
+      <div class="container narrow">
+        <h2 id="files-title">Download Ryzen Glowing Ores</h2>
+        <p>The buttons open the project's own page on CurseForge or MCPEDL, where you pick the file. These are the newest files:</p>
+        <ul class="files">
+          <li><code>Ryzen_Glowing_Ores_v4.1.mcaddon</code><span>Behavior pack and the normal resource pack (41 KB)</span></li>
+          <li><code>Ryzen_Glowing_Ores_v4.1_RP_VibrantVisuals.mcpack</code><span>Resource pack for Vibrant Visuals, used instead of the normal one</span></li>
         </ul>
+        <div class="downloads">
+            <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/ryzen-glowing-ores" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
+            <a class="btn btn-secondary" href="https://mcpedl.com/ryzen-glowing-ores/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
+        </div>
       </div>
     </section>
 
-    <!-- SCREENSHOTS: to add a gallery, put images in images/projects/ and replace this whole comment with:
-    <section class="section" aria-labelledby="gallery-title">
+    <section class="section" aria-labelledby="related-title">
       <div class="container">
-        <div class="section-head"><h2 id="gallery-title">Screenshots</h2></div>
-        <div class="card-grid">
-          <img src="../images/projects/ryzen-glowing-ores-1.webp" width="1280" height="720" loading="lazy" alt="Ryzen Glowing Ores screenshot 1">
-          <img src="../images/projects/ryzen-glowing-ores-2.webp" width="1280" height="720" loading="lazy" alt="Ryzen Glowing Ores screenshot 2">
-          <img src="../images/projects/ryzen-glowing-ores-3.webp" width="1280" height="720" loading="lazy" alt="Ryzen Glowing Ores screenshot 3">
+        <h2 id="related-title">Related projects</h2>
+        <div class="card-grid" data-project-grid data-slugs="ryzen-vein-miner,smart-miner,ryzen-dynamic-lights">
+          <a class="card" href="../addons/ryzen-vein-miner.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-vein-miner-256.webp"><img src="../images/projects/ryzen-vein-miner-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Vein Miner, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Vein Miner</h3><p>Break one ore block and the whole connected vein comes with it, just like vanilla, only faster.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.0+</span><span class="dl">2.9k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 4.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:80%">★★★★★</span></span> 4.0</span></div><div class="card-foot"><span>Mining and gathering, v1.0.0</span><span>Updated Nov 30, 2026</span></div></div></a>
+          <a class="card" href="../addons/smart-miner.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/smart-miner-256.webp"><img src="../images/projects/smart-miner-card.webp" width="640" height="360" loading="lazy" alt="Smart Miner, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Smart Miner</h3><p>A complete mining overhaul: multi-block tools, ore scanner, machines, drones, new ores and progression.</p><div class="card-facts"><span class="mcv">Minecraft 1.21.60+</span><span class="dl">714 downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> 5.0</span></div><div class="card-foot"><span>Mining and gathering, v1.4.0</span><span>Updated Nov 15, 2026</span></div></div></a>
+          <a class="card" href="../addons/ryzen-dynamic-lights.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-dynamic-lights-256.webp"><img src="../images/projects/ryzen-dynamic-lights-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Dynamic Lights, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Dynamic Lights</h3><p>Hold a torch, lantern or other light source and the light follows you. Includes 5 miner helmets.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">8.9k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 1.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:20%">★★★★★</span></span> 1.0</span></div><div class="card-foot"><span>Lighting and visuals, v2.0.1</span><span>Updated Nov 30, 2026</span></div></div></a>
         </div>
-      </div>
-    </section>
-    -->
-
-    <section class="section" aria-labelledby="video-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="video-title">Video</h2></div>
-        <div class="video-wrap reveal">
-          <!-- The YouTube player loads only when the thumbnail is clicked (keeps the page fast) -->
-          <button type="button" class="yt-facade" data-yt="P4dqCCh4eZk" data-title="Ryzen Glowing Ores Minecraft Bedrock addon video" aria-label="Play video: Ryzen Glowing Ores">
-            <img src="https://i.ytimg.com/vi/P4dqCCh4eZk/hqdefault.jpg" width="480" height="360" alt="Ryzen Glowing Ores video thumbnail" loading="lazy">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></span>
-          </button>
-          <noscript><a href="https://www.youtube.com/watch?v=P4dqCCh4eZk">Watch the Ryzen Glowing Ores video on YouTube</a></noscript>
-        </div>
+        <p class="see-all"><a href="./">See all addons</a></p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="install-title">
-      <div class="container narrow">
-        <div class="section-head reveal"><h2 id="install-title">How to install</h2></div>
-        <ol class="steps reveal">
-          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
-          <li><strong>Open the file</strong> with Minecraft. It imports both packs automatically.</li>
-          <li><strong>Activate:</strong> create or edit a world and turn on Ryzen Glowing Ores under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
-          <li><strong>Experiments:</strong> No experimental toggles are needed.</li>
-          <li><strong>Play:</strong> load the world.</li>
-        </ol>
-        <p class="note">Step-by-step help for each device: <a href="../install.html">Android, iOS and Windows install guide</a>.</p>
-      </div>
-    </section>
-
-    <!-- AD SLOT 2 (project page, after install steps): filled automatically by script.js (see ADS at the top of script.js) -->
-    <div class="ad-slot container" data-ad="2"></div>
-
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="container narrow reveal">
-        <div class="section-head"><h2 id="faq-title">FAQ</h2></div>
-        <details>
-          <summary>Is Ryzen Glowing Ores free?</summary>
-          <div><p>Yes. Ryzen Glowing Ores is free to download on CurseForge and MCPEDL.</p></div>
-        </details>
-        <details>
-          <summary>Which Minecraft version does it support?</summary>
-          <div><p>Ryzen Glowing Ores needs Minecraft Bedrock 1.26.20+. Check the CurseForge or MCPEDL page for the newest file and its requirements.</p></div>
-        </details>
-        <details>
-          <summary>Does it change game balance?</summary>
-          <div><p>No. Ore drops the same way, breaks with the same tools and looks like ore. It's just easier to find.</p></div>
-        </details>
-        <details>
-          <summary>The addon isn&#x27;t working. What should I check?</summary>
-          <div><p>Make sure both the behavior pack and the resource pack are active on the world and that you're on a supported version. This addon doesn't need experimental toggles. Still stuck? Ask on <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener">Discord</a>.</p></div>
-        </details>
-      </div>
-    </section>
-
-
-    <!-- AD SLOT 3 (project page, after FAQ): filled automatically by script.js (see ADS at the top of script.js) -->
+    <!-- AD SLOT 3 (project page, after related projects): filled automatically by script.js (see ADS at the top of script.js) -->
     <div class="ad-slot container" data-ad="3"></div>
 
-
-    <section class="section" aria-labelledby="more-title">
-      <div class="container">
-        <div class="section-head reveal"><h2 id="more-title">More from CarbodiumMc</h2></div>
-        <!-- Filled automatically from the PROJECTS list in script.js -->
-        <div class="card-grid" data-project-grid data-type="addon" data-exclude="ryzen-glowing-ores" data-limit="3">
-          <noscript><p><a href="../index.html#addons">See all projects</a></p></noscript>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -362,9 +464,9 @@
         <div class="footer-col">
           <h2>Browse</h2>
           <ul>
-            <li><a href="../index.html#addons">Addons</a></li>
-            <li><a href="../index.html#maps">Maps</a></li>
-            <li><a href="../index.html#skins">Skin packs</a></li>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
             <li><a href="../index.html#guides">Tutorials</a></li>
             <li><a href="../index.html#development">Development</a></li>
           </ul>
