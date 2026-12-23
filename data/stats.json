@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T01:31Z",
+ "checked": "2026-12-23T10:34Z",
  "history": {
   "creepypasta-dimensions": {
    "2026-12-17": 305,
@@ -388,7 +388,7 @@
    "2026-12-20": 2265,
    "2026-12-21": 2280,
    "2026-12-22": 2280,
-   "2026-12-23": 2280
+   "2026-12-23": 2296
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -496,7 +496,7 @@
    "2026-12-20": 1066,
    "2026-12-21": 1087,
    "2026-12-22": 1087,
-   "2026-12-23": 1087
+   "2026-12-23": 1100
   },
   "wayfinder-hud-plus": {
    "2026-11-29": 28607,
@@ -648,8 +648,8 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 2280,
-   "gain": 143,
+   "downloads": 2296,
+   "gain": 159,
    "gain_since": "2026-12-16",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
@@ -680,8 +680,8 @@
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
-   "downloads": 1087,
-   "gain": 130,
+   "downloads": 1100,
+   "gain": 143,
    "gain_since": "2026-12-16",
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
@@ -696,5 +696,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 134180
+ "total_downloads": 134209
 }
