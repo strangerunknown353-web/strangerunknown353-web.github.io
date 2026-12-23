@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://strangerunknown353-web.github.io/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/addons/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/maps/</loc>
@@ -50,11 +50,11 @@
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/tutorials/fix-pack-conflicts.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/tutorials/multiplayer-addon-problems.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/tutorials/manage-storage.html</loc>
@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/development/script-api.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/development/api-versions.html</loc>
@@ -164,8 +164,18 @@
     <image:image><image:loc>https://strangerunknown353-web.github.io/images/gallery/ryzen-glowing-ores-2.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://strangerunknown353-web.github.io/addons/better-minimap.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://strangerunknown353-web.github.io/images/projects/better-minimap-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://strangerunknown353-web.github.io/images/gallery/better-minimap-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://strangerunknown353-web.github.io/images/gallery/better-minimap-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://strangerunknown353-web.github.io/images/gallery/better-minimap-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://strangerunknown353-web.github.io/images/gallery/better-minimap-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://strangerunknown353-web.github.io/images/gallery/better-minimap-5.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://strangerunknown353-web.github.io/addons/ryzen-map-plus.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://strangerunknown353-web.github.io/images/projects/ryzen-map-plus-cover.webp</image:loc></image:image>
   </url>
   <url>
@@ -191,7 +201,7 @@
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/addons/wayfinder-hud-plus.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://strangerunknown353-web.github.io/images/projects/wayfinder-hud-plus-cover.webp</image:loc></image:image>
     <image:image><image:loc>https://strangerunknown353-web.github.io/images/gallery/wayfinder-hud-plus-1.webp</image:loc></image:image>
   </url>
@@ -264,11 +274,11 @@
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/about.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/contact.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://strangerunknown353-web.github.io/privacy.html</loc>

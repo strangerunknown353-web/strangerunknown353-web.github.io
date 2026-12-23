@@ -1,11 +1,11 @@
 {
  "/": {
-  "hash": "a93381d4814523eb",
-  "date": "2026-12-22"
+  "hash": "1d6193ab68853c3a",
+  "date": "2026-12-23"
  },
  "addons/": {
-  "hash": "389eb558a0eadb1f",
-  "date": "2026-12-22"
+  "hash": "cf1873152388bfb5",
+  "date": "2026-12-23"
  },
  "maps/": {
   "hash": "c60fa28c843f0b8a",
@@ -48,12 +48,12 @@
   "date": "2026-12-22"
  },
  "tutorials/fix-pack-conflicts.html": {
-  "hash": "d0552b7dfd707847",
-  "date": "2026-12-22"
+  "hash": "296e6b0ac563b62b",
+  "date": "2026-12-23"
  },
  "tutorials/multiplayer-addon-problems.html": {
-  "hash": "ef14d9133e3383b2",
-  "date": "2026-12-22"
+  "hash": "e559703169696526",
+  "date": "2026-12-23"
  },
  "tutorials/manage-storage.html": {
   "hash": "0839b8b000fbc66b",
@@ -88,8 +88,8 @@
   "date": "2026-12-22"
  },
  "development/script-api.html": {
-  "hash": "cff42626fa347399",
-  "date": "2026-12-22"
+  "hash": "5e72f925ebd0b4eb",
+  "date": "2026-12-23"
  },
  "development/api-versions.html": {
   "hash": "d97376065f017872",
@@ -135,9 +135,13 @@
   "hash": "bb44614c7aa56867",
   "date": "2026-12-22"
  },
+ "addons/better-minimap.html": {
+  "hash": "a33f35655b5854b2",
+  "date": "2026-12-23"
+ },
  "addons/ryzen-map-plus.html": {
-  "hash": "46c8f7facfd41007",
-  "date": "2026-12-22"
+  "hash": "e880b8c0a43b9547",
+  "date": "2026-12-23"
  },
  "addons/ryzen-backpacks.html": {
   "hash": "23c373ba72285abe",
@@ -152,8 +156,8 @@
   "date": "2026-12-22"
  },
  "addons/wayfinder-hud-plus.html": {
-  "hash": "06cc19279d0e6cb7",
-  "date": "2026-12-22"
+  "hash": "7ed91a7691b00baa",
+  "date": "2026-12-23"
  },
  "addons/ryzen-vein-miner.html": {
   "hash": "a1f61016fe9f6f96",
@@ -200,12 +204,12 @@
   "date": "2026-12-22"
  },
  "about.html": {
-  "hash": "95289badde462813",
-  "date": "2026-12-22"
+  "hash": "703cf07238633861",
+  "date": "2026-12-23"
  },
  "contact.html": {
-  "hash": "4e1041639ae025c8",
-  "date": "2026-12-22"
+  "hash": "199b28aa3ebe6892",
+  "date": "2026-12-23"
  },
  "privacy.html": {
   "hash": "20744cbdc4b18601",

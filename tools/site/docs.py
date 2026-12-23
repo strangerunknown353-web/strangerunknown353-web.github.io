@@ -217,6 +217,39 @@ DOCS = {
   "files": [("Ryzen_Glowing_Ores_v4.1.mcaddon", "41 KB", "Behavior pack and the normal resource pack"), ("Ryzen_Glowing_Ores_v4.1_RP_VibrantVisuals.mcpack", "", "Resource pack for Vibrant Visuals, used instead of the normal one")],
   "related": ["ryzen-vein-miner", "smart-miner", "ryzen-dynamic-lights"]},
 
+"better-minimap": {
+  "who": "It's for players who want to see what's around them, find their way home and spot mobs before the mobs spot them.",
+  "usage": [
+    ("p", "The minimap appears in the top right corner as soon as both packs are active. For the settings, craft the Minimap Settings item from 1 paper and 1 stick, or run " + C("/betterminimap:menu") + "."),
+    ("ul", "Reading the map", [
+      "The white arrow is you. The map turns with you, and the red N shows where north is. If you prefer a map that doesn't turn, set Map Mode to Fixed North.",
+      "Red dots are hostile mobs. Neutral and passive mobs are off at first and can be turned on.",
+      "Dark areas are places you haven't been near yet. You can turn this off under Map Settings, Fog of War.",
+      "Sneak and the map is drawn twice as large."]),
+    ("ol", "Mark a place and find it again", [
+      "Stand at the place, open the menu and choose Add Waypoint.", "Give it a name, an icon and a color.",
+      "To go back, open Waypoints, choose the place and press Navigate. A gold arrow on the rim shows the direction."]),
+    ("table", "Commands", ["Command", "What it does"], [
+      [C("/betterminimap:menu"), "Opens the settings"], [C("/betterminimap:fullmap"), "Opens or closes the full map"], [C("/betterminimap:addwaypoint"), "Saves your position. You can add a name"],
+      [C("/betterminimap:waypoints"), "Opens your waypoints"], [C("/betterminimap:zoom"), "Zooms with " + C("in") + " or " + C("out")], [C("/betterminimap:mode"), "Switches between turning map and fixed north"],
+      [C("/betterminimap:toggle"), "Shows or hides the minimap"], [C("/betterminimap:performance"), "Operators only: " + C("auto") + ", " + C("high_quality") + ", " + C("balanced") + ", " + C("performance") + " or " + C("low_end")]]),
+    ("p", "The commands work without cheats.")],
+  "images": [("better-minimap-1", "shot", "The map near a village. The red house icon is a waypoint, the small red dots are hostile mobs."),
+             ("better-minimap-2", "shot", "The Minimap Settings item in hand, with the information panel under the map."),
+             ("better-minimap-3", "shot", "Forest, sand and stone in their own colors, with the information panel turned off."),
+             ("better-minimap-4", "art", "The five themes."), ("better-minimap-5", "art", "An overview of the main features.")],
+  "min": "1.21.120", "api": "@minecraft/server 2.3.0, @minecraft/server-ui 2.0.0",
+  "multi": "Every player has their own map, settings and waypoints, up to 64 waypoints each. Performance settings apply to the whole world, so only operators can change them.",
+  "limits": ["In the Overworld and the End it shows the surface, so it doesn't help inside caves.",
+             "Structures are marked only after the addon has seen typical blocks or mobs, such as a village bell. It never shows desert or jungle temples, strongholds, ancient cities or shipwrecks.",
+             "There's no automatic marker where you died."],
+  "fixes": [("The map is slow or the game stutters", "Leave Performance on Auto, or let an operator set it to Low End. Turning off mob markers and choosing a smaller size also helps."),
+            ("Two maps or texts overlap", "Another addon is using the same part of the screen. Move the map to another corner, or use only one HUD addon."),
+            ("New areas stay empty for a moment", "The map reads the blocks bit by bit so that the game stays smooth. It fills in as you stay nearby.")],
+  "history": [("2026-12-20", "First release", "")],
+  "files": [("BetterMinimap-1_0_0.mcaddon", "531 KB", "Both packs. This is the one you need"), ("BetterMinimap-1_0_0-Behavior.mcpack", "179 KB", "Only the behavior pack"),
+            ("BetterMinimap-1_0_0-Resource.mcpack", "347 KB", "Only the resource pack")],
+  "related": ["ryzen-map-plus", "wayfinder-hud-plus", "ryzen-hud-plus"]},
 "ryzen-map-plus": {
   "who": "It's for explorers who want to find their way home, back to a village or back to dropped items.",
   "usage": [
@@ -227,13 +260,13 @@ DOCS = {
     ("p", "Under the radar you can show up to 13 lines, such as coordinates, biome, clock, weather, speed and nearest waypoints. Each one can be switched on or off.")],
   "min": "1.26.20", "api": "@minecraft/server 2.7.0, @minecraft/server-ui 2.0.0",
   "multi": "Every player has their own display, settings and waypoints.",
-  "limits": ["The radar shows directions and waypoints, not terrain. Bedrock's scripting API can't draw a live map image."],
+  "limits": ["The radar shows directions and waypoints, not terrain. For that there's <a href=\"better-minimap.html\">Better Minimap</a>."],
   "fixes": [("The radar flickers", "Another addon or map is using on-screen titles. Switch to Compatibility style, which shows a short HUD in the action bar instead."),
             ("It uses too much battery", "Choose a slower Update Rate in the settings."),
             ("I want to remove it", f"An operator runs {C('/ryzenmap:uninstall')}, then you save, quit and remove both packs. Nothing stays on screen.")],
   "history": [("2026-10-13", "2.0", "Added the round radar and a choice of information lines."), ("2026-07-05", "First release", "")],
   "files": [("RyzenMapPlus_v2.0.mcaddon", "208 KB", "Behavior pack and resource pack")],
-  "related": ["wayfinder-hud-plus", "ryzen-hud-plus", "one-chunk-all-dimensions"]},
+  "related": ["better-minimap", "wayfinder-hud-plus", "ryzen-hud-plus"]},
 
 "ryzen-backpacks": {
   "who": "It's for players who want extra carrying space without learning a storage system.",
@@ -314,11 +347,11 @@ DOCS = {
   "packs": "Behavior pack only",
   "multi": "Settings, home, deaths and waypoints are separate for each player. The radar shows nearby players in your dimension.",
   "limits": ["The current version is a text HUD. It doesn't draw terrain.", "Nether coordinates for portals are estimates, not guaranteed locations."],
-  "fixes": [("I can't see a minimap", "This addon has no minimap. The current version shows text and directions. For a round radar, use <a href=\"ryzen-map-plus.html\">Ryzen Map+</a>."),
+  "fixes": [("I can't see a minimap", "This addon has no minimap. The current version shows text and directions. For a round map of the terrain, use <a href=\"better-minimap.html\">Better Minimap</a>."),
             ("The HUD disappeared", f"Run {C('/wayfinder:map')} to show it again."), ("There's too much on screen", f"Use {C('/wayfinder:preset minimal')}, which keeps coordinates, direction and the active waypoint.")],
   "history": [("2026-08-20", "1.6.0", "The updates up to this version added waypoints, death tracking, Nether conversion, a player radar and presets."), ("2026-07-03", "First release", "")],
   "files": [("Wayfinder HUD.mcaddon", "72 KB", "Behavior pack")],
-  "related": ["ryzen-map-plus", "ryzen-hud-plus", "ryzen-dynamic-lights"]},
+  "related": ["better-minimap", "ryzen-map-plus", "ryzen-hud-plus"]},
 
 "ryzen-vein-miner": {
   "who": "It's for players who want faster ore mining and nothing else added to the game.",
@@ -499,7 +532,7 @@ GROUP_OF = {
   "smart-storage-remastered": "Storage", "ryzen-backpacks": "Storage",
   "java-craft": "Combat", "custom-swords": "Combat", "health-bar": "Combat",
   "ryzen-dynamic-lights": "Lighting and visuals", "ryzen-glowing-ores": "Lighting and visuals", "ryzen-miner-helmets": "Lighting and visuals",
-  "ryzen-map-plus": "HUD and navigation", "ryzen-hud-plus": "HUD and navigation", "wayfinder-hud-plus": "HUD and navigation",
+  "better-minimap": "HUD and navigation", "ryzen-map-plus": "HUD and navigation", "ryzen-hud-plus": "HUD and navigation", "wayfinder-hud-plus": "HUD and navigation",
   "one-chunk-all-dimensions": "Survival challenge", "oneblock-beyond": "Survival challenge", "skyblock-survival": "Survival challenge",
   "creepypasta-dimensions": "Horror characters", "modern-fits-skinpack": "Fashion",
 }

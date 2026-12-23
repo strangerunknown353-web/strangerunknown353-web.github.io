@@ -47,7 +47,7 @@
   "url": "https://strangerunknown353-web.github.io/development/script-api.html",
   "mainEntityOfPage": "https://strangerunknown353-web.github.io/development/script-api.html",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-23",
   "image": "https://strangerunknown353-web.github.io/images/social/development-script-api.png",
   "author": {
     "@type": "Person",
@@ -152,7 +152,7 @@
     <article class="container narrow">
       <header>
         <h1>How the Minecraft Bedrock Script API works</h1>
-        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Script API · Intermediate</p>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Updated <time datetime="2026-12-23">Dec 23, 2026</time> · Script API · Intermediate</p>
         <p class="lead">Bedrock scripts are JavaScript files that react to events. The API itself is easy to read. What confuses people is timing: the same line works in one place and fails in another. This article is about that.</p>
       </header>
       <dl class="needs"><div><dt>You need</dt><dd>Basic JavaScript: functions, objects, import; A behavior pack with a script module</dd></div><div><dt>Applies to</dt><dd>@minecraft/server 2.1.0 (Minecraft 1.21.100), no experiments</dd></div></dl>
@@ -244,7 +244,7 @@ system.beforeEvents.startup.subscribe((init) =&gt; {
         <ul class="plain">
           <li>Read FPS, ping or memory use. <a href="../addons/ryzen-hud-plus.html">Ryzen HUD+</a> leaves them out for that reason.</li>
           <li>Attach a light to a player. <a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a> places and removes invisible light blocks instead.</li>
-          <li>Draw a live map picture. The radar in <a href="../addons/ryzen-map-plus.html">Ryzen Map+</a> is drawn by the resource pack, and the script only sends it positions.</li>
+          <li>Draw on the screen directly. The script sends text, and the resource pack turns it into a picture. The radar in <a href="../addons/ryzen-map-plus.html">Ryzen Map+</a> works like that, and <a href="../addons/better-minimap.html">Better Minimap</a> even builds its terrain map from rows of special characters that look like colored tiles.</li>
         </ul>
       </section>
       <section aria-labelledby="faq">

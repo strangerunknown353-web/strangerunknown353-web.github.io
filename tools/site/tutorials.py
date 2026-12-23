@@ -290,7 +290,7 @@ TUTORIALS = [
  "checked": "Checked in December 2026 against Microsoft's resource pack documentation and my own addons' files and notes. " + DEVICES,
  "sources": [S_STACK, S_MANIFEST]},
 {
- "slug": "fix-pack-conflicts", "cat": "Fixing problems", "date": "2026-12-22",
+ "slug": "fix-pack-conflicts", "cat": "Fixing problems", "date": "2026-12-22", "updated": "2026-12-23",
  "h1": "How to fix resource pack and addon conflicts",
  "title": "How to Fix Minecraft Bedrock Resource Pack Conflicts",
  "meta": "Why two Bedrock packs clash, how pack order decides which one wins, and how to find the conflict fast. With real examples of addons that overlap.",
@@ -305,7 +305,7 @@ TUTORIALS = [
     ("p", "I compared the files of all my addons with each other. These are the ones that overlap:"),
     ("table", "Addons that change the same thing", ["Together", "What overlaps", "What to do"], [
       [P("addons/ryzen-dynamic-lights", "Dynamic Lights") + " and " + P("addons/ryzen-miner-helmets", "Miner Helmets"), "The Iron, Gold, Diamond and Netherite helmets have the same item names and texture files", "Use only one of them"],
-      [P("addons/java-craft", "Java Craft") + ", " + P("addons/ryzen-hud-plus", "HUD+") + " and " + P("addons/ryzen-map-plus", "Map+"), "All three add to the same HUD screen file", "Pick one HUD. In Map+ you can switch to Compatibility style."],
+      [P("addons/java-craft", "Java Craft") + ", " + P("addons/ryzen-hud-plus", "HUD+") + ", " + P("addons/ryzen-map-plus", "Map+") + " and " + P("addons/better-minimap", "Better Minimap"), "All four add to the same HUD screen file", "Pick one HUD. In Map+ you can switch to Compatibility style."],
       [P("addons/smart-miner", "Smart Miner") + " and " + P("addons/smart-storage-remastered", "Smart Storage"), "The basic backpack has the same recipe in both: leather around a chest", "You can only craft one of the two. The rest isn't affected."]]),
     ("p", "None of my addons change " + C("player.json") + ", a file that many combat and animation addons fight over.")]),
   ("find", "Find the conflict in any world", [
@@ -344,7 +344,7 @@ TUTORIALS = [
     ("p", "That's often on purpose. Some addons let only operators change settings, so one player can't change the world for everyone:"),
     ("table", "Who can change settings", ["Addon", "Settings"], [
       [P("addons/ryzen-glowing-ores", "Ryzen Glowing Ores"), "Operators only, one setting for the world"], [P("addons/health-bar", "Health Bar"), "Operators decide whether players may change their own"],
-      [P("addons/ryzen-vein-miner", "Vein Miner") + ", " + P("addons/ryzen-hud-plus", "HUD+") + ", " + P("addons/ryzen-map-plus", "Map+"), "Each player has their own"], [P("addons/ryzen-tree-capitator", "Tree Capitator"), "One setting for everyone"]]),
+      [P("addons/ryzen-vein-miner", "Vein Miner") + ", " + P("addons/ryzen-hud-plus", "HUD+") + ", " + P("addons/ryzen-map-plus", "Map+") + ", " + P("addons/better-minimap", "Better Minimap"), "Each player has their own"], [P("addons/ryzen-tree-capitator", "Tree Capitator"), "One setting for everyone"]]),
     ("p", "To make a friend an operator, open the player list while you're in the world and change their permission. Only do that for people you trust, because operators can also use commands.")]),
   ("console", "Playing on Xbox, PlayStation or Switch", [
     ("p", "A console can't open downloaded addon files, but it can join a world that has them:"),

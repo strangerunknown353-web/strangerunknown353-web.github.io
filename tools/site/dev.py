@@ -173,7 +173,7 @@ ARTICLES = [
  "faq": [("My mob is invisible. What's missing?", "The client entity file in the resource pack. Its identifier has to be the same as in the behavior pack."), ("Should I edit a vanilla mob?", "Only for a pack that's meant for your own world. If two addons change the same mob, one of them loses.")],
  "related": ["resource-packs", "behavior-packs", "performance"], "checked": VALID + " The storage entity is from the published addon.", "sources": [S_ENT, S_COOP]},
 {
- "slug": "script-api", "cat": "Script API", "date": "2026-12-22", "level": "Intermediate",
+ "slug": "script-api", "cat": "Script API", "date": "2026-12-22", "updated": "2026-12-23", "level": "Intermediate",
  "h1": "How the Minecraft Bedrock Script API works",
  "title": "How the Minecraft Bedrock Script API Works",
  "meta": "Before events, after events and early execution in the Bedrock Script API, why some calls fail, and a slash command that works without cheats.",
@@ -199,7 +199,7 @@ ARTICLES = [
     ("p", P("addons/ryzen-vein-miner", "Ryzen Vein Miner") + " opens its settings exactly this way, with " + C("/rvm:settings") + "."),
     ("tip", "Reading chat messages looks like a shortcut, but " + C("chatSend") + " isn't listed in any stable version of the API up to 2.12.0. It can still work: " + P("addons/health-bar", "Health Bar") + " answers to " + C("!hb") + " in Minecraft 26.60. Because it isn't promised, that addon also has a slash command.")]),
   ("limits", "What scripts can't do", [
-    ("list", ["Read FPS, ping or memory use. " + P("addons/ryzen-hud-plus", "Ryzen HUD+") + " leaves them out for that reason.", "Attach a light to a player. " + P("addons/ryzen-dynamic-lights", "Ryzen Dynamic Lights") + " places and removes invisible light blocks instead.", "Draw a live map picture. The radar in " + P("addons/ryzen-map-plus", "Ryzen Map+") + " is drawn by the resource pack, and the script only sends it positions."])]),
+    ("list", ["Read FPS, ping or memory use. " + P("addons/ryzen-hud-plus", "Ryzen HUD+") + " leaves them out for that reason.", "Attach a light to a player. " + P("addons/ryzen-dynamic-lights", "Ryzen Dynamic Lights") + " places and removes invisible light blocks instead.", "Draw on the screen directly. The script sends text, and the resource pack turns it into a picture. The radar in " + P("addons/ryzen-map-plus", "Ryzen Map+") + " works like that, and " + P("addons/better-minimap", "Better Minimap") + " even builds its terrain map from rows of special characters that look like colored tiles."])]),
  ],
  "faq": [("JavaScript or TypeScript?", "Minecraft runs JavaScript. TypeScript is turned into JavaScript first. You can also write JavaScript and still use the type definitions to find mistakes."),
          ("Do my scripts need Beta APIs?", "Only if the manifest asks for a “-beta” version. Those versions can break with every Minecraft update, so use stable ones when you publish.")],
@@ -350,6 +350,7 @@ ARTICLES = [
 
 # Development articles that explain something about a project: slug -> [(article, what it shows)]
 FOR_PROJECT = {
+  "better-minimap": [("script-api", "how a script gets a map on the screen")],
   "custom-swords": [("custom-item", "how one component runs all 20 swords")],
   "ryzen-backpacks": [("script-patterns", "how a backpack remembers its contents")],
   "ryzen-dynamic-lights": [("script-patterns", "how forgotten lights are cleaned up"), ("script-api", "why the light is made of blocks")],

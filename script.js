@@ -103,6 +103,19 @@ const PROJECTS = [
   },
   {
     type: "addon",   // "addon", "map" or "skin"
+    slug: "better-minimap",
+    name: "Better Minimap",
+    version: "1.0.0",
+    mc: "Bedrock 1.21.120+",
+    badge: "NEW",
+    category: "HUD and navigation",
+    group: "HUD and navigation",
+    min: "1.21.120",
+    image: "images/projects/better-minimap-card.webp",
+    description: "A round minimap that shows the real terrain, with waypoints, mobs, structures and a full map."
+  },
+  {
+    type: "addon",   // "addon", "map" or "skin"
     slug: "ryzen-map-plus",
     name: "Ryzen Map+",
     version: "2.0",

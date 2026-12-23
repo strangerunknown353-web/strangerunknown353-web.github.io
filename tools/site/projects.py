@@ -206,6 +206,32 @@ PROJECTS = [
     ],
   },
   {
+    "type": "addon", "slug": "better-minimap", "name": "Better Minimap", "version": "1.0.0", "mc": "1.21.120+",
+    "badge": "NEW", "category": "Navigation", "noexp": True,
+    "cf": CF + "addons/better-minimap-advanced-circular-minimap", "pe": PE + "better-minimap-advanced-circular-minimap/",
+    "title": "Better Minimap – Terrain Minimap for Minecraft Bedrock",
+    "meta": "Better Minimap adds a round minimap with real terrain, waypoints, mob markers and a full map to Minecraft Bedrock. Commands, settings and limits.",
+    "short": "A round minimap that shows the real terrain, with waypoints, mobs, structures and a full map.",
+    "tagline": "See the land around you.",
+    "description": [
+      "Better Minimap draws the land around you in a round map: rivers, beaches, hills and buildings in their own colors. Only places you've been near are shown, and the map is saved with the world.",
+      "You can mark places and let an arrow guide you back, see mobs and players nearby, and open a larger map in the middle of the screen. It measures its own load and does less work on slower phones.",
+    ],
+    "features": [
+      ("Real terrain", "Land, water depth, hills and biome colors, read from the blocks around you."),
+      ("Full map", "Sneak and use the Minimap Settings item for a large map, 45 to 360 blocks across."),
+      ("Waypoints", "10 icons and 8 colors. Choose Navigate and a gold arrow on the rim shows the way."),
+      ("Mobs, players and structures", "Hostile mobs, players, villagers and bosses are marked. Villages and other structures appear once you've found them."),
+      ("Information panel", "Coordinates, direction, speed, time, day, height, dimension and biome, each on or off."),
+      ("Your own look", "5 themes, 5 terrain styles, 3 sizes and all four corners of the screen."),
+    ],
+    "faq": [
+      ("How is it different from Ryzen Map+?", "Better Minimap shows the terrain. Ryzen Map+ is a radar with waypoints, a marker where you last died and up to 13 lines of information. Use only one of them in a world."),
+      ("Does it show caves?", "Not in the Overworld, where it shows the surface. In the Nether it shows the level you're on."),
+      ("Can other players see my waypoints?", "No. Each player has their own map, settings and waypoints."),
+    ],
+  },
+  {
     "type": "addon", "slug": "ryzen-map-plus", "name": "Ryzen Map+", "version": "2.0", "mc": "1.26.20+",
     "badge": "", "category": "Navigation", "noexp": True,
     "video": "-8m7zlqgVmc",
@@ -227,7 +253,7 @@ PROJECTS = [
       ("Clean removal", "One command hides every HUD and takes back the compasses before you remove the packs."),
     ],
     "faq": [
-      ("Does it draw a terrain map?", "No. Bedrock's official scripting API can't draw a live map image. The radar shows waypoints and directions instead."),
+      ("Does it draw a terrain map?", "No. The radar shows waypoints and directions. If you want to see the terrain, use <a href=\"better-minimap.html\">Better Minimap</a>."),
       ("Can other players see my waypoints?", "No. Each player has their own radar, settings and waypoints."),
     ],
   },
@@ -566,13 +592,13 @@ PROJECTS = [
 # Square crops for the inventory grid: slug -> (centre x, centre y, size) in cover pixels.
 # Projects not listed use a centred square.
 THUMB_CROPS = {
-  "smart-builder": (930, 350, 430), "java-craft": (640, 418, 190), "ryzen-hud-plus": (190, 315, 380),
+  "better-minimap": (893, 270, 480), "smart-builder": (930, 350, 430), "java-craft": (640, 418, 190), "ryzen-hud-plus": (190, 315, 380),
   "ryzen-map-plus": (280, 330, 400), "smart-miner": (330, 500, 300), "creepypasta-dimensions": (600, 440, 440),
   "skyblock-survival": (880, 380, 520), "modern-fits-skinpack": (640, 440, 480),
 }
 
 # Hand-picked projects for the Featured section. The first one is shown large.
-FEATURED = ["smart-builder", "java-craft", "one-chunk-all-dimensions", "creepypasta-dimensions"]
+FEATURED = ["smart-builder", "better-minimap", "java-craft", "one-chunk-all-dimensions"]
 
 # Tutorials & guides on the homepage. To add one: (title, link, one-line summary).
 # Tutorials shown on the homepage (slugs from tutorials.py)

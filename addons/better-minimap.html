@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Better Minimap – Terrain Minimap for Minecraft Bedrock</title>
+  <meta name="description" content="Better Minimap adds a round minimap with real terrain, waypoints, mob markers and a full map to Minecraft Bedrock. Commands, settings and limits.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="CarbodiumMc">
+  <meta name="theme-color" content="#040b16">
+  <link rel="canonical" href="https://strangerunknown353-web.github.io/addons/better-minimap.html">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CarbodiumMc">
+  <meta property="og:title" content="Better Minimap – Terrain Minimap for Minecraft Bedrock">
+  <meta property="og:description" content="Better Minimap adds a round minimap with real terrain, waypoints, mob markers and a full map to Minecraft Bedrock. Commands, settings and limits.">
+  <meta property="og:url" content="https://strangerunknown353-web.github.io/addons/better-minimap.html">
+  <meta property="og:image" content="https://strangerunknown353-web.github.io/images/projects/better-minimap-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Better Minimap, a Minecraft Bedrock addon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Better Minimap – Terrain Minimap for Minecraft Bedrock">
+  <meta name="twitter:description" content="Better Minimap adds a round minimap with real terrain, waypoints, mob markers and a full map to Minecraft Bedrock. Commands, settings and limits.">
+  <meta name="twitter:image" content="https://strangerunknown353-web.github.io/images/projects/better-minimap-og.jpg">
+
+  <link rel="preload" href="../fonts/exo2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5325010627215936"
+          crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Better Minimap – Minecraft Bedrock Addon",
+  "alternateName": "Better Minimap",
+  "url": "https://strangerunknown353-web.github.io/addons/better-minimap.html",
+  "description": "Better Minimap adds a round minimap with real terrain, waypoints, mob markers and a full map to Minecraft Bedrock. Commands, settings and limits.",
+  "applicationCategory": "GameApplication",
+  "applicationSubCategory": "Minecraft Bedrock addon",
+  "operatingSystem": "Android, iOS, Windows",
+  "image": "https://strangerunknown353-web.github.io/images/projects/better-minimap-og.jpg",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "CarbodiumMc",
+    "url": "https://strangerunknown353-web.github.io/"
+  },
+  "featureList": [
+    "Real terrain",
+    "Full map",
+    "Waypoints",
+    "Mobs, players and structures",
+    "Information panel",
+    "Your own look"
+  ],
+  "softwareRequirements": "Minecraft Bedrock 1.21.120+",
+  "downloadUrl": [
+    "https://www.curseforge.com/minecraft-bedrock/addons/better-minimap-advanced-circular-minimap",
+    "https://mcpedl.com/better-minimap-advanced-circular-minimap/"
+  ],
+  "softwareVersion": "1.0.0",
+  "dateModified": "2026-12-20",
+  "datePublished": "2026-12-20"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://strangerunknown353-web.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Addons",
+      "item": "https://strangerunknown353-web.github.io/addons/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Better Minimap",
+      "item": "https://strangerunknown353-web.github.io/addons/better-minimap.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is it different from Ryzen Map+?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Better Minimap shows the terrain. Ryzen Map+ is a radar with waypoints, a marker where you last died and up to 13 lines of information. Use only one of them in a world."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it show caves?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in the Overworld, where it shows the surface. In the Nether it shows the level you're on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can other players see my waypoints?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Each player has their own map, settings and waypoints."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../" aria-label="CarbodiumMc home">
+        <img src="../images/logo-114.webp" width="38" height="38" alt="CarbodiumMc logo">
+        <span class="brand-name">Carbodium<span>Mc</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="search-btn" type="button" data-search-open aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-menu" aria-label="Main">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../addons/" aria-current="page">Addons</a></li>
+          <li><a href="../maps/">Maps</a></li>
+          <li><a href="../skins/">Skins</a></li>
+          <li><a href="../tutorials/">Tutorials</a></li>
+          <li><a href="../development/">Development</a></li>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li class="nav-cta"><a class="btn btn-yt" href="https://www.youtube.com/@carbodiummc?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../">Home</a></li>
+        <li><a href="../addons/">Addons</a></li>
+        <li aria-current="page">Better Minimap</li>
+      </ol>
+    </nav>
+
+    <section class="project-hero" aria-label="Better Minimap">
+      <div class="container project-hero-grid">
+        <div style="position:relative">
+          <span class="tag">New</span>
+          <div class="media"><img class="blur" src="../images/thumbs/better-minimap.webp" width="128" height="128" alt="" aria-hidden="true"><img class="fg" src="../images/projects/better-minimap-cover.webp" srcset="../images/projects/better-minimap-cover-800.webp 800w, ../images/projects/better-minimap-cover.webp 1280w" sizes="(min-width: 960px) 560px, 92vw" width="1280" height="720" alt="Better Minimap – Minecraft Bedrock addon" fetchpriority="high"></div>
+        </div>
+        <div>
+          <span class="label">HUD and navigation addon</span>
+          <h1>Better Minimap</h1>
+          <p class="lead">A round minimap that shows the real terrain, with waypoints, mobs, structures and a full map.</p>
+          <dl class="specs">
+            <div><dt>Downloads</dt><dd data-stat="better-minimap:downloads">610</dd></div>
+            <div><dt>Rating</dt><dd class="rating-cell" data-stat="better-minimap:rating"><span class="stars" role="img" aria-label="Rated 5.0 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:100%">★★★★★</span></span> <b>5.0</b> / 5</dd></div>
+            <div><dt>Version</dt><dd>1.0.0</dd></div>
+            <div><dt>Minecraft</dt><dd>Bedrock 1.21.120+</dd></div>
+          </dl>
+          <p class="meta-line">Updated <span data-stat="better-minimap:updated">Dec 22, 2026</span> · Experiments: not needed · File type: .mcaddon · Free</p>
+          <div class="downloads" id="download">
+            <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/better-minimap-advanced-circular-minimap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
+            <a class="btn btn-secondary" href="https://mcpedl.com/better-minimap-advanced-circular-minimap/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
+          </div>
+          <p class="note">Liked it? <a href="https://mcpedl.com/better-minimap-advanced-circular-minimap/" target="_blank" rel="noopener">Rate it on MCPEDL</a>. Ratings and downloads here come from MCPEDL.</p>
+          <div class="share-row">
+            <button type="button" class="share-btn" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
+            <a class="share-btn" href="https://wa.me/?text=Better Minimap%20%E2%80%93%20https://strangerunknown353-web.github.io/addons/better-minimap.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp">WhatsApp</a>
+            <a class="share-btn" href="https://twitter.com/intent/tweet?text=Better Minimap%20for%20Minecraft%20Bedrock&amp;url=https://strangerunknown353-web.github.io/addons/better-minimap.html" target="_blank" rel="noopener" aria-label="Share on X">X</a>
+            <a class="share-btn bug" href="../contact.html?project=better-minimap#report">Report a bug</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-toc container" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#usage">How to use it</a></li>
+          <li><a href="#gallery">Screenshots</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#compatibility">Compatibility</a></li>
+          <li><a href="#help">Known limits and fixes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="#files">Download</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" id="overview" aria-labelledby="overview-title">
+      <div class="container narrow">
+        <h2 id="overview-title">About Better Minimap</h2>
+        <p>Better Minimap draws the land around you in a round map: rivers, beaches, hills and buildings in their own colors. Only places you&#x27;ve been near are shown, and the map is saved with the world.</p>
+        <p>You can mark places and let an arrow guide you back, see mobs and players nearby, and open a larger map in the middle of the screen. It measures its own load and does less work on slower phones.</p>
+        <p class="who">It's for players who want to see what's around them, find their way home and spot mobs before the mobs spot them.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 1 (project page, after overview): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="1"></div>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">Features</h2>
+        <ul class="feature-list">
+          <li><strong>Real terrain</strong><span>Land, water depth, hills and biome colors, read from the blocks around you.</span></li>
+          <li><strong>Full map</strong><span>Sneak and use the Minimap Settings item for a large map, 45 to 360 blocks across.</span></li>
+          <li><strong>Waypoints</strong><span>10 icons and 8 colors. Choose Navigate and a gold arrow on the rim shows the way.</span></li>
+          <li><strong>Mobs, players and structures</strong><span>Hostile mobs, players, villagers and bosses are marked. Villages and other structures appear once you&#x27;ve found them.</span></li>
+          <li><strong>Information panel</strong><span>Coordinates, direction, speed, time, day, height, dimension and biome, each on or off.</span></li>
+          <li><strong>Your own look</strong><span>5 themes, 5 terrain styles, 3 sizes and all four corners of the screen.</span></li>
+        </ul>
+        <p class="note">Make addons yourself? Read <a href="../development/script-api.html">how a script gets a map on the screen</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="usage" aria-labelledby="usage-title">
+      <div class="container narrow">
+        <h2 id="usage-title">How to use it</h2>
+        <p>The minimap appears in the top right corner as soon as both packs are active. For the settings, craft the Minimap Settings item from 1 paper and 1 stick, or run <code>/betterminimap:menu</code>.</p>
+        <h3>Reading the map</h3>
+        <ul class="plain">
+          <li>The white arrow is you. The map turns with you, and the red N shows where north is. If you prefer a map that doesn't turn, set Map Mode to Fixed North.</li>
+          <li>Red dots are hostile mobs. Neutral and passive mobs are off at first and can be turned on.</li>
+          <li>Dark areas are places you haven't been near yet. You can turn this off under Map Settings, Fog of War.</li>
+          <li>Sneak and the map is drawn twice as large.</li>
+        </ul>
+        <h3>Mark a place and find it again</h3>
+        <ol class="plain-steps">
+          <li>Stand at the place, open the menu and choose Add Waypoint.</li>
+          <li>Give it a name, an icon and a color.</li>
+          <li>To go back, open Waypoints, choose the place and press Navigate. A gold arrow on the rim shows the direction.</li>
+        </ol>
+        <table class="data cols-2">
+          <caption>Commands</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>/betterminimap:menu</code></th><td>Opens the settings</td></tr>
+            <tr><th scope="row"><code>/betterminimap:fullmap</code></th><td>Opens or closes the full map</td></tr>
+            <tr><th scope="row"><code>/betterminimap:addwaypoint</code></th><td>Saves your position. You can add a name</td></tr>
+            <tr><th scope="row"><code>/betterminimap:waypoints</code></th><td>Opens your waypoints</td></tr>
+            <tr><th scope="row"><code>/betterminimap:zoom</code></th><td>Zooms with <code>in</code> or <code>out</code></td></tr>
+            <tr><th scope="row"><code>/betterminimap:mode</code></th><td>Switches between turning map and fixed north</td></tr>
+            <tr><th scope="row"><code>/betterminimap:toggle</code></th><td>Shows or hides the minimap</td></tr>
+            <tr><th scope="row"><code>/betterminimap:performance</code></th><td>Operators only: <code>auto</code>, <code>high_quality</code>, <code>balanced</code>, <code>performance</code> or <code>low_end</code></td></tr>
+          </tbody>
+        </table>
+        <p>The commands work without cheats.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">Screenshots</h2>
+        <div class="gallery">
+          <figure>
+            <a href="../images/gallery/better-minimap-1.webp" aria-label="Open full size: The map near a village. The red house icon is a waypoint, the small red dots are hostile mobs."><img src="../images/gallery/better-minimap-1.webp" srcset="../images/gallery/better-minimap-1-s.webp 700w, ../images/gallery/better-minimap-1.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="630" loading="lazy" alt="Better Minimap: the map near a village. The red house icon is a waypoint, the small red dots are hostile mobs"></a>
+            <figcaption><span class="pic-kind">Screenshot</span> The map near a village. The red house icon is a waypoint, the small red dots are hostile mobs.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/gallery/better-minimap-2.webp" aria-label="Open full size: The Minimap Settings item in hand, with the information panel under the map."><img src="../images/gallery/better-minimap-2.webp" srcset="../images/gallery/better-minimap-2-s.webp 700w, ../images/gallery/better-minimap-2.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="630" loading="lazy" alt="Better Minimap: the Minimap Settings item in hand, with the information panel under the map"></a>
+            <figcaption><span class="pic-kind">Screenshot</span> The Minimap Settings item in hand, with the information panel under the map.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/gallery/better-minimap-3.webp" aria-label="Open full size: Forest, sand and stone in their own colors, with the information panel turned off."><img src="../images/gallery/better-minimap-3.webp" srcset="../images/gallery/better-minimap-3-s.webp 700w, ../images/gallery/better-minimap-3.webp 1400w" sizes="(min-width: 700px) 560px, 92vw" width="1400" height="630" loading="lazy" alt="Better Minimap: forest, sand and stone in their own colors, with the information panel turned off"></a>
+            <figcaption><span class="pic-kind">Screenshot</span> Forest, sand and stone in their own colors, with the information panel turned off.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/gallery/better-minimap-4.webp" aria-label="Open full size: The five themes."><img src="../images/gallery/better-minimap-4.webp" srcset="../images/gallery/better-minimap-4-s.webp 700w, ../images/gallery/better-minimap-4.webp 1280w" sizes="(min-width: 700px) 560px, 92vw" width="1280" height="720" loading="lazy" alt="Better Minimap: the five themes"></a>
+            <figcaption><span class="pic-kind">Artwork</span> The five themes.</figcaption>
+          </figure>
+          <figure>
+            <a href="../images/gallery/better-minimap-5.webp" aria-label="Open full size: An overview of the main features."><img src="../images/gallery/better-minimap-5.webp" srcset="../images/gallery/better-minimap-5-s.webp 700w, ../images/gallery/better-minimap-5.webp 1280w" sizes="(min-width: 700px) 560px, 92vw" width="1280" height="720" loading="lazy" alt="Better Minimap: an overview of the main features"></a>
+            <figcaption><span class="pic-kind">Artwork</span> An overview of the main features.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="container narrow">
+        <h2 id="install-title">How to install</h2>
+        <ol class="steps">
+          <li><strong>Download</strong> the <code>.mcaddon</code> file from CurseForge or MCPEDL.</li>
+          <li><strong>Open the file</strong> with Minecraft. It imports the behavior pack and the resource pack together.</li>
+          <li><strong>Activate it:</strong> create or edit a world and turn on Better Minimap under <em>Behavior Packs</em> and <em>Resource Packs</em>.</li>
+          <li><strong>Play:</strong> load the world.</li>
+        </ol>
+        <p class="note">New to this? See <a href="../tutorials/install-addons-android.html">installing addons on Android</a>, <a href="../install.html">iOS and Windows steps</a> or <a href="../tutorials/fix-import-failed.html">fixing a failed import</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="compatibility" aria-labelledby="compatibility-title">
+      <div class="container narrow">
+        <h2 id="compatibility-title">Compatibility</h2>
+        <dl class="facts">
+          <div><dt>Minimum version</dt><dd>Minecraft Bedrock 1.21.120</dd></div>
+          <div><dt>Packs</dt><dd>Behavior pack and resource pack</dd></div>
+          <div><dt>Experiments</dt><dd>Not needed.</dd></div>
+          <div><dt>Script modules</dt><dd><code>@minecraft/server 2.3.0</code> and <code>@minecraft/server-ui 2.0.0</code></dd></div>
+          <div><dt>Tested on</dt><dd>Minecraft 26.60 on a phone or tablet, by the creator. Other versions haven't been confirmed.</dd></div>
+          <div><dt>Multiplayer</dt><dd>Every player has their own map, settings and waypoints, up to 64 waypoints each. Performance settings apply to the whole world, so only operators can change them.</dd></div>
+        </dl>
+        <p class="note">The minimum version comes from the newest file and the script version it uses. Versions below it aren't supported by that file.</p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 2 (project page, before known limits): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="2"></div>
+
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container narrow">
+        <h2 id="help-title">Known limits and fixes</h2>
+        <h3>Known limits</h3>
+        <ul class="plain">
+          <li>In the Overworld and the End it shows the surface, so it doesn't help inside caves.</li>
+          <li>Structures are marked only after the addon has seen typical blocks or mobs, such as a village bell. It never shows desert or jungle temples, strongholds, ancient cities or shipwrecks.</li>
+          <li>There's no automatic marker where you died.</li>
+        </ul>
+        <h3>Troubleshooting</h3>
+        <div class="faq">
+          <details>
+            <summary>The map is slow or the game stutters</summary>
+            <div><p>Leave Performance on Auto, or let an operator set it to Low End. Turning off mob markers and choosing a smaller size also helps.</p></div>
+          </details>
+          <details>
+            <summary>Two maps or texts overlap</summary>
+            <div><p>Another addon is using the same part of the screen. Move the map to another corner, or use only one HUD addon.</p></div>
+          </details>
+          <details>
+            <summary>New areas stay empty for a moment</summary>
+            <div><p>The map reads the blocks bit by bit so that the game stays smooth. It fills in as you stay nearby.</p></div>
+          </details>
+          <details>
+            <summary>Nothing happens in the world</summary>
+            <div><p>Check that the behavior pack and the resource pack are active on that world, and that Minecraft is at least the version listed under Compatibility.</p></div>
+          </details>
+        </div>
+        <p class="note">General fixes: <a href="../tutorials/fix-missing-textures.html">missing textures</a>, <a href="../tutorials/fix-pack-conflicts.html">pack conflicts</a> and <a href="../tutorials/multiplayer-addon-problems.html">multiplayer problems</a>. Found something else? <a href="../contact.html?project=better-minimap#report">Prepare a bug report</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title">FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>How is it different from Ryzen Map+?</summary>
+            <div><p>Better Minimap shows the terrain. Ryzen Map+ is a radar with waypoints, a marker where you last died and up to 13 lines of information. Use only one of them in a world.</p></div>
+          </details>
+          <details>
+            <summary>Does it show caves?</summary>
+            <div><p>Not in the Overworld, where it shows the surface. In the Nether it shows the level you're on.</p></div>
+          </details>
+          <details>
+            <summary>Can other players see my waypoints?</summary>
+            <div><p>No. Each player has their own map, settings and waypoints.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="container narrow">
+        <h2 id="changelog-title">Changelog</h2>
+        <ol class="changelog">
+          <li><h3>First release</h3> <time datetime="2026-12-20">Dec 20, 2026</time><p>No release notes were published for this file.</p></li>
+        </ol>
+        <p class="note">Dates show when each file was published on MCPEDL.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="chart-title" data-chart-section hidden>
+      <div class="container narrow">
+        <div class="section-head"><h2 id="chart-title">Downloads over time</h2><span class="count" data-chart-gain></span></div>
+        <div class="chart" data-chart="better-minimap" role="img" aria-label="Downloads of Better Minimap over time"></div>
+        <p class="note">Total downloads per day, read from MCPEDL (synced with CurseForge).</p>
+      </div>
+    </section>
+
+    <section class="section" id="files" aria-labelledby="files-title">
+      <div class="container narrow">
+        <h2 id="files-title">Download Better Minimap</h2>
+        <p>The buttons open the project's own page on CurseForge or MCPEDL, where you pick the file. These are the newest files:</p>
+        <ul class="files">
+          <li><code>BetterMinimap-1_0_0.mcaddon</code><span>Both packs. This is the one you need (531 KB)</span></li>
+          <li><code>BetterMinimap-1_0_0-Behavior.mcpack</code><span>Only the behavior pack (179 KB)</span></li>
+          <li><code>BetterMinimap-1_0_0-Resource.mcpack</code><span>Only the resource pack (347 KB)</span></li>
+        </ul>
+        <div class="downloads">
+            <a class="btn btn-primary" href="https://www.curseforge.com/minecraft-bedrock/addons/better-minimap-advanced-circular-minimap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on CurseForge</a>
+            <a class="btn btn-secondary" href="https://mcpedl.com/better-minimap-advanced-circular-minimap/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg> Download on MCPEDL</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Related projects</h2>
+        <div class="card-grid" data-project-grid data-slugs="ryzen-map-plus,wayfinder-hud-plus,ryzen-hud-plus">
+          <a class="card" href="../addons/ryzen-map-plus.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-map-plus-256.webp"><img src="../images/projects/ryzen-map-plus-card.webp" width="640" height="360" loading="lazy" alt="Ryzen Map+, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen Map+</h3><p>A round radar with colored waypoints, coordinates and a marker where you last died.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.20+</span><span class="dl">8.9k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 2.8 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:56%">★★★★★</span></span> 2.8</span></div><div class="card-foot"><span>HUD and navigation, v2.0</span><span>Updated Oct 13, 2026</span></div></div></a>
+          <a class="card" href="../addons/wayfinder-hud-plus.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/wayfinder-hud-plus-256.webp"><img src="../images/projects/wayfinder-hud-plus-card.webp" width="640" height="360" loading="lazy" alt="Wayfinder HUD+, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Wayfinder HUD+</h3><p>A private text HUD with coordinates, waypoints, home, death tracking and a player radar.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">28.9k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.2 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:64%">★★★★★</span></span> 3.2</span></div><div class="card-foot"><span>HUD and navigation, v1.6.0</span><span>Updated Oct 10, 2026</span></div></div></a>
+          <a class="card" href="../addons/ryzen-hud-plus.html"><div class="media"><picture><source media="(max-width: 639px)" srcset="../images/thumbs/ryzen-hud-plus-256.webp"><img src="../images/projects/ryzen-hud-plus-card.webp" width="640" height="360" loading="lazy" alt="Ryzen HUD+, Minecraft Bedrock addon"></picture></div><div class="card-body"><h3 class="card-title">Ryzen HUD+</h3><p>A customizable HUD: coordinates, compass, biome, weather, vitals, durability and active effects.</p><div class="card-facts"><span class="mcv">Minecraft 1.26.30+</span><span class="dl">2.7k downloads</span><span class="rt"><span class="stars" role="img" aria-label="Rated 3.7 out of 5"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:74%">★★★★★</span></span> 3.7</span></div><div class="card-foot"><span>HUD and navigation, v1.1.1</span><span>Updated Nov 30, 2026</span></div></div></a>
+        </div>
+        <p class="see-all"><a href="./">See all addons</a></p>
+      </div>
+    </section>
+
+    <!-- AD SLOT 3 (project page, after related projects): filled automatically by script.js (see ADS at the top of script.js) -->
+    <div class="ad-slot container" data-ad="3"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../">
+            <img src="../images/logo-114.webp" width="38" height="38" alt="CarbodiumMc logo" loading="lazy">
+            <span class="brand-name">Carbodium<span>Mc</span></span>
+          </a>
+          <p>Create • Develop • Innovate. Free addons, maps and skin packs for Minecraft Bedrock Edition.</p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@carbodiummc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+            <a href="https://discord.gg/WPtJEaTDR" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.2 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
+            <a href="https://www.curseforge.com/members/carbodiummc/projects" target="_blank" rel="noopener" aria-label="CurseForge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 7h14.5c.4 2.3 2.4 3.6 5.5 3.8v1.6c-2.6.4-4.3 1.6-5 3.6h-1.2l.8 2H18v2H6v-2h1.6l.9-2.2C5.2 15 3.4 12.6 2 7z"/></svg></a>
+            <a href="https://mcpedl.com/user/carbodiummc/" target="_blank" rel="noopener" aria-label="MCPEDL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h2>Popular addons</h2>
+          <ul>
+            <li><a href="../addons/smart-builder.html">Smart Builder</a></li>
+            <li><a href="../addons/java-craft.html">Java Craft</a></li>
+            <li><a href="../addons/smart-miner.html">Smart Miner</a></li>
+            <li><a href="../addons/smart-storage-remastered.html">Smart Storage Remastered</a></li>
+            <li><a href="../addons/smart-rail-builder.html">Smart Rail Builder</a></li>
+            <li><a href="../addons/ryzen-dynamic-lights.html">Ryzen Dynamic Lights</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Browse</h2>
+          <ul>
+            <li><a href="../addons/">Addons</a></li>
+            <li><a href="../maps/">Maps</a></li>
+            <li><a href="../skins/">Skin packs</a></li>
+            <li><a href="../tutorials/">Tutorials</a></li>
+            <li><a href="../development/">Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Help and info</h2>
+          <ul>
+            <li><a href="../install.html">Install guide</a></li>
+            <li><a href="../faq.html">FAQ</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+            <li><a href="mailto:carbodiummc@gmail.com">carbodiummc@gmail.com</a></li>
+            <li><a href="../privacy.html">Privacy policy</a></li>
+            <li><a href="../terms.html">Terms and disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+        <span>© <span data-year>2026</span> CarbodiumMc. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="../script.js" defer></script>
+</body>
+</html>
