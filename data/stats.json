@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-23T12:14Z",
+ "checked": "2026-12-23T19:12Z",
  "history": {
   "better-minimap": {
-   "2026-12-23": 610
+   "2026-12-23": 636
   },
   "creepypasta-dimensions": {
    "2026-12-17": 305,
@@ -123,7 +123,7 @@
    "2026-12-20": 1501,
    "2026-12-21": 1543,
    "2026-12-22": 1596,
-   "2026-12-23": 1596
+   "2026-12-23": 1630
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -418,7 +418,7 @@
    "2026-12-20": 10722,
    "2026-12-21": 10842,
    "2026-12-22": 10953,
-   "2026-12-23": 10953
+   "2026-12-23": 11027
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -445,7 +445,7 @@
    "2026-12-20": 696,
    "2026-12-21": 714,
    "2026-12-22": 736,
-   "2026-12-23": 736
+   "2026-12-23": 753
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -531,7 +531,7 @@
  },
  "projects": {
   "better-minimap": {
-   "downloads": 610,
+   "downloads": 636,
    "rating": 5.0,
    "source": "https://mcpedl.com/better-minimap-advanced-circular-minimap/",
    "updated": "2026-12-22"
@@ -577,8 +577,8 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1596,
-   "gain": 227,
+   "downloads": 1630,
+   "gain": 261,
    "gain_since": "2026-12-16",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
@@ -665,16 +665,16 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 10953,
-   "gain": 880,
+   "downloads": 11027,
+   "gain": 954,
    "gain_since": "2026-12-16",
    "rating": 4.1,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-12-18"
   },
   "smart-miner": {
-   "downloads": 736,
-   "gain": 63,
+   "downloads": 753,
+   "gain": 80,
    "gain_since": "2026-12-16",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -705,5 +705,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 134819
+ "total_downloads": 134970
 }
