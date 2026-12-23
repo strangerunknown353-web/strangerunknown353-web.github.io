@@ -1,6 +1,9 @@
 {
- "checked": "2026-12-23T10:34Z",
+ "checked": "2026-12-23T12:14Z",
  "history": {
+  "better-minimap": {
+   "2026-12-23": 610
+  },
   "creepypasta-dimensions": {
    "2026-12-17": 305,
    "2026-12-18": 322,
@@ -527,6 +530,12 @@
   }
  },
  "projects": {
+  "better-minimap": {
+   "downloads": 610,
+   "rating": 5.0,
+   "source": "https://mcpedl.com/better-minimap-advanced-circular-minimap/",
+   "updated": "2026-12-22"
+  },
   "creepypasta-dimensions": {
    "downloads": 431,
    "gain": 126,
@@ -696,5 +705,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 134209
+ "total_downloads": 134819
 }

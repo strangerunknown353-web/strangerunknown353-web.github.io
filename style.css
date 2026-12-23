@@ -288,7 +288,7 @@ html.search-open { overflow: hidden; }
 /* Recently updated list (home) */
 
 /* Links inside running text are underlined, not only coloured */
-main p a, main .prose li a, main .faq a, main .refs a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+main p a, main .prose li a, main ul.plain li a, main .faq a, main .refs a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 main a.btn, main a.share-btn { text-decoration: none; }
 .sub { color: var(--muted); max-width: 640px; margin: -.35em 0 1.4em; }
 
