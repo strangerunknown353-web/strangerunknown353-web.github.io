@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T10:46Z",
+ "checked": "2026-12-24T19:02Z",
  "history": {
   "better-minimap": {
    "2026-12-23": 636,
@@ -520,7 +520,7 @@
    "2026-12-21": 1087,
    "2026-12-22": 1087,
    "2026-12-23": 1100,
-   "2026-12-24": 1124
+   "2026-12-24": 1156
   },
   "wayfinder-hud-plus": {
    "2026-11-29": 28607,
@@ -713,8 +713,8 @@
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
-   "downloads": 1124,
-   "gain": 134,
+   "downloads": 1156,
+   "gain": 166,
    "gain_since": "2026-12-17",
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
@@ -729,5 +729,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 135603
+ "total_downloads": 135635
 }
