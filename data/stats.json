@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25T10:54Z",
+ "checked": "2026-12-25T18:54Z",
  "history": {
   "better-minimap": {
    "2026-12-23": 636,
@@ -309,7 +309,7 @@
    "2026-12-22": 8902,
    "2026-12-23": 8920,
    "2026-12-24": 8937,
-   "2026-12-25": 8937
+   "2026-12-25": 8950
   },
   "ryzen-miner-helmets": {
    "2026-11-29": 1588,
@@ -425,7 +425,7 @@
    "2026-12-22": 2280,
    "2026-12-23": 2296,
    "2026-12-24": 2308,
-   "2026-12-25": 2308
+   "2026-12-25": 2323
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -570,7 +570,7 @@
    "2026-12-22": 28863,
    "2026-12-23": 28870,
    "2026-12-24": 28883,
-   "2026-12-25": 28883
+   "2026-12-25": 28900
   }
  },
  "projects": {
@@ -671,8 +671,8 @@
    "updated": "2026-11-30"
   },
   "ryzen-map-plus": {
-   "downloads": 8937,
-   "gain": 88,
+   "downloads": 8950,
+   "gain": 101,
    "gain_since": "2026-12-18",
    "rating": 2.8,
    "source": "https://mcpedl.com/ryzenmap/",
@@ -703,8 +703,8 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 2308,
-   "gain": 89,
+   "downloads": 2323,
+   "gain": 104,
    "gain_since": "2026-12-18",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
@@ -743,13 +743,13 @@
    "updated": "2026-12-24"
   },
   "wayfinder-hud-plus": {
-   "downloads": 28883,
-   "gain": 78,
+   "downloads": 28900,
+   "gain": 95,
    "gain_since": "2026-12-18",
    "rating": 3.2,
    "source": "https://mcpedl.com/wayfinder-hud/",
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 137098
+ "total_downloads": 137143
 }
