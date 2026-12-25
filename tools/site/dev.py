@@ -145,7 +145,7 @@ ARTICLES = [
          ("Do I need the “minecraft:custom_components” list?", "No. That was the old way. Since version 2 of the scripting API, you write your component next to the others.")],
  "related": ["script-api", "behavior-packs", "script-patterns"], "checked": VALID, "sources": [S_ITEMS, S_V2, S_API]},
 {
- "slug": "entities", "cat": "Items and entities", "date": "2026-12-22", "level": "Intermediate",
+ "slug": "entities", "cat": "Items and entities", "date": "2026-12-22", "updated": "2026-12-25", "level": "Intermediate",
  "h1": "Understanding Minecraft Bedrock entities",
  "title": "Understanding Minecraft Bedrock Entities",
  "meta": "Components, component groups and events in Bedrock entity files, with a small mob to copy and a real invisible entity that stores a player's items.",
@@ -165,7 +165,7 @@ ARTICLES = [
     ("p", "A mob that stands still usually lacks one of these three: " + C("minecraft:movement") + ", " + C("minecraft:movement.basic") + " or a " + C("minecraft:navigation") + " component.")]),
   ("invisible", "Entities you never see", [
     ("p", "A Bedrock block can't hold as many items as " + P("addons/smart-storage-remastered", "Smart Storage") + " needs. So each chest has an invisible entity that holds them. These are its most important parts:"),
-    ("code", "json", "storage_core.json (shortened)", '"minecraft:inventory": {\n  "inventory_size": 256,\n  "private": true,\n  "can_be_siphoned_from": false\n},\n"minecraft:physics": { "has_gravity": false, "has_collision": false },\n"minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },\n"minecraft:damage_sensor": {\n  "triggers": [{ "cause": "all", "deals_damage": false }]\n},\n"minecraft:persistent": {}'),
+    ("code", "json", "storage_core.json (shortened)", '"minecraft:inventory": {\n  "inventory_size": 256,\n  "private": false,\n  "can_be_siphoned_from": false\n},\n"minecraft:physics": { "has_gravity": false, "has_collision": false },\n"minecraft:pushable": { "is_pushable": false, "is_pushable_by_piston": false },\n"minecraft:damage_sensor": {\n  "triggers": [{ "cause": "all", "deals_damage": false }]\n},\n"minecraft:persistent": {}'),
     ("p", "It can't fall, be pushed, be hurt or despawn, because losing it would lose the player's items. The largest inventory the addon gives one entity is 256 slots, so bigger chests use several of them.")]),
   ("cost", "What entities cost", [
     ("p", "Every entity is " + D("performance", "work for the game on every tick") + ", and a new mob also needs a model and a texture. If you only need to remember something, saved data is cheaper. See " + D("script-patterns", "saving data in scripts") + ".")]),

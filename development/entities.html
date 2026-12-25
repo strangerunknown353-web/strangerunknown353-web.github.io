@@ -47,7 +47,7 @@
   "url": "https://strangerunknown353-web.github.io/development/entities.html",
   "mainEntityOfPage": "https://strangerunknown353-web.github.io/development/entities.html",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-25",
   "image": "https://strangerunknown353-web.github.io/images/social/development-entities.png",
   "author": {
     "@type": "Person",
@@ -152,7 +152,7 @@
     <article class="container narrow">
       <header>
         <h1>Understanding Minecraft Bedrock entities</h1>
-        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Items and entities · Intermediate</p>
+        <p class="by">By <a href="../about.html">CarbodiumMc</a> · <time datetime="2026-12-22">Dec 22, 2026</time> · Updated <time datetime="2026-12-25">Dec 25, 2026</time> · Items and entities · Intermediate</p>
         <p class="lead">An entity is anything that isn't a block or an item in a slot: mobs, arrows, even invisible helpers. Its file is a list of abilities. You don't program a walking mob. You give it the parts that make walking possible.</p>
       </header>
       <dl class="needs"><div><dt>You need</dt><dd>A behavior pack and a resource pack</dd></div><div><dt>Applies to</dt><dd>Examples written for Minecraft 1.21.100</dd></div></dl>
@@ -232,7 +232,7 @@
         <p>A Bedrock block can't hold as many items as <a href="../addons/smart-storage-remastered.html">Smart Storage</a> needs. So each chest has an invisible entity that holds them. These are its most important parts:</p>
         <figure class="code"><figcaption><span>storage_core.json (shortened)</span><button type="button" class="copy" data-copy>Copy</button></figcaption><pre tabindex="0"><code><span class="t-p">&quot;minecraft:inventory&quot;</span>: {
   <span class="t-p">&quot;inventory_size&quot;</span>: <span class="t-n">256</span>,
-  <span class="t-p">&quot;private&quot;</span>: <span class="t-k">true</span>,
+  <span class="t-p">&quot;private&quot;</span>: <span class="t-k">false</span>,
   <span class="t-p">&quot;can_be_siphoned_from&quot;</span>: <span class="t-k">false</span>
 },
 <span class="t-p">&quot;minecraft:physics&quot;</span>: { <span class="t-p">&quot;has_gravity&quot;</span>: <span class="t-k">false</span>, <span class="t-p">&quot;has_collision&quot;</span>: <span class="t-k">false</span> },
