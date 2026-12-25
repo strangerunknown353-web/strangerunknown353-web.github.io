@@ -53,12 +53,12 @@ const PROJECTS = [
     type: "addon",   // "addon", "map" or "skin"
     slug: "smart-storage-remastered",
     name: "Smart Storage Remastered",
-    version: "1.16.2",
-    mc: "Bedrock 1.21.40+",
-    badge: "",
+    version: "2.4.0",
+    mc: "Bedrock 1.21.100+",
+    badge: "UPDATED",
     category: "Storage",
     group: "Storage",
-    min: "1.21.40",
+    min: "1.21.100",
     image: "images/projects/smart-storage-remastered-card.webp",
     description: "Tiered smart chests, drawers, searchable storage networks, wireless access, backpacks and automation."
   },

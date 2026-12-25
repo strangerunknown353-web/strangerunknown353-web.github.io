@@ -99,8 +99,8 @@ PROJECTS = [
     ],
   },
   {
-    "type": "addon", "slug": "smart-storage-remastered", "name": "Smart Storage Remastered", "version": "1.16.2", "mc": "1.21.40+",
-    "badge": "", "category": "Storage", "noexp": False,
+    "type": "addon", "slug": "smart-storage-remastered", "name": "Smart Storage Remastered", "version": "2.4.0", "mc": "1.21.100+",
+    "badge": "UPDATED", "category": "Storage", "noexp": False,
     "cf": CF + "addons/smart-storage-remastered", "pe": PE + "smart-storage-remastered/",
     "title": "Smart Storage Remastered – Minecraft Bedrock Addon",
     "meta": "Smart Storage adds chests with up to 1,024 slots, drawers and searchable networks to Minecraft Bedrock. Recipes for every chest tier and setup steps.",
@@ -115,13 +115,15 @@ PROJECTS = [
       ("Specialized storage", "Ore, Food, Farming, Mob Drop, Redstone, Building, Equipment and Potion storage, 512 slots each."),
       ("Smart Drawers", "Single, Double and Quad drawers. Each compartment holds up to 16,384 items."),
       ("Storage networks", "Link containers with a Storage Controller to search, deposit, withdraw and locate items across your network."),
-      ("Smart Backpacks", "Five tiers from 54 to 256 slots, with Smart, Filtered, Auto-Sort and Network modes."),
-      ("Wireless access", "The Wireless Storage Terminal reaches your network without visiting the controller."),
+      ("Smart Backpacks", "Five tiers from 54 to 256 slots, with Smart, Filtered, Auto-Sort and Network modes. You wear them on your back, and they protect like chest armor."),
+      ("Storage Monitor", "A small screen that shows a live count of one item, for a single chest or the whole network."),
+      ("Wireless access", "The Wireless Storage Terminal reaches your network from afar. Sneak and use it for Quick Stack: your items go into nearby storage that already holds the same kind."),
       ("Automated transport", "Importers, exporters, a storage vacuum, pipes, interfaces and a hopper bridge, with filters and priorities."),
     ],
     "faq": [
       ("How many items can a drawer hold?", "Each drawer compartment holds up to 16,384 items by default."),
       ("Can I reach my items away from base?", "Yes. The Wireless Storage Terminal lets you search, deposit and withdraw from your network remotely."),
+      ("Does Quick Stack put away my tools?", "No. It never touches your hotbar. It reaches 8 blocks and skips storage you may not deposit into."),
     ],
   },
   {
@@ -593,7 +595,7 @@ PROJECTS = [
 # Projects not listed use a centred square.
 THUMB_CROPS = {
   "better-minimap": (893, 270, 480), "smart-builder": (930, 350, 430), "java-craft": (640, 418, 190), "ryzen-hud-plus": (190, 315, 380),
-  "ryzen-map-plus": (280, 330, 400), "smart-miner": (330, 500, 300), "creepypasta-dimensions": (600, 440, 440),
+  "ryzen-map-plus": (280, 330, 400), "smart-storage-remastered": (735, 410, 390), "smart-miner": (330, 500, 300), "creepypasta-dimensions": (600, 440, 440),
   "skyblock-survival": (880, 380, 520), "modern-fits-skinpack": (640, 440, 480),
 }
 

@@ -1,11 +1,11 @@
 {
  "/": {
-  "hash": "1d6193ab68853c3a",
-  "date": "2026-12-23"
+  "hash": "97eeec5f34bf36be",
+  "date": "2026-12-25"
  },
  "addons/": {
-  "hash": "cf1873152388bfb5",
-  "date": "2026-12-23"
+  "hash": "7669c16ca31a3777",
+  "date": "2026-12-25"
  },
  "maps/": {
   "hash": "c60fa28c843f0b8a",
@@ -84,8 +84,8 @@
   "date": "2026-12-22"
  },
  "development/entities.html": {
-  "hash": "9eb6594f8cf02f68",
-  "date": "2026-12-22"
+  "hash": "bf2fe76e84700ed0",
+  "date": "2026-12-25"
  },
  "development/script-api.html": {
   "hash": "5e72f925ebd0b4eb",
@@ -108,20 +108,20 @@
   "date": "2026-12-22"
  },
  "addons/smart-builder.html": {
-  "hash": "a855abc6ffac0d41",
-  "date": "2026-12-22"
+  "hash": "82fcfb149329abcd",
+  "date": "2026-12-25"
  },
  "addons/java-craft.html": {
   "hash": "a7263434814a6e16",
   "date": "2026-12-22"
  },
  "addons/smart-miner.html": {
-  "hash": "65eab9d8c0166c0b",
-  "date": "2026-12-22"
+  "hash": "01af55379782f9db",
+  "date": "2026-12-25"
  },
  "addons/smart-storage-remastered.html": {
-  "hash": "929b92a3effbebeb",
-  "date": "2026-12-22"
+  "hash": "409a04ff7a668595",
+  "date": "2026-12-25"
  },
  "addons/smart-rail-builder.html": {
   "hash": "934c59b184a8eb39",
@@ -144,8 +144,8 @@
   "date": "2026-12-23"
  },
  "addons/ryzen-backpacks.html": {
-  "hash": "23c373ba72285abe",
-  "date": "2026-12-22"
+  "hash": "8929dfde34461e0b",
+  "date": "2026-12-25"
  },
  "addons/ryzen-hud-plus.html": {
   "hash": "7c17d633c9dfa71a",

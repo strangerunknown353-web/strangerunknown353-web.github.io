@@ -115,6 +115,10 @@ DOCS = {
       "Craft a Storage Controller and connect your storage blocks to it.",
       "Search the whole network from the controller, or carry a Wireless Storage Terminal.",
       "Add importers, exporters and pipes to move items by themselves."]),
+    ("ul", "Count an item with a Storage Monitor", [
+      "Place the monitor against a chest or drawer to count what's inside, or against a Storage Controller to count the whole network.",
+      "Tap it with an item in your hand to track that item. The number floats above the monitor, with the latest change in green or red.",
+      "Tap it with an empty hand to read the count in chat. Sneak and tap with an empty hand to clear it."]),
     ("table", "Key recipes", ["Block or item", "Recipe"], [
       ["Smart Storage Guide", "Paper, book and redstone in one column"],
       ["Smart Chest (108 slots)", "1 chest in the middle, 7 iron ingots around it, redstone in the top middle"],
@@ -123,19 +127,25 @@ DOCS = {
       ["Diamond (640)", "Advanced Smart Chest with 4 diamonds"],
       ["Netherite (1,024)", "Diamond Smart Chest with 4 obsidian and 4 netherite ingots"],
       ["Storage Controller", "Smart Chest with 4 iron ingots, 2 redstone, an ender pearl and a diamond"],
-      ["Wireless Storage Terminal", "Diamond with 4 iron ingots, 3 redstone and an eye of ender"]])],
-  "images": [("smart-storage-remastered-1", "shot", "A Netherite Smart Chest open in the game: 36 of 1,024 slots used."),
-             ("smart-storage-remastered-2", "shot", "A row of storage blocks in the game."),
-             ("smart-storage-remastered-3", "shot", "The same row with two more blocks on top.")],
-  "mc_note": "The file itself says 1.21.0, but opening the chests uses a script feature that arrived with 1.21.40.",
-  "min": "1.21.40", "api": "@minecraft/server 1.11.0, @minecraft/server-ui 1.2.0",
+      ["Wireless Storage Terminal", "Diamond with 4 iron ingots, 3 redstone and an eye of ender"],
+      ["Storage Monitor", "Comparator with 5 iron ingots around it and a glass pane above"]])],
+  "images": [("smart-storage-remastered-1", "shot", "A Netherite Smart Chest open in the game: 36 of 1,024 slots used. Version 1.16.2, before the redesign."),
+             ("smart-storage-remastered-2", "shot", "A row of storage blocks in version 1.16.2. They look different since version 2."),
+             ("smart-storage-remastered-3", "shot", "The same row with two more blocks on top, also version 1.16.2."),
+             ("smart-storage-remastered-4", "art", "What's new in version 2: textures, 3D models, sounds, the Storage Monitor and Quick Stack."),
+             ("smart-storage-remastered-5", "art", "All blocks and items in their new look.")],
+  "mc_note": "The text on MCPEDL still describes version 1.16.2 for Minecraft 1.21.0. The newest file needs 1.21.100.",
+  "min": "1.21.100", "api": "@minecraft/server 2.0.0, @minecraft/server-ui 2.0.0",
   "multi": "Containers can be public, private, shared with trusted players or controlled by the network.",
   "limits": ["Drawers are for plain items. Enchanted or filled items belong in a Smart Chest.",
              "Upgrade modules replace each other: a higher tier hands the lower one back."],
-  "fixes": [("The menus don't open", "Check that both packs are active. The current file only asks for stable script modules, but some of the creator's pictures mention Beta APIs. If nothing else helps, try turning Beta APIs on under Experiments in a copy of your world."),
+  "fixes": [("I'm updating from version 1", "Version 2 replaces the old packs. Make a copy of your world first, then check that both packs show 2.4.0. Your Minecraft has to be 1.21.100 or newer."),
+            ("A container is out of reach", "It's too far away and not loaded. Walk closer."),
+            ("The menus don't open", "Check that both packs are active. The current file only asks for stable script modules, but some of the creator's pictures mention Beta APIs. If nothing else helps, try turning Beta APIs on under Experiments in a copy of your world."),
             ("The terminal can't find an item", "It only sees storage connected to your network and that you're allowed to use. Check the connection and the access mode.")],
-  "history": [("2026-10-31", "1.16.2", "The only file on MCPEDL.")],
-  "files": [("Smart_Storage_Final.mcaddon", "383 KB", "Behavior pack and resource pack")],
+  "history": [("2026-12-24", "2.4.0", "New Storage Monitor and Quick Stack. All textures redrawn, 3D models for pipes, drawers and chests, sounds and particle effects. Backpacks are worn on your back and protect you. Available in 7 languages. Other addons can read and fill public storage."), ("2026-10-31", "1.16.2", "First release.")],
+  "files": [("SmartStorage_v2.4.0.mcaddon", "724 KB", "Both packs. This is the one you need"), ("SmartStorage_BP_v2.4.0.mcpack", "393 KB", "Only the behavior pack"),
+            ("SmartStorage_RP_v2.4.0.mcpack", "318 KB", "Only the resource pack")],
   "related": ["ryzen-backpacks", "smart-miner", "smart-builder"]},
 
 "smart-rail-builder": {
@@ -510,7 +520,7 @@ DOCS = {
 # Older downloads that are still listed on MCPEDL. The weekly check reports every file that is neither here nor in "files" above.
 OLD_FILES = ["Smart_builder.mcaddon", "Smart_Builder_v2.2.1.mcaddon", "Smart_Builder_v3.0.0.mcaddon", "Smart_Builder_Legacy_v3.0.0.mcaddon", "SmartRailBuilder-v1_0_0.mcaddon",
              "Ryzen Dynamic Lights.mcaddon", "Ryzen Glowing Ores.mcaddon", "Ryzen_Glowing_Ores_v3.mcaddon", "RyzenMapPlus.mcaddon", "RyzenBackpacks.mcaddon",
-             "CustomSwords.mcaddon", "Health_Bar.mcaddon", "Health_Bar_V2.mcaddon"]
+             "Smart_Storage_Final.mcaddon", "CustomSwords.mcaddon", "Health_Bar.mcaddon", "Health_Bar_V2.mcaddon"]
 
 # ================================================================ CATALOGUE PAGES (/addons/, /maps/, /skins/)
 # Groups are shown in this order; a group without projects is left out.
