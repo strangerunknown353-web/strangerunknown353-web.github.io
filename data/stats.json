@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-27T06:10Z",
+ "checked": "2026-12-27T13:44Z",
  "history": {
   "better-minimap": {
    "2026-12-23": 636,
    "2026-12-24": 636,
    "2026-12-25": 1424,
    "2026-12-26": 2099,
-   "2026-12-27": 2099
+   "2026-12-27": 2899
   },
   "creepypasta-dimensions": {
    "2026-12-17": 305,
@@ -151,7 +151,7 @@
    "2026-12-24": 1630,
    "2026-12-25": 1654,
    "2026-12-26": 1683,
-   "2026-12-27": 1683
+   "2026-12-27": 1722
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -490,7 +490,7 @@
    "2026-12-24": 11027,
    "2026-12-25": 11138,
    "2026-12-26": 11280,
-   "2026-12-27": 11280
+   "2026-12-27": 11438
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -521,7 +521,7 @@
    "2026-12-24": 753,
    "2026-12-25": 763,
    "2026-12-26": 769,
-   "2026-12-27": 769
+   "2026-12-27": 779
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -619,8 +619,8 @@
  },
  "projects": {
   "better-minimap": {
-   "downloads": 2099,
-   "gain": 1463,
+   "downloads": 2899,
+   "gain": 2263,
    "gain_since": "2026-12-23",
    "rating": 5.0,
    "source": "https://mcpedl.com/better-minimap-advanced-circular-minimap/",
@@ -667,8 +667,8 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1683,
-   "gain": 182,
+   "downloads": 1722,
+   "gain": 221,
    "gain_since": "2026-12-20",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
@@ -755,16 +755,16 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 11280,
-   "gain": 558,
+   "downloads": 11438,
+   "gain": 716,
    "gain_since": "2026-12-20",
    "rating": 4.1,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-12-18"
   },
   "smart-miner": {
-   "downloads": 769,
-   "gain": 73,
+   "downloads": 779,
+   "gain": 83,
    "gain_since": "2026-12-20",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -795,5 +795,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 138646
+ "total_downloads": 139653
 }
