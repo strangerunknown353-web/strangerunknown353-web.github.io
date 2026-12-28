@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T01:26Z",
+ "checked": "2026-12-28T12:00Z",
  "history": {
   "better-minimap": {
    "2026-12-23": 636,
@@ -348,7 +348,7 @@
    "2026-12-25": 8950,
    "2026-12-26": 8968,
    "2026-12-27": 8968,
-   "2026-12-28": 8968
+   "2026-12-28": 8991
   },
   "ryzen-miner-helmets": {
    "2026-11-29": 1588,
@@ -476,7 +476,7 @@
    "2026-12-25": 2323,
    "2026-12-26": 2323,
    "2026-12-27": 2337,
-   "2026-12-28": 2337
+   "2026-12-28": 2356
   },
   "smart-builder": {
    "2026-11-29": 7660,
@@ -636,7 +636,7 @@
    "2026-12-25": 28900,
    "2026-12-26": 28918,
    "2026-12-27": 28918,
-   "2026-12-28": 28918
+   "2026-12-28": 28932
   }
  },
  "projects": {
@@ -737,8 +737,8 @@
    "updated": "2026-11-30"
   },
   "ryzen-map-plus": {
-   "downloads": 8968,
-   "gain": 66,
+   "downloads": 8991,
+   "gain": 89,
    "gain_since": "2026-12-21",
    "rating": 2.8,
    "source": "https://mcpedl.com/ryzenmap/",
@@ -756,7 +756,7 @@
    "downloads": 4810,
    "gain": 273,
    "gain_since": "2026-12-21",
-   "rating": 5.0,
+   "rating": 4.0,
    "source": "https://mcpedl.com/ryzentreecapitator/",
    "updated": "2026-11-30"
   },
@@ -769,8 +769,8 @@
    "updated": "2026-11-30"
   },
   "skyblock-survival": {
-   "downloads": 2337,
-   "gain": 57,
+   "downloads": 2356,
+   "gain": 76,
    "gain_since": "2026-12-21",
    "rating": 3.5,
    "source": "https://mcpedl.com/skyblock-survival-787/",
@@ -809,13 +809,13 @@
    "updated": "2026-12-24"
   },
   "wayfinder-hud-plus": {
-   "downloads": 28918,
-   "gain": 55,
+   "downloads": 28932,
+   "gain": 69,
    "gain_since": "2026-12-21",
    "rating": 3.2,
    "source": "https://mcpedl.com/wayfinder-hud/",
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 140271
+ "total_downloads": 140327
 }
