@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T12:00Z",
+ "checked": "2026-12-28T22:49Z",
  "history": {
   "better-minimap": {
    "2026-12-23": 636,
@@ -7,7 +7,7 @@
    "2026-12-25": 1424,
    "2026-12-26": 2099,
    "2026-12-27": 2899,
-   "2026-12-28": 2899
+   "2026-12-28": 3759
   },
   "creepypasta-dimensions": {
    "2026-12-17": 305,
@@ -101,7 +101,7 @@
    "2026-12-25": 1569,
    "2026-12-26": 1684,
    "2026-12-27": 1843,
-   "2026-12-28": 1843
+   "2026-12-28": 1988
   },
   "modern-fits-skinpack": {
    "2026-11-29": 32,
@@ -158,7 +158,7 @@
    "2026-12-25": 1654,
    "2026-12-26": 1683,
    "2026-12-27": 1722,
-   "2026-12-28": 1722
+   "2026-12-28": 1750
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -508,7 +508,7 @@
    "2026-12-25": 11138,
    "2026-12-26": 11280,
    "2026-12-27": 11438,
-   "2026-12-28": 11438
+   "2026-12-28": 11602
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -540,7 +540,7 @@
    "2026-12-25": 763,
    "2026-12-26": 769,
    "2026-12-27": 779,
-   "2026-12-28": 779
+   "2026-12-28": 798
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -641,8 +641,8 @@
  },
  "projects": {
   "better-minimap": {
-   "downloads": 2899,
-   "gain": 2263,
+   "downloads": 3759,
+   "gain": 3123,
    "gain_since": "2026-12-23",
    "rating": 5.0,
    "source": "https://mcpedl.com/better-minimap-advanced-circular-minimap/",
@@ -673,8 +673,8 @@
    "updated": "2026-11-30"
   },
   "java-craft": {
-   "downloads": 1843,
-   "gain": 743,
+   "downloads": 1988,
+   "gain": 888,
    "gain_since": "2026-12-21",
    "rating": 4.0,
    "source": "https://mcpedl.com/java-craft/",
@@ -689,8 +689,8 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1722,
-   "gain": 179,
+   "downloads": 1750,
+   "gain": 207,
    "gain_since": "2026-12-21",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
@@ -777,16 +777,16 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 11438,
-   "gain": 596,
+   "downloads": 11602,
+   "gain": 760,
    "gain_since": "2026-12-21",
    "rating": 4.1,
    "source": "https://mcpedl.com/smart-builder/",
    "updated": "2026-12-18"
   },
   "smart-miner": {
-   "downloads": 779,
-   "gain": 65,
+   "downloads": 798,
+   "gain": 84,
    "gain_since": "2026-12-21",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -817,5 +817,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 140327
+ "total_downloads": 141543
 }
