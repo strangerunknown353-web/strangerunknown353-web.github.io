@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T17:27Z",
+ "checked": "2026-12-29T23:49Z",
  "history": {
   "better-minimap": {
    "2026-12-23": 636,
@@ -8,7 +8,7 @@
    "2026-12-26": 2099,
    "2026-12-27": 2899,
    "2026-12-28": 3759,
-   "2026-12-29": 3759
+   "2026-12-29": 4654
   },
   "creepypasta-dimensions": {
    "2026-12-17": 305,
@@ -526,7 +526,7 @@
    "2026-12-26": 11280,
    "2026-12-27": 11438,
    "2026-12-28": 11602,
-   "2026-12-29": 11602
+   "2026-12-29": 11740
   },
   "smart-miner": {
    "2026-11-29": 395,
@@ -663,8 +663,8 @@
  },
  "projects": {
   "better-minimap": {
-   "downloads": 3759,
-   "gain": 3123,
+   "downloads": 4654,
+   "gain": 4018,
    "gain_since": "2026-12-23",
    "rating": 5.0,
    "source": "https://mcpedl.com/better-minimap-advanced-circular-minimap/",
@@ -799,8 +799,8 @@
    "updated": "2026-11-11"
   },
   "smart-builder": {
-   "downloads": 11602,
-   "gain": 649,
+   "downloads": 11740,
+   "gain": 787,
    "gain_since": "2026-12-22",
    "rating": 4.1,
    "source": "https://mcpedl.com/smart-builder/",
@@ -839,5 +839,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 142046
+ "total_downloads": 143079
 }
