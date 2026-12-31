@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T06:58Z",
+ "checked": "2026-12-31T17:25Z",
  "history": {
   "better-minimap": {
    "2026-12-23": 636,
@@ -27,7 +27,7 @@
    "2026-12-28": 629,
    "2026-12-29": 688,
    "2026-12-30": 751,
-   "2026-12-31": 751
+   "2026-12-31": 808
   },
   "custom-swords": {
    "2026-11-29": 5183,
@@ -116,7 +116,7 @@
    "2026-12-28": 1988,
    "2026-12-29": 1988,
    "2026-12-30": 2118,
-   "2026-12-31": 2118
+   "2026-12-31": 2231
   },
   "modern-fits-skinpack": {
    "2026-11-29": 32,
@@ -179,7 +179,7 @@
    "2026-12-28": 1750,
    "2026-12-29": 1750,
    "2026-12-30": 1779,
-   "2026-12-31": 1779
+   "2026-12-31": 1798
   },
   "oneblock-beyond": {
    "2026-12-01": 3,
@@ -212,7 +212,7 @@
    "2026-12-28": 257,
    "2026-12-29": 271,
    "2026-12-30": 282,
-   "2026-12-31": 282
+   "2026-12-31": 293
   },
   "ryzen-backpacks": {
    "2026-11-29": 13577,
@@ -597,7 +597,7 @@
    "2026-12-28": 798,
    "2026-12-29": 798,
    "2026-12-30": 808,
-   "2026-12-31": 808
+   "2026-12-31": 833
   },
   "smart-rail-builder": {
    "2026-11-29": 3840,
@@ -667,7 +667,7 @@
    "2026-12-28": 1211,
    "2026-12-29": 1232,
    "2026-12-30": 1250,
-   "2026-12-31": 1250
+   "2026-12-31": 1264
   },
   "wayfinder-hud-plus": {
    "2026-11-29": 28607,
@@ -715,8 +715,8 @@
    "updated": "2026-12-22"
   },
   "creepypasta-dimensions": {
-   "downloads": 751,
-   "gain": 285,
+   "downloads": 808,
+   "gain": 342,
    "gain_since": "2026-12-24",
    "rating": 5.0,
    "source": "https://mcpedl.com/creepypasta-dimensions-100-horror-skins/",
@@ -739,8 +739,8 @@
    "updated": "2026-11-30"
   },
   "java-craft": {
-   "downloads": 2118,
-   "gain": 688,
+   "downloads": 2231,
+   "gain": 801,
    "gain_since": "2026-12-24",
    "rating": 4.0,
    "source": "https://mcpedl.com/java-craft/",
@@ -755,16 +755,16 @@
    "updated": "2026-11-23"
   },
   "one-chunk-all-dimensions": {
-   "downloads": 1779,
-   "gain": 149,
+   "downloads": 1798,
+   "gain": 168,
    "gain_since": "2026-12-24",
    "rating": 5.0,
    "source": "https://mcpedl.com/one-chunk-all-dimensions/",
    "updated": "2026-12-06"
   },
   "oneblock-beyond": {
-   "downloads": 282,
-   "gain": 45,
+   "downloads": 293,
+   "gain": 56,
    "gain_since": "2026-12-24",
    "rating": 5.0,
    "source": "https://mcpedl.com/oneblock-beyond/",
@@ -851,8 +851,8 @@
    "updated": "2026-12-18"
   },
   "smart-miner": {
-   "downloads": 808,
-   "gain": 55,
+   "downloads": 833,
+   "gain": 80,
    "gain_since": "2026-12-24",
    "rating": 5.0,
    "source": "https://mcpedl.com/smart-miner/",
@@ -867,8 +867,8 @@
    "updated": "2026-11-30"
   },
   "smart-storage-remastered": {
-   "downloads": 1250,
-   "gain": 94,
+   "downloads": 1264,
+   "gain": 108,
    "gain_since": "2026-12-24",
    "rating": 3.0,
    "source": "https://mcpedl.com/smart-storage-remastered/",
@@ -883,5 +883,5 @@
    "updated": "2026-10-10"
   }
  },
- "total_downloads": 145096
+ "total_downloads": 145335
 }
